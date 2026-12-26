@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Hôn Lễ Cổ Tích - Shisaka Ryoto & Koizumi Kohsaku</title>
   <script>
-    const l = document.createElement("link");
+        const l = document.createElement("link");
     l.rel = "stylesheet";
     l.href = "https://fonts." + "https://googleapis.com";
     document.head.appendChild(l);
@@ -107,27 +107,20 @@ body::before {
   filter: contrast(1.05);
 }
 
-.hall-container, .seating-area {
-  position: relative;
+.body {
+  background-color: #070709 !important;
+  background-image:
+    radial-gradient(circle at 50% 12%, rgba(255,255,255,0.16) 0%, rgba(13,13,16,0.82) 55%, rgba(5,5,7,0.95) 100%),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://w3.org' viewBox='0 0 800 1200'><path d='M120 1200 V420 A280 280 0 0 1 680 420 V1200' fill='none' stroke='%23ffffff' stroke-opacity='0.1' stroke-width='3'/><path d='M160 1200 V440 A240 240 0 0 1 640 440 V1200' fill='none' stroke='%23ffffff' stroke-opacity='0.06' stroke-width='1.5' stroke-dasharray='8 8'/><path d='M400 0 V110 M320 0 Q360 70 400 110 Q440 70 480 0' fill='none' stroke='%23ffffff' stroke-opacity='0.1'/><circle cx='400' cy='125' r='16' fill='none' stroke='%23ffffff' stroke-opacity='0.12'/></svg>") !important;
+  background-size: cover !important;
+  background-attachment: fixed !important;
 }
-.hall-container::before, .seating-area::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 85px;
-  background: linear-gradient(90deg, 
-    transparent 0%, 
-    rgba(255,255,255,0.06) 15%, 
-    rgba(255,255,255,0.18) 50%, 
-    rgba(255,255,255,0.06) 85%, 
-    transparent 100%);
-  border-left: 1px dashed rgba(255,255,255,0.25);
-  border-right: 1px dashed rgba(255,255,255,0.25);
-  pointer-events: none;
-  z-index: 0;
+
+.aisle {
+  width: 72px !important;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.06) 15%, rgba(255,255,255,0.22) 50%, rgba(255,255,255,0.06) 85%, transparent 100%) !important;
+  border-left: 1px dashed rgba(255,255,255,0.35);
+  border-right: 1px dashed rgba(255,255,255,0.35);
 }
 
 .table-card, .banquet-table {
@@ -188,6 +181,13 @@ body::before {
           <button class="btn btn-outline btn-sm" onclick="triggerGroomUpload(2)">📷 Đổi ảnh</button>
         </div>
       </div>
+      <div style="margin: 14px auto 4px; text-align: center;">
+  <div onclick="celebrate('cake', '🍓 Ryoto & Kohsaku cùng cắt bánh cưới kem dâu tây ngọt ngào!')" style="cursor:pointer; display:inline-block; padding:10px 22px; border-radius:20px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.35); box-shadow:0 0 20px rgba(255,255,255,0.15);" title="Bấm để cắt bánh cưới">
+    <div style="font-size: 42px; line-height: 1.1; filter: drop-shadow(0 0 8px rgba(255,255,255,0.5));">🎂🍓</div>
+    <div style="font-size: 13px; color: #fff; font-weight: bold; margin-top: 4px; letter-spacing: 0.5px;">✧ Bánh Cưới Kem Dâu Tây Hoàng Gia ✧</div>
+    <div style="font-size: 11px; color: #b4b4be; font-style: italic;">(Bấm vào bánh để cắt bánh cưới)</div>
+  </div>
+</div>
       <input type="file" id="groom-file-input" accept="image/*">
       <div class="ceremony-actions">
         <button class="btn btn-sm" onclick="celebrate('flower', '💐 Tung hoa cưới trắng muốt khắp lễ đường!')">💐 Tung Hoa</button>
@@ -364,8 +364,12 @@ body::before {
       const core = document.createElement("div"); core.className = "table-core";
       core.innerHTML = `<b>Bàn ${t}</b><span class="menu-tag">📜 Menu</span>`;
       core.onclick = () => {
-        document.getElementById("menu-table-title").textContent = `✧ Thực Đơn Bàn ${t} ✧`;
-        document.getElementById("menu-modal").classList.add("open");
+  document.getElementById("menu-table-title").textContent = `✧ Thực Đơn Bàn ${t} ✧`;
+  document.getElementById("menu-items-list").innerHTML = `
+    <div style="text-align:left; margin:10px 0; padding-bottom:8px; border-bottom:1px dashed #444;"><small style="color:#aaa">KHAI VỊ</small><br><b>🥟 Sủi Cảo Nhật Gyoza Áp Chảo</b></div>
+    <div style="text-align:left; margin:10px 0; padding-bottom:8px; border-bottom:1px dashed #444;"><small style="color:#aaa">MÓN CHÍNH</small><br><b>🥩 Thịt Nướng Yakiniku Thượng Hạng</b></div>
+    <div style="text-align:left; margin:10px 0;"><small style="color:#aaa">MÓN NÓNG</small><br><b>🍜 Mì Ramen Nước Dùng Đậm Đà</b></div>`;
+  document.getElementById("menu-modal").classList.add("open");
       };
       wrap.appendChild(core);
 
