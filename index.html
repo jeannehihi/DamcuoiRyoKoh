@@ -322,6 +322,51 @@ body::before {
     opacity: 0;
     transform: translate(var(--tx), var(--ty)) scale(1.4) rotate(360deg);
   }
+}
+
+/* === SẢNH TIỆC 3D CHUẨN XÁC CHO RYO & KOH === */
+.hall {
+  perspective: 900px;
+  transform-style: preserve-3d;
+  background: radial-gradient(ellipse at center, rgba(255,255,255,0.08) 0%, transparent 75%);
+  border-radius: 20px;
+}
+
+/* Nghiêng mặt sàn bàn tiệc tạo góc nhìn 3D từ trên cao */
+.table-wrap {
+  transform-style: preserve-3d;
+  transform: rotateX(32deg);
+  transition: transform 0.3s ease;
+}
+
+.table-wrap:hover {
+  transform: rotateX(15deg) scale(1.05);
+}
+
+/* Mặt bàn nổi khối trụ 3D dày dặn */
+.table-core {
+  transform: translateZ(22px) !important;
+  box-shadow: 
+    0 10px 0 #18181f,
+    0 18px 25px rgba(0, 0, 0, 0.9),
+    inset 0 2px 6px rgba(255, 255, 255, 0.45) !important;
+}
+
+/* Ghế ngồi nổi khối 3D quanh bàn */
+.seat {
+  transform: translateZ(10px) !important;
+  box-shadow: 
+    0 6px 0 #121216,
+    0 10px 15px rgba(0, 0, 0, 0.85),
+    inset 0 1px 3px rgba(255, 255, 255, 0.3) !important;
+}
+
+/* Thảm lễ đường ở giữa có chiều sâu */
+.aisle {
+  transform: rotateX(32deg) translateZ(2px) !important;
+  transform-origin: center top;
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.35) !important;
+}
   </style>
 </head>
 <body>
