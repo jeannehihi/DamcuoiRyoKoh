@@ -62,6 +62,109 @@
     .wish-box { max-height:220px; overflow-y:auto; display:flex; flex-direction:column; gap:8px; }
     .wish-item { background:#0e0e12; border-left:2px solid #fff; padding:8px 10px; border-radius:6px; font-size:15px; }
     input[type="file"] { display:none; }
+    /* === CONCEPT CỔ TÍCH TRẮNG ĐEN (MONOCHROME FAIRYTALE) === */
+:root {
+  --bg-dark: #09090b;
+  --bg-card: rgba(20, 20, 24, 0.85);
+  --silver-glow: rgba(255, 255, 255, 0.35);
+  --border-lace: rgba(255, 255, 255, 0.25);
+  --text-pure: #ffffff;
+  --text-muted: #b4b4be;
+}
+
+body {
+  background: radial-gradient(circle at 50% 15%, #232329 0%, #0d0d10 55%, #050507 100%) !important;
+  color: var(--text-pure) !important;
+  overflow-x: hidden;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: -150px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(255,255,255,0.22) 0%, rgba(255,255,255,0) 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.stage, .wedding-stage {
+  background: linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(15,15,18,0.9) 100%) !important;
+  border: 2px solid var(--border-lace) !important;
+  border-radius: 140px 140px 24px 24px !important;
+  box-shadow: 0 0 40px rgba(255, 255, 255, 0.15), inset 0 0 25px rgba(255, 255, 255, 0.1) !important;
+  position: relative;
+  padding-top: 30px !important;
+}
+
+.groom-avatar, .stage img {
+  border: 3px solid #ffffff !important;
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.5) !important;
+  filter: contrast(1.05);
+}
+
+.hall-container, .seating-area {
+  position: relative;
+}
+.hall-container::before, .seating-area::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 85px;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(255,255,255,0.06) 15%, 
+    rgba(255,255,255,0.18) 50%, 
+    rgba(255,255,255,0.06) 85%, 
+    transparent 100%);
+  border-left: 1px dashed rgba(255,255,255,0.25);
+  border-right: 1px dashed rgba(255,255,255,0.25);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.table-card, .banquet-table {
+  background: var(--bg-card) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.8), 0 0 15px rgba(255, 255, 255, 0.08) !important;
+  backdrop-filter: blur(8px);
+  z-index: 1;
+}
+
+.seat {
+  background: #141418 !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.6) !important;
+  color: #ffffff !important;
+  transition: all 0.3s ease !important;
+}
+.seat:hover {
+  box-shadow: 0 0 15px #ffffff !important;
+  transform: scale(1.08);
+}
+.seat.occupied, .seat.taken {
+  background: #ffffff !important;
+  color: #09090b !important;
+  border: 2px solid #d4d4d8 !important;
+  box-shadow: 0 0 18px rgba(255, 255, 255, 0.6) !important;
+  font-weight: bold;
+}
+
+#fairytale-particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+}
   </style>
 </head>
 <body>
@@ -359,6 +462,71 @@
       });
     });
   </script>
+  <canvas id="fairytale-particles"></canvas>
+<script>
+(function() {
+  const canvas = document.getElementById('fairytale-particles');
+  const ctx = canvas.getContext('2d');
+  let width, height, particles = [];
+
+  function resize() {
+    width = canvas.width = window.innerWidth;
+    height = canvas.height = window.innerHeight;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  class Particle {
+    constructor() {
+      this.reset();
+    }
+    reset() {
+      this.x = Math.random() * width;
+      this.y = Math.random() * height;
+      this.size = Math.random() * 3.5 + 1;
+      this.speedY = Math.random() * 0.6 + 0.2;
+      this.speedX = (Math.random() - 0.5) * 0.4;
+      this.opacity = Math.random() * 0.7 + 0.2;
+      this.isPetal = Math.random() > 0.65;
+    }
+    update() {
+      this.y += this.speedY;
+      this.x += this.speedX + Math.sin(this.y * 0.01) * 0.3;
+      if (this.y > height) {
+        this.y = -10;
+        this.x = Math.random() * width;
+      }
+    }
+    draw() {
+      ctx.save();
+      ctx.globalAlpha = this.opacity;
+      if (this.isPetal) {
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.ellipse(this.x, this.y, this.size * 1.4, this.size * 0.8, this.y * 0.02, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.fillStyle = '#ffffff';
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = '#ffffff';
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size * 0.6, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }
+  }
+
+  for (let i = 0; i < 65; i++) particles.push(new Particle());
+
+  function animate() {
+    ctx.clearRect(0, 0, width, height);
+    particles.forEach(p => { p.update(); p.draw(); });
+    requestAnimationFrame(animate);
+  }
+  animate();
+})();
+</script>
 </body>
 </html>
 
