@@ -95,34 +95,42 @@
     .char-item.active { border-color: var(--white); box-shadow: 0 0 14px #fff; transform: scale(1.08); }
     .char-item img { width: 100%; height: 100%; object-fit: cover; }
 
-    .hall {
-      position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 26px 18px; padding: 20px 8px 30px;
-      perspective: 900px; transform-style: preserve-3d;
-      background: radial-gradient(ellipse at center, rgba(255,255,255,0.08) 0%, transparent 75%); border-radius: 20px;
+        .hall {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px 44px;
+      padding: 28px 6px 36px;
+      perspective: 900px;
+      transform-style: preserve-3d;
+      background: radial-gradient(ellipse at center, rgba(255,255,255,0.08) 0%, transparent 75%);
+      border-radius: 20px;
+      overflow: hidden;
     }
-        /* === ĐƯỜNG GIỮA: THẢM GƯƠNG BẠC, HOA & TRỤ NẾN LUNG LINH === */
+
+    /* === ĐƯỜNG GIỮA: THẢM GƯƠNG BẠC, HOA & TRỤ NẾN LUNG LINH === */
     .aisle {
       position: absolute;
       top: 0;
       bottom: 0;
       left: 50%;
-      width: 68px;
-      transform: translateX(-50%) rotateX(32deg) translateZ(2px);
+      width: 56px;
+      transform: translateX(-50%) rotateX(18deg);
       transform-origin: center top;
       pointer-events: none;
-      /* Thảm gương phản chiếu + họa tiết cánh hoa & ánh nến chạy dọc */
-      background-color: rgba(255, 255, 255, 0.05);
+      z-index: 1;
+      background-color: rgba(255, 255, 255, 0.06);
       background-image:
-        linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.12) 15%, rgba(255,255,255,0.32) 50%, rgba(255,255,255,0.12) 85%, transparent 100%),
-        url("data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='68' height='120' viewBox='0 0 68 120'><path d='M34 0 V120' stroke='%23ffffff' stroke-opacity='0.22' stroke-width='1' stroke-dasharray='4 6'/><circle cx='8' cy='30' r='3' fill='%23ffffff' fill-opacity='0.85'/><circle cx='8' cy='30' r='7' fill='%23ffffff' fill-opacity='0.25'/><circle cx='60' cy='30' r='3' fill='%23ffffff' fill-opacity='0.85'/><circle cx='60' cy='30' r='7' fill='%23ffffff' fill-opacity='0.25'/><ellipse cx='16' cy='65' rx='3' ry='1.8' transform='rotate(25 16 65)' fill='%23ffffff' fill-opacity='0.65'/><ellipse cx='52' cy='95' rx='3' ry='1.8' transform='rotate(-30 52 95)' fill='%23ffffff' fill-opacity='0.65'/><path d='M34 55 L37 60 L34 65 L31 60 Z' fill='%23ffffff' fill-opacity='0.5'/></svg>");
+        linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.15) 20%, rgba(255,255,255,0.38) 50%, rgba(255,255,255,0.15) 80%, transparent 100%),
+        url("data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='56' height='120' viewBox='0 0 56 120'><path d='M28 0 V120' stroke='%23ffffff' stroke-opacity='0.28' stroke-width='1' stroke-dasharray='4 6'/><circle cx='7' cy='30' r='2.8' fill='%23ffffff' fill-opacity='0.95'/><circle cx='7' cy='30' r='6.5' fill='%23ffffff' fill-opacity='0.3'/><circle cx='49' cy='30' r='2.8' fill='%23ffffff' fill-opacity='0.95'/><circle cx='49' cy='30' r='6.5' fill='%23ffffff' fill-opacity='0.3'/><ellipse cx='14' cy='65' rx='3' ry='1.8' transform='rotate(25 14 65)' fill='%23ffffff' fill-opacity='0.75'/><ellipse cx='42' cy='95' rx='3' ry='1.8' transform='rotate(-30 42 95)' fill='%23ffffff' fill-opacity='0.75'/><path d='M28 54 L31 60 L28 66 L25 60 Z' fill='%23ffffff' fill-opacity='0.65'/></svg>");
       background-repeat: repeat-y;
       background-position: center top;
-      border-left: 1.5px solid rgba(255, 255, 255, 0.45);
-      border-right: 1.5px solid rgba(255, 255, 255, 0.45);
-      box-shadow: 0 0 28px rgba(255, 255, 255, 0.35), inset 0 0 15px rgba(255, 255, 255, 0.25);
+      border-left: 1.5px solid rgba(255, 255, 255, 0.5);
+      border-right: 1.5px solid rgba(255, 255, 255, 0.5);
+      box-shadow: 0 0 25px rgba(255, 255, 255, 0.35), inset 0 0 14px rgba(255, 255, 255, 0.25);
     }
 
-    /* === BÁNH KEM DÂU TÂY 3 TẦNG KHỔNG LỒ KHÔNG KHUNG === */
+    /* === BÁNH KEM DÂU TÂY 3 TẦNG KHỔNG LỒ === */
     .wedding-cake-wrap {
       margin: 14px auto 6px;
       text-align: center;
@@ -139,27 +147,73 @@
       transform: scale(1.07) translateY(-3px);
       filter: drop-shadow(0 15px 22px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 24px rgba(255, 180, 195, 0.65));
     }
-    .wedding-cake-svg:active {
-      transform: scale(0.94);
+    .wedding-cake-svg:active { transform: scale(0.94); }
+    .cake-caption { font-size: 13px; color: var(--silver); font-style: italic; margin-top: -4px; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9); }
+
+    /* === KHUNG BÀN TIỆC & 6 GHẾ XUNG QUANH === */
+    .table-box {
+      position: relative;
+      width: 148px;
+      height: 148px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
     }
-    .cake-caption {
+    .table-circle {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #2a2a32, #121216);
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.9), 0 0 15px rgba(255,255,255,0.2), inset 0 0 10px rgba(255,255,255,0.15);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 4;
+      font-weight: 700;
       font-size: 13px;
-      color: var(--silver);
-      font-style: italic;
-      margin-top: -4px;
-      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+      color: var(--white);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .menu-tag { margin-top: 3px; font-size: 10px; padding: 1px 7px; border-radius: 10px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.4); color: #fff; }
+    .table-circle:hover {
+      transform: scale(1.06);
+      box-shadow: 0 0 22px rgba(255,255,255,0.55);
+    }
+    .menu-tag { margin-top: 2px; font-size: 9px; padding: 1px 6px; border-radius: 10px; background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.45); color: #fff; }
+
     .seat {
-      position: absolute; width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.6);
-      background: #141418; color: #fff; font-size: 10px; display: flex; align-items: center; justify-content: center;
-      cursor: pointer; overflow: hidden; z-index: 3; transform: translateZ(10px);
-      box-shadow: 0 6px 0 #121216, 0 10px 15px rgba(0, 0, 0, 0.85), inset 0 1px 3px rgba(255, 255, 255, 0.3); transition: all 0.25s ease;
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.65);
+      background: #141418;
+      color: #fff;
+      font-size: 9px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      overflow: hidden;
+      z-index: 3;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.85), inset 0 1px 2px rgba(255, 255, 255, 0.3);
+      transition: all 0.25s ease;
     }
-    .seat:hover { box-shadow: 0 0 15px #ffffff; }
-    .seat.taken { background: #ffffff; color: #09090b; border: 2px solid #d4d4d8; box-shadow: 0 0 18px rgba(255, 255, 255, 0.6); font-weight: bold; }
+    .seat:hover { box-shadow: 0 0 12px #ffffff; transform: scale(1.1); }
+    .seat.taken { background: #ffffff; color: #09090b; border: 2px solid #d4d4d8; box-shadow: 0 0 14px rgba(255, 255, 255, 0.7); font-weight: bold; }
     .seat img { width: 100%; height: 100%; object-fit: cover; }
 
+    /* Tọa độ 6 ghế xếp vòng tròn quanh bàn */
+    .seat.s1, .seat:nth-of-type(1) { top: 2px; left: 50%; transform: translateX(-50%); }
+    .seat.s2, .seat:nth-of-type(2) { top: 28px; right: 6px; }
+    .seat.s3, .seat:nth-of-type(3) { bottom: 28px; right: 6px; }
+    .seat.s4, .seat:nth-of-type(4) { bottom: 2px; left: 50%; transform: translateX(-50%); }
+    .seat.s5, .seat:nth-of-type(5) { bottom: 28px; left: 6px; }
+    .seat.s6, .seat:nth-of-type(6) { top: 28px; left: 6px; }
     .menu-modal { position: fixed; inset: 0; background: rgba(0,0,0,0.78); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 16px; }
     .menu-modal.open { display: flex; }
     .menu-card { position: relative; width: 100%; max-width: 360px; background: linear-gradient(180deg, #1c1c23 0%, #101014 100%); border: 1.5px solid var(--silver); border-radius: 20px; padding: 24px 20px; text-align: center; box-shadow: 0 0 30px rgba(255,255,255,0.2); }
