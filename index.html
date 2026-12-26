@@ -1,308 +1,338 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tiệc Cưới Online</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tiệc Cưới Shisaka Ryoto & Koizumi Kohsaku</title>
   <style>
-    * { box-sizing: border-box; font-family: sans-serif; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
     body {
-      margin: 0; background: #fff5f7; color: #4a2c2a;
-      display: flex; flex-direction: column; align-items: center;
+      background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+      color: #333;
+      padding-bottom: 50px;
     }
-    header {
-      text-align: center; padding: 16px; width: 100%;
-      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
-      color: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    .venue {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 15px;
     }
-    header h1 { margin: 0; font-size: 22px; }
-    header p { margin: 4px 0 0; font-size: 13px; }
-
-    .control-box {
-      background: #fff; padding: 14px 16px; margin: 12px;
-      border-radius: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-      width: 92%; max-width: 480px; text-align: center;
-    }
-    .control-box input[type="text"] {
-      width: 100%; padding: 10px; border: 1px solid #f3c1c6;
-      border-radius: 8px; margin-bottom: 10px; font-size: 14px;
-    }
-    .upload-wrap {
-      margin-bottom: 10px; display: flex; align-items: center;
-      justify-content: center; gap: 10px; font-size: 13px;
-    }
-    .upload-btn {
-      background: #ff758f; color: #fff; padding: 7px 14px;
-      border-radius: 8px; cursor: pointer; font-weight: bold;
-    }
-    #avatarPreview {
-      width: 42px; height: 42px; border-radius: 50%;
-      object-fit: cover; border: 2px solid #e63946; display: none;
-    }
-    .avatars { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
-    .avatar-btn {
-      width: 48px; height: 48px; padding: 3px; border: 2px solid transparent;
-      border-radius: 12px; background: #fff0f3; cursor: pointer;
-    }
-    .avatar-btn img {
-      width: 100%; height: 100%; object-fit: cover; border-radius: 8px;
-    }
-    .avatar-btn.active { border-color: #e63946; background: #ffe3e8; transform: scale(1.1); }
-
-    .hall {
-      width: 94%; max-width: 520px; background: #fff;
-      border: 3px solid #f7cad0; border-radius: 20px;
-      padding: 16px; margin-bottom: 24px;
-      box-shadow: 0 8px 20px rgba(238,156,167,0.2);
-    }
+    /* Khu vực Sân Khấu */
     .stage {
-      background: linear-gradient(to right, #ffccd5, #ffb3c1, #ffccd5);
-      border-radius: 14px; padding: 14px; text-align: center;
-      margin-bottom: 24px; border: 2px dashed #ff758f;
+      background: linear-gradient(135deg, #8b1e3f 0%, #5c1027 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 25px 15px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(139, 30, 63, 0.3);
+      margin-bottom: 25px;
+      border: 3px solid #f3d078;
     }
-    .grooms {
-      display: flex; justify-content: center; align-items: center; gap: 12px;
-      margin-bottom: 6px;
+    .grooms-container {
+      display: flex;
+      justify-content: center;
+      gap: 35px;
+      margin-bottom: 15px;
+      flex-wrap: wrap;
     }
-    .grooms img {
-      width: 64px; height: 64px; object-fit: cover;
-      border-radius: 50%; border: 3px solid #fff;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    .groom-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      transition: transform 0.2s;
     }
+    .groom-card:hover {
+      transform: scale(1.05);
+    }
+    .groom-avatar {
+      width: 115px;
+      height: 115px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #f3d078;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      background-color: #fff;
+    }
+    .groom-name {
+      margin-top: 10px;
+      font-weight: bold;
+      font-size: 1.1rem;
+      color: #fff;
+    }
+    .change-photo-btn {
+      margin-top: 4px;
+      font-size: 0.8rem;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 3px 10px;
+      border-radius: 12px;
+      color: #ffeaa7;
+    }
+    .stage-title {
+      font-size: 1.3rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      color: #f3d078;
+      margin-top: 10px;
+    }
+    /* Khu vực chọn nhân vật khách mời */
+    .avatar-selector {
+      background: #fff;
+      padding: 15px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+      margin-bottom: 25px;
+      text-align: center;
+    }
+    .avatar-selector h3 {
+      font-size: 1rem;
+      margin-bottom: 12px;
+      color: #8b1e3f;
+    }
+    .char-list {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .char-item {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      cursor: pointer;
+      border: 3px solid transparent;
+      transition: 0.2s;
+    }
+    .char-item.active {
+      border-color: #8b1e3f;
+      transform: scale(1.12);
+    }
+    .custom-upload-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 14px;
+      background: #8b1e3f;
+      color: #fff;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    /* Sơ đồ bàn tiệc */
     .tables-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 22px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 35px;
+      padding: 15px;
     }
-    .table-wrap { display: flex; flex-direction: column; align-items: center; }
-    .table-circle {
-      width: 130px; height: 130px; border-radius: 50%;
-      background: #fff0f3; border: 3px solid #ff8fa3;
-      position: relative; display: flex; align-items: center; justify-content: center;
-      font-weight: bold; font-size: 13px; color: #c9184a;
-      margin: 22px 0;
+    .table-wrapper {
+      position: relative;
+      width: 240px;
+      height: 240px;
+      margin: 0 auto;
+    }
+    .table-center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 110px;
+      height: 110px;
+      background: #fff;
+      border-radius: 50%;
+      border: 4px solid #d4af37;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      z-index: 2;
     }
     .seat {
-      width: 48px; height: 48px; border-radius: 50%;
-      background: #fff; border: 2px dashed #ff8fa3;
-      position: absolute; display: flex; flex-direction: column;
-      align-items: center; justify-content: center;
-      font-size: 11px; cursor: pointer; transition: all 0.2s ease;
+      position: absolute;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px dashed #bbb;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: 0.2s;
+      font-size: 0.7rem;
+      text-align: center;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    }
+    .seat:hover {
+      border-color: #8b1e3f;
+      transform: scale(1.08);
     }
     .seat.occupied {
-      border-style: solid; border-color: #e63946;
-      background: #ffe5ec; transform: scale(1.1);
+      border: 2px solid #8b1e3f;
+      background: #fff5f7;
     }
-    .seat.my-seat { border-color: #2a9d8f; box-shadow: 0 0 8px rgba(42,157,143,0.6); }
     .seat img {
-      width: 42px; height: 42px; object-fit: cover; border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
     }
-    .seat .guest-name {
-      position: absolute; bottom: -16px; background: #c9184a;
-      color: #fff; padding: 1px 6px; border-radius: 6px;
-      font-size: 9px; white-space: nowrap; z-index: 2;
+    .seat-name {
+      position: absolute;
+      bottom: -18px;
+      background: rgba(0,0,0,0.75);
+      color: #fff;
+      padding: 1px 6px;
+      border-radius: 8px;
+      font-size: 0.65rem;
+      white-space: nowrap;
+      max-width: 80px;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .seat.my-seat .guest-name { background: #2a9d8f; }
-    .s1 { top: -24px; left: 39px; }
-    .s2 { bottom: -24px; left: 39px; }
-    .s3 { left: -24px; top: 39px; }
-    .s4 { right: -24px; top: 39px; }
+    .seat-top { top: 0; left: 50%; transform: translateX(-50%); }
+    .seat-right { right: 0; top: 50%; transform: translateY(-50%); }
+    .seat-bottom { bottom: 0; left: 50%; transform: translateX(-50%); }
+    .seat-left { left: 0; top: 50%; transform: translateY(-50%); }
   </style>
 </head>
 <body>
-  <header>
-    <h1>💒 Lễ Thành Hôn: Shisaka Ryoto & Koizumi Kohsaku</h1>
-    <p>Nhập tên, chọn hoặc tải ảnh lên rồi chạm vào ghế trống nhé!</p>
-  </header>
-
-  <div class="control-box">
-    <input type="text" id="guestName" placeholder="Nhập tên của bạn..." maxlength="15" />
-    
-    <div class="upload-wrap">
-      <label for="uploadAvatar" class="upload-btn">📷 Tải ảnh của bạn</label>
-      <input type="file" id="uploadAvatar" accept="image/*" style="display:none;" />
-      <img id="avatarPreview" alt="Preview" />
-    </div>
-
-    <div class="avatars" id="avatarList">
-      <button class="avatar-btn active" data-img="nv1.png"><img src="nv1.png" alt="NV1"></button>
-      <button class="avatar-btn" data-img="nv2.png"><img src="nv2.png" alt="NV2"></button>
-      <button class="avatar-btn" data-img="nv3.png"><img src="nv3.png" alt="NV3"></button>
-      <button class="avatar-btn" data-img="nv4.png"><img src="nv4.png" alt="NV4"></button>
-    </div>
-  </div>
-
-  <div class="hall">
+  <div class="venue">
+    <!-- Sân khấu & Hai chú rể -->
     <div class="stage">
-      <div class="grooms">
-  <label style="cursor: pointer;" title="Chạm để đổi ảnh Chú rể 1">
-    <img id="groom1Img" src="chure1.png" alt="Chú rể 1">
-    <input type="file" id="uploadGroom1" accept="image/*" style="display: none;">
-  </label>
-  <span style="font-size: 24px;">💍</span>
-  <label style="cursor: pointer;" title="Chạm để đổi ảnh Chú rể 2">
-    <img id="groom2Img" src="chure2.png" alt="Chú rể 2">
-    <input type="file" id="uploadGroom2" accept="image/*" style="display: none;">
-  </label>
-</div>
-      <strong>Sân Khấu Hôn Lễ</strong>
+      <div class="grooms-container">
+        <div class="groom-card" onclick="triggerGroomUpload('groom1')">
+          <img id="img-groom1" class="groom-avatar" src="chure1.png" alt="Shisaka Ryoto">
+          <div class="groom-name">Shisaka Ryoto</div>
+          <div class="change-photo-btn">📷 Đổi ảnh</div>
+          <input type="file" id="upload-groom1" accept="image/*" style="display:none" onchange="handleGroomUpload(event, 'groom1')">
+        </div>
+
+        <div class="groom-card" onclick="triggerGroomUpload('groom2')">
+          <img id="img-groom2" class="groom-avatar" src="chure2.png" alt="Koizumi Kohsaku">
+          <div class="groom-name">Koizumi Kohsaku</div>
+          <div class="change-photo-btn">📷 Đổi ảnh</div>
+          <input type="file" id="upload-groom2" accept="image/*" style="display:none" onchange="handleGroomUpload(event, 'groom2')">
+        </div>
+      </div>
+      <div class="stage-title">✨ Sân Khấu Hôn Lễ ✨</div>
     </div>
-    <div class="tables-grid" id="tablesGrid"></div>
+
+    <!-- Chọn ảnh đại diện khách mời -->
+    <div class="avatar-selector">
+      <h3>1. Chọn nhân vật hoặc tải ảnh của bạn</h3>
+      <div class="char-list" id="charList">
+        <img src="nv1.png" class="char-item active" data-img="nv1.png" alt="NV1">
+        <img src="nv2.png" class="char-item" data-img="nv2.png" alt="NV2">
+        <img src="nv3.png" class="char-item" data-img="nv3.png" alt="NV3">
+        <label class="custom-upload-label">
+          + Tải ảnh lên
+          <input type="file" id="guestAvatarInput" accept="image/*" style="display:none">
+        </label>
+      </div>
+    </div>
+
+    <!-- Khu vực bàn tiệc -->
+    <div class="hall-container">
+      <div class="tables-grid" id="tablesGrid"></div>
+    </div>
   </div>
 
   <script type="module">
-    const HOST = "https://" + "www." + "gstatic.com";
-const PATH = "/firebasejs/10.8.0/";
-const { initializeApp } = await import(HOST + PATH + "firebase-app.js");
-const { getDatabase, ref, set, remove, onValue } = await import(HOST + PATH + "firebase-database.js");
-const FIREBASE_URL = "https://ryokoh-f2ffb-default-rtdb.asia-southeast1.firebasedatabase.app";
-const app = initializeApp({ databaseURL: FIREBASE_URL });
-const db = getDatabase(app);
-const seatsRef = ref(db, "seats");
-const groomsRef = ref(db, "grooms");
+    const fbAppUrl = "https://gstatic.com" + "/firebasejs/10.8.0/firebase-app.js";
+    const fbDbUrl = "https://gstatic.com" + "/firebasejs/10.8.0/firebase-database.js";
 
-// Tự động hiển thị ảnh 2 chú rể mới nhất từ Firebase khi mở web
-onValue(groomsRef, (snapshot) => {
-  const data = snapshot.val() || {};
-  if (data.groom1) document.getElementById("groom1Img").src = data.groom1;
-  if (data.groom2) document.getElementById("groom2Img").src = data.groom2;
-});
+    const { initializeApp } = await import(fbAppUrl);
+    const { getDatabase, ref, set, remove, onValue } = await import(fbDbUrl);
 
-// Hàm xử lý chọn ảnh chú rể từ điện thoại, nén nhẹ và lưu lên Firebase
-function setupGroomUpload(inputId, groomKey) {
-  document.getElementById(inputId).addEventListener("change", (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-
-    const pass = prompt("Nhập mật khẩu chủ tiệc để đổi ảnh chú rể:");
-    if (pass !== "ryokoh") {
-      alert("Sai mật khẩu! Chỉ chủ tiệc mới được đổi ảnh chú rể.");
-      e.target.value = "";
-      return;
-    }
-
-    const reader = new FileReader();
-    reader.onload = (event) => {
-      const img = new Image();
-      img.onload = () => {
-        const canvas = document.createElement("canvas");
-        const maxSize = 300; // Giữ độ nét cao hơn avatar khách một chút
-        let w = img.width, h = img.height;
-        if (w > h && w > maxSize) { h *= maxSize / w; w = maxSize; }
-        else if (h > maxSize) { w *= maxSize / h; h = maxSize; }
-        canvas.width = w;
-        canvas.height = h;
-        canvas.getContext("2d").drawImage(img, 0, 0, w, h);
-
-        const base64Img = canvas.toDataURL("image/jpeg", 0.85);
-        set(ref(db, "grooms/" + groomKey), base64Img);
-      };
-      img.src = event.target.result;
+    const firebaseConfig = {
+      databaseURL: "https://ryokoh-f2ffb-default-rtdb.asia-southeast1.firebasedatabase.app"
     };
-    reader.readAsDataURL(file);
-  });
-}
 
-setupGroomUpload("uploadGroom1", "groom1");
-setupGroomUpload("uploadGroom2", "groom2");
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const seatsRef = ref(db, 'wedding_seats');
+    const groomsRef = ref(db, 'wedding_grooms');
 
-    // Tạo ID riêng cho từng trình duyệt của khách để nhận diện ghế của chính họ
-    let myUserId = localStorage.getItem("wedding_guest_id");
-    if (!myUserId) {
-      myUserId = "guest_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
-      localStorage.setItem("wedding_guest_id", myUserId);
-    }
-
-    let selectedImg = "nv1.png";
-    let currentSeatsData = {};
-
-    // Chọn ảnh mẫu có sẵn
-    const avatarBtns = document.querySelectorAll(".avatar-btn");
-    avatarBtns.forEach(btn => {
-      btn.addEventListener("click", () => {
-        avatarBtns.forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        selectedImg = btn.dataset.img;
-        document.getElementById("avatarPreview").style.display = "none";
-      });
+    // --- 1. XỬ LÝ ẢNH HAI CHÚ RỂ ---
+    onValue(groomsRef, (snapshot) => {
+      const data = snapshot.val();
+      if (data) {
+        if (data.groom1) document.getElementById('img-groom1').src = data.groom1;
+        if (data.groom2) document.getElementById('img-groom2').src = data.groom2;
+      }
     });
 
-    // Khách tự tải ảnh từ điện thoại/máy tính và nén nhỏ lại
-    document.getElementById("uploadAvatar").addEventListener("change", (e) => {
-      const file = e.target.files[0];
+    window.triggerGroomUpload = (groomId) => {
+      const pass = prompt("Nhập mật khẩu để đổi ảnh chú rể:");
+      if (pass === "ryokoh") {
+        document.getElementById(`upload-${groomId}`).click();
+      } else if (pass !== null) {
+        alert("Sai mật khẩu rồi!");
+      }
+    };
+
+    window.handleGroomUpload = (event, groomId) => {
+      const file = event.target.files[0];
       if (!file) return;
+      compressImage(file, 400, (base64Img) => {
+        set(ref(db, `wedding_grooms/${groomId}`), base64Img);
+      });
+    };
+
+    // --- 2. HÀM NÉN ẢNH CHUNG ---
+    function compressImage(file, maxSize, callback) {
       const reader = new FileReader();
-      reader.onload = (event) => {
+      reader.onload = (e) => {
         const img = new Image();
         img.onload = () => {
-          const canvas = document.createElement("canvas");
-          const size = 120; // Thu nhỏ ảnh về 120x120px để tải cực nhanh
-          canvas.width = size;
-          canvas.height = size;
-          const ctx = canvas.getContext("2d");
-          const minSide = Math.min(img.width, img.height);
-          const sx = (img.width - minSide) / 2;
-          const sy = (img.height - minSide) / 2;
-          ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
-
-          selectedImg = canvas.toDataURL("image/jpeg", 0.75);
-          avatarBtns.forEach(b => b.classList.remove("active"));
-          const preview = document.getElementById("avatarPreview");
-          preview.src = selectedImg;
-          preview.style.display = "inline-block";
+          const canvas = document.createElement('canvas');
+          let width = img.width;
+          let height = img.height;
+          if (width > height && width > maxSize) {
+            height *= maxSize / width;
+            width = maxSize;
+          } else if (height > maxSize) {
+            width *= maxSize / height;
+            height = maxSize;
+          }
+          canvas.width = width;
+          canvas.height = height;
+          canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+          callback(canvas.toDataURL('image/jpeg', 0.8));
         };
-        img.src = event.target.result;
+        img.src = e.target.result;
       };
       reader.readAsDataURL(file);
-    });
-
-    // Vẽ 4 bàn tiệc
-    const tablesGrid = document.getElementById("tablesGrid");
-    for (let t = 1; t <= 4; t++) {
-      const wrap = document.createElement("div");
-      wrap.className = "table-wrap";
-      wrap.innerHTML = `
-        <div class="table-circle">
-          Bàn ${t}
-          <div class="seat s1" data-seat="B${t}-1">Ghế</div>
-          <div class="seat s2" data-seat="B${t}-2">Ghế</div>
-          <div class="seat s3" data-seat="B${t}-3">Ghế</div>
-          <div class="seat s4" data-seat="B${t}-4">Ghế</div>
-        </div>
-      `;
-      tablesGrid.appendChild(wrap);
     }
 
-    // Lắng nghe dữ liệu ghế theo thời gian thực từ Firebase
-    onValue(seatsRef, (snapshot) => {
-      currentSeatsData = snapshot.val() || {};
-      document.querySelectorAll(".seat").forEach(seatEl => {
-        const seatId = seatEl.dataset.seat;
-        const info = currentSeatsData[seatId];
-        if (info) {
-          seatEl.classList.add("occupied");
-          seatEl.classList.toggle("my-seat", info.userId === myUserId);
-          seatEl.innerHTML = `<img src="${info.avatar}" alt="avatar"><span class="guest-name">${info.name}</span>`;
-        } else {
-          seatEl.classList.remove("occupied", "my-seat");
-          seatEl.innerHTML = "Ghế";
-        }
+    // --- 3. CHỌN AVATAR KHÁCH MỜI ---
+    let selectedAvatar = "nv1.png";
+
+    function bindAvatarClick(item) {
+      item.addEventListener('click', () => {
+        document.querySelectorAll('.char-item').forEach(el => el.classList.remove('active'));
+        item.classList.add('active');
+        selectedAvatar = item.dataset.img;
       });
-    });
+    }
 
-    // Xử lý khi bấm chọn ghế
-    document.querySelectorAll(".seat").forEach(seatEl => {
-      seatEl.addEventListener("click", async () => {
-        const seatId = seatEl.dataset.seat;
-        const existing = currentSeatsData[seatId];
+    document.querySelectorAll('.char-item').forEach(bindAvatarClick);
 
-        // Nếu ghế đã có người khác ngồi thì báo không cho chọn đè
-        if (existing && existing.userId !== myUserId) {
-          alert(`Ghế này đã có bạn ${existing.name} ngồi rồi, bạn chọn ghế khác nhé!`);
-          return;
-        }
-
-        // Nếu bấm lại đúng ghế mình đang ngồi -> đứng dậy (hủy chọn ghế)
-        if (existing && existing.userId === myUserId) {
-          await remove(ref(db, `seats/${seatId}`));
-          return;
-        }
-
+    document.getElementById('guestAvatarInput').addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      compressImage(file, 120, (base64Img) => {
+        const newImg = document.createElement('img');
+        newImg.src = base64Img;
+        newImg.className = 'char-item';
+        newImg.dataset.img = base64Img;
