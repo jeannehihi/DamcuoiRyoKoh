@@ -199,10 +199,14 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .seat-top { top: 0; left: 50%; transform: translateX(-50%); }
-    .seat-right { right: 0; top: 50%; transform: translateY(-50%); }
-    .seat-bottom { bottom: 0; left: 50%; transform: translateX(-50%); }
-    .seat-left { left: 0; top: 50%; transform: translateY(-50%); }
+    /* Bổ sung hoặc thay thế các class vị trí ghế thành 6 vị trí quanh bàn */
+.pos-1 { top: -25px; left: 50%; transform: translateX(-50%); } /* Trên cùng */
+.pos-2 { top: 15%; right: -25px; }                           /* Trên - Phải */
+.pos-3 { bottom: 15%; right: -25px; }                        /* Dưới - Phải */
+.pos-4 { bottom: -25px; left: 50%; transform: translateX(-50%); } /* Dưới cùng */
+.pos-5 { bottom: 15%; left: -25px; }                         /* Dưới - Trái */
+.pos-6 { top: 15%; left: -25px; }                            /* Trên - Trái */
+
   </style>
 </head>
 <body>
@@ -336,3 +340,75 @@
         newImg.src = base64Img;
         newImg.className = 'char-item';
         newImg.dataset.img = base64Img;
+                const charList = document.getElementById('charList');
+        charList.insertBefore(newImg, charList.querySelector('.custom-upload-label'));
+        bindAvatarClick(newImg);
+        newImg.click();
+      });
+    });
+
+    // --- 4. TẠO SƠ ĐỒ 6 BÀN TIỆC & ĐỒNG BỘ CHỖ NGỒI ---
+    const tablesGrid = document.getElementById('tablesGrid');
+    const totalTables = 6;
+    const positions = ['pos-1', 'pos-2', 'pos-3', 'pos-4', 'pos-5', 'pos-6'];
+    for (let t = 1; t <= totalTables; t++) {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'table-wrapper';
+
+      const center = document.createElement('div');
+      center.className = 'table-center';
+      center.innerHTML = `<strong>Bàn ${t}</strong><span style="font-size:0.75rem;color:#888;">6 chỗ</span>`;
+      wrapper.appendChild(center);
+
+      positions.forEach((posClass, idx) => {
+        const seatId = `t${t}_s${idx + 1}`;
+        const seat = document.createElement('div');
+        seat.className = `seat ${posClass}`;
+        seat.id = seatId;
+        seat.textContent = "Trống";
+        seat.onclick = () => handleSeatClick(seatId);
+        wrapper.appendChild(seat);
+      });
+
+      tablesGrid.appendChild(wrapper);
+    }
+
+    let currentSeatsData = {};
+    onValue(seatsRef, (snapshot) => {
+      currentSeatsData = snapshot.val() || {};
+      for (let t = 1; t <= totalTables; t++) {
+        for (let s = 1; s <= 6; s++) {
+          const seatId = `t${t}_s${s}`;
+          const seatEl = document.getElementById(seatId);
+          const info = currentSeatsData[seatId];
+          if (info) {
+            seatEl.classList.add('occupied');
+            seatEl.innerHTML = `<img src="${info.avatar}" alt=""><div class="seat-name">${info.name}</div>`;
+          } else {
+            seatEl.classList.remove('occupied');
+            seatEl.innerHTML = "Trống";
+          }
+        }
+      }
+    });
+
+    function handleSeatClick(seatId) {
+      const existing = currentSeatsData[seatId];
+      if (existing) {
+        if (confirm(`Ghế này đã có "${existing.name}" ngồi. Bạn muốn hủy chỗ này?`)) {
+          remove(ref(db, `wedding_seats/${seatId}`));
+        }
+        return;
+      }
+      const guestName = prompt("Nhập tên của bạn để ngồi vào ghế này:");
+      if (guestName && guestName.trim() !== "") {
+        set(ref(db, `wedding_seats/${seatId}`), {
+          name: guestName.trim(),
+          avatar: selectedAvatar
+        });
+      }
+    }
+  </script>
+</body>
+</html>
+
