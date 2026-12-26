@@ -100,19 +100,54 @@
       perspective: 900px; transform-style: preserve-3d;
       background: radial-gradient(ellipse at center, rgba(255,255,255,0.08) 0%, transparent 75%); border-radius: 20px;
     }
+        /* === ĐƯỜNG GIỮA: THẢM GƯƠNG BẠC, HOA & TRỤ NẾN LUNG LINH === */
     .aisle {
-      position: absolute; top: 0; bottom: 0; left: 50%; width: 72px;
-      background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.06) 15%, rgba(255,255,255,0.22) 50%, rgba(255,255,255,0.06) 85%, transparent 100%);
-      border-left: 1px dashed rgba(255,255,255,0.35); border-right: 1px dashed rgba(255,255,255,0.35);
-      transform: translateX(-50%) rotateX(32deg) translateZ(2px); transform-origin: center top;
-      box-shadow: 0 0 25px rgba(255, 255, 255, 0.35); pointer-events: none;
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 68px;
+      transform: translateX(-50%) rotateX(32deg) translateZ(2px);
+      transform-origin: center top;
+      pointer-events: none;
+      /* Thảm gương phản chiếu + họa tiết cánh hoa & ánh nến chạy dọc */
+      background-color: rgba(255, 255, 255, 0.05);
+      background-image:
+        linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.12) 15%, rgba(255,255,255,0.32) 50%, rgba(255,255,255,0.12) 85%, transparent 100%),
+        url("data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='68' height='120' viewBox='0 0 68 120'><path d='M34 0 V120' stroke='%23ffffff' stroke-opacity='0.22' stroke-width='1' stroke-dasharray='4 6'/><circle cx='8' cy='30' r='3' fill='%23ffffff' fill-opacity='0.85'/><circle cx='8' cy='30' r='7' fill='%23ffffff' fill-opacity='0.25'/><circle cx='60' cy='30' r='3' fill='%23ffffff' fill-opacity='0.85'/><circle cx='60' cy='30' r='7' fill='%23ffffff' fill-opacity='0.25'/><ellipse cx='16' cy='65' rx='3' ry='1.8' transform='rotate(25 16 65)' fill='%23ffffff' fill-opacity='0.65'/><ellipse cx='52' cy='95' rx='3' ry='1.8' transform='rotate(-30 52 95)' fill='%23ffffff' fill-opacity='0.65'/><path d='M34 55 L37 60 L34 65 L31 60 Z' fill='%23ffffff' fill-opacity='0.5'/></svg>");
+      background-repeat: repeat-y;
+      background-position: center top;
+      border-left: 1.5px solid rgba(255, 255, 255, 0.45);
+      border-right: 1.5px solid rgba(255, 255, 255, 0.45);
+      box-shadow: 0 0 28px rgba(255, 255, 255, 0.35), inset 0 0 15px rgba(255, 255, 255, 0.25);
     }
-    .table-wrap { position: relative; width: 165px; height: 165px; margin: 18px auto; display: flex; align-items: center; justify-content: center; transform-style: preserve-3d; transform: rotateX(32deg); transition: transform 0.3s ease; }
-    .table-wrap:hover { transform: rotateX(15deg) scale(1.05); }
-    .table-core {
-      width: 84px; height: 84px; border-radius: 50%; background: radial-gradient(circle, #25252d, #111115); border: 1.5px solid var(--silver);
-      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; z-index: 2; cursor: pointer; transition: .2s;
-      transform: translateZ(22px); box-shadow: 0 10px 0 #18181f, 0 18px 25px rgba(0, 0, 0, 0.9), inset 0 2px 6px rgba(255, 255, 255, 0.45);
+
+    /* === BÁNH KEM DÂU TÂY 3 TẦNG KHỔNG LỒ KHÔNG KHUNG === */
+    .wedding-cake-wrap {
+      margin: 14px auto 6px;
+      text-align: center;
+      transform: translateZ(20px);
+    }
+    .wedding-cake-svg {
+      width: 155px;
+      height: 155px;
+      cursor: pointer;
+      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 16px rgba(255, 255, 255, 0.35));
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.3s ease;
+    }
+    .wedding-cake-svg:hover {
+      transform: scale(1.07) translateY(-3px);
+      filter: drop-shadow(0 15px 22px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 24px rgba(255, 180, 195, 0.65));
+    }
+    .wedding-cake-svg:active {
+      transform: scale(0.94);
+    }
+    .cake-caption {
+      font-size: 13px;
+      color: var(--silver);
+      font-style: italic;
+      margin-top: -4px;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
     }
     .menu-tag { margin-top: 3px; font-size: 10px; padding: 1px 7px; border-radius: 10px; background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.4); color: #fff; }
     .seat {
@@ -163,12 +198,73 @@
         </div>
       </div>
 
-      <div style="margin: 14px auto 4px; text-align: center;">
-        <div onclick="celebrate('cake', '🍓 Ryoto & Kohsaku cùng cắt bánh cưới kem dâu tây ngọt ngào!')" style="cursor:pointer; display:inline-block; padding:10px 22px; border-radius:20px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.35); box-shadow:0 0 20px rgba(255,255,255,0.15);" title="Bấm để cắt bánh cưới">
-          <div style="font-size: 42px; line-height: 1.1; filter: drop-shadow(0 0 8px rgba(255,255,255,0.5));">🎂🍓</div>
-          <div style="font-size: 13px; color: #fff; font-weight: bold; margin-top: 4px; letter-spacing: 0.5px;">✧ Bánh Cưới Kem Dâu Tây Hoàng Gia ✧</div>
-          <div style="font-size: 11px; color: #b4b4be; font-style: italic;">(Bấm vào bánh để cắt bánh cưới)</div>
-        </div>
+            <div class="wedding-cake-wrap">
+        <svg class="wedding-cake-svg" viewBox="0 0 200 200" onclick="celebrate('cake', '🍓 Ryoto & Kohsaku cùng cắt bánh cưới kem dâu tây 3 tầng ngọt ngào!')" title="Bấm vào bánh để cắt bánh cưới">
+          <defs>
+            <linearGradient id="cakeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#e4e4e7"/>
+              <stop offset="50%" stop-color="#ffffff"/>
+              <stop offset="100%" stop-color="#d4d4d8"/>
+            </linearGradient>
+            <radialGradient id="glowBase" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+
+          <!-- Hào quang dưới chân đế bánh -->
+          <ellipse cx="100" cy="176" rx="85" ry="16" fill="url(#glowBase)"/>
+
+          <!-- Đế bánh pha lê bạc -->
+          <path d="M88 164 H112 L118 178 H82 Z" fill="#d4d4d8"/>
+          <ellipse cx="100" cy="162" rx="76" ry="11" fill="#ffffff" stroke="#a1a1aa" stroke-width="1.5"/>
+
+          <!-- Tầng 1 (Dưới cùng - Lớn nhất) -->
+          <rect x="34" y="122" width="132" height="38" rx="8" fill="url(#cakeGrad)"/>
+          <ellipse cx="100" cy="122" rx="66" ry="10" fill="#ffffff"/>
+          <!-- Kem chảy & Ruy băng đen cổ tích -->
+          <rect x="34" y="148" width="132" height="6" fill="#18181b"/>
+          <path d="M34 126 Q45 138 56 126 T78 126 T100 126 T122 126 T144 126 T166 126" fill="none" stroke="#f4f4f5" stroke-width="4" stroke-linecap="round"/>
+
+          <!-- Tầng 2 (Giữa) -->
+          <rect x="52" y="84" width="96" height="36" rx="7" fill="url(#cakeGrad)"/>
+          <ellipse cx="100" cy="84" rx="48" ry="8" fill="#ffffff"/>
+          <rect x="52" y="109" width="96" height="5" fill="#18181b"/>
+          <path d="M52 88 Q64 98 76 88 T100 88 T124 88 T148 88" fill="none" stroke="#f4f4f5" stroke-width="3.5" stroke-linecap="round"/>
+
+          <!-- Tầng 3 (Trên cùng) -->
+          <rect x="70" y="50" width="60" height="32" rx="6" fill="url(#cakeGrad)"/>
+          <ellipse cx="100" cy="50" rx="30" ry="6" fill="#ffffff"/>
+          <rect x="70" y="72" width="60" height="4" fill="#18181b"/>
+
+          <!-- Dâu tây đỏ mọng trang trí quanh các tầng bánh -->
+          <!-- Dâu trên đỉnh -->
+          <path d="M100 26 C92 26 90 36 100 46 C110 36 108 26 100 26 Z" fill="#e11d48"/>
+          <path d="M94 27 L100 31 L106 27 L102 23 L98 23 Z" fill="#16a34a"/>
+          <path d="M84 32 C78 32 76 40 84 48 C92 40 90 32 84 32 Z" fill="#f43f5e"/>
+          <path d="M116 32 C110 32 108 40 116 48 C124 40 122 32 116 32 Z" fill="#f43f5e"/>
+
+          <!-- Dâu viền tầng 2 -->
+          <circle cx="62" cy="82" r="5.5" fill="#e11d48"/>
+          <circle cx="80" cy="85" r="5.5" fill="#f43f5e"/>
+          <circle cx="100" cy="86" r="6" fill="#e11d48"/>
+          <circle cx="120" cy="85" r="5.5" fill="#f43f5e"/>
+          <circle cx="138" cy="82" r="5.5" fill="#e11d48"/>
+
+          <!-- Dâu viền tầng 1 -->
+          <circle cx="44" cy="120" r="6" fill="#e11d48"/>
+          <circle cx="66" cy="123" r="6" fill="#f43f5e"/>
+          <circle cx="88" cy="125" r="6.5" fill="#e11d48"/>
+          <circle cx="112" cy="125" r="6.5" fill="#f43f5e"/>
+          <circle cx="134" cy="123" r="6" fill="#e11d48"/>
+          <circle cx="156" cy="120" r="6" fill="#f43f5e"/>
+
+          <!-- Ngôi sao lấp lánh quanh bánh -->
+          <text x="32" y="55" font-size="14" fill="#ffffff">✦</text>
+          <text x="156" y="65" font-size="16" fill="#ffffff">✧</text>
+          <text x="24" y="105" font-size="12" fill="#ffffff">✨</text>
+        </svg>
+        <div class="cake-caption">✧ Chạm vào bánh cưới kem dâu tây để cắt bánh ✧</div>
       </div>
 
       <input type="file" id="groom-file-input" accept="image/*">
@@ -245,30 +341,26 @@
                   : type === "cake" ? ["🍓","🍰","🎂","✨"] 
                   : ["✨","⚡️","💫","⭐"];
 
-      for (let b = 0; b < 3; b++) {
-        const centerX = 20 + Math.random() * 60;
-        const centerY = 20 + Math.random() * 45;
-        for (let i = 0; i < 16; i++) {
-          const el = document.createElement("div");
-          el.className = "burst-item";
-          el.textContent = icons[Math.floor(Math.random() * icons.length)];
-          el.style.left = centerX + "vw";
-          el.style.top = centerY + "vh";
-          el.style.fontSize = (20 + Math.random() * 16) + "px";
-          fxLayer.appendChild(el);
+        for (let i = 0; i < 48; i++) {
+    const el = document.createElement("div");
+    el.className = "burst-item";
+    el.textContent = icons[Math.floor(Math.random() * icons.length)];
+    el.style.left = "50vw";
+    el.style.top = "50vh";
+    el.style.fontSize = (20 + Math.random() * 18) + "px";
+    fxLayer.appendChild(el);
 
-          const angle = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.4;
-          const distance = 90 + Math.random() * 160;
-          const tx = Math.cos(angle) * distance;
-          const ty = Math.sin(angle) * distance;
+    const angle = (Math.PI * 2 * i) / 48 + (Math.random() - 0.5) * 0.25;
+    const distance = 25 + Math.random() * 55;
+    const tx = Math.cos(angle) * distance;
+    const ty = Math.sin(angle) * distance;
 
-          requestAnimationFrame(() => {
-            el.style.transform = `translate(${tx}px, ${ty}px) scale(1.25) rotate(${Math.random() * 360}deg)`;
-            el.style.opacity = "0";
-          });
-          setTimeout(() => el.remove(), 2500);
-        }
-      }
+    requestAnimationFrame(() => {
+      el.style.transform = `translate(${tx}vmax, ${ty}vmax) scale(1.3) rotate(${Math.random() * 360}deg)`;
+      el.style.opacity = "0";
+    });
+    setTimeout(() => el.remove(), 2500);
+  }
     }
 
     let audioCtx = null, isPlaying = false, noteTimer = null, step = 0;
@@ -357,8 +449,17 @@
       selectedAvatar = b64;
       document.querySelectorAll(".char-item").forEach(el => el.classList.remove("active"));
       addChar(b64, true);
-    };    // Tạo 6 bàn tiệc 3D & 6 ghế mỗi bàn
+    };        // Tạo 6 bàn tiệc 3D & 6 ghế mỗi bàn (Khóa ghế theo thiết bị, 1 người 1 ghế, không cần mật khẩu)
     const hall = document.getElementById("hall"), angles = [-90, -30, 30, 90, 150, 210], seatEls = {};
+    let currentSeatsData = {};
+
+    // Tạo hoặc lấy mã định danh duy nhất cho thiết bị của khách
+    let myGuestId = localStorage.getItem("ryokoh_guest_id");
+    if (!myGuestId) {
+      myGuestId = "guest_" + Date.now() + "_" + Math.random().toString(36).substring(2, 8);
+      localStorage.setItem("ryokoh_guest_id", myGuestId);
+    }
+
     for (let t = 1; t <= 6; t++) {
       const wrap = document.createElement("div"); wrap.className = "table-wrap";
       const core = document.createElement("div"); core.className = "table-core";
@@ -376,58 +477,83 @@
         btn.style.left = (82.5 + 62 * Math.cos(rad) - 21) + "px";
         btn.style.top = (82.5 + 62 * Math.sin(rad) - 21) + "px";
 
-        btn.onclick = () => {
-          if (btn.classList.contains("taken")) {
-            const ownerName = btn.dataset.name || "Khách mời";
-            const savedPin = btn.dataset.pin || "ryokoh";
-            const checkPin = prompt(`Ghế này đang được giữ bởi "${ownerName}".\nNhập mật khẩu của ghế để hủy giữ chỗ (hoặc nhập mật khẩu chú rể):`);
-            if (checkPin === null) return;
-            if (checkPin.trim() === savedPin || checkPin.trim().toLowerCase() === "ryokoh") {
-              set(ref(db, `seats/${id}`), null);
+        btn.onclick = async () => {
+          const seatInfo = currentSeatsData[id];
+
+          // 1. Nếu bấm vào ghế ĐÃ CÓ NGƯỜI NGỒI
+          if (seatInfo) {
+            if (seatInfo.guestId === myGuestId) {
+              if (confirm(`Bạn (${seatInfo.name}) đang ngồi ghế này. Bạn muốn rời khỏi ghế không?`)) {
+                await set(ref(db, `seats/${id}`), null);
+              }
             } else {
-              alert("Sai mật khẩu! Bạn không thể hủy ghế của người khác.");
+              alert(`Ghế này đã có "${seatInfo.name || 'Khách mời'}" ngồi rồi! Bạn hãy chọn ghế trống khác nhé.`);
             }
             return;
           }
-          const guestName = prompt("Nhập tên của bạn để hiển thị trên ghế:");
-          if (!guestName || !guestName.trim()) return;
-          const pin = prompt("Đặt một mật khẩu ngắn (VD: 1234) để khóa ghế, tránh người khác bấm nhầm:");
-          if (!pin || !pin.trim()) return;
 
-          set(ref(db, `seats/${id}`), {
+          // 2. Nếu bấm vào ghế TRỐNG -> Kiểm tra xem người này đã ngồi ở ghế nào khác chưa
+          let oldSeatId = null;
+          let savedName = localStorage.getItem("ryokoh_guest_name") || "";
+
+          Object.keys(currentSeatsData).forEach((sKey) => {
+            if (currentSeatsData[sKey] && currentSeatsData[sKey].guestId === myGuestId) {
+              oldSeatId = sKey;
+              if (currentSeatsData[sKey].name) savedName = currentSeatsData[sKey].name;
+            }
+          });
+
+          // Nếu đã có ghế cũ -> Hỏi chuyển chỗ (tự động xóa ghế cũ)
+          if (oldSeatId) {
+            const ok = confirm(`Bạn đang ngồi ở một ghế khác. Bạn có muốn chuyển sang Bàn ${t} - Ghế ${idx + 1} không?`);
+            if (!ok) return;
+
+            const updates = {};
+            updates[`seats/${oldSeatId}`] = null; // Trả lại ghế cũ thành Trống
+            updates[`seats/${id}`] = {
+              guestId: myGuestId,
+              avatar: selectedAvatar,
+              name: savedName || "Khách mời"
+            };
+            await set(ref(db, `seats/${oldSeatId}`), null);
+            await set(ref(db, `seats/${id}`), updates[`seats/${id}`]);
+            return;
+          }
+
+          // 3. Nếu chưa ngồi ghế nào -> Hỏi tên lần đầu và đặt ghế
+          const guestName = prompt("Nhập tên của bạn để hiển thị trên ghế:", savedName);
+          if (!guestName || !guestName.trim()) return;
+
+          localStorage.setItem("ryokoh_guest_name", guestName.trim());
+          await set(ref(db, `seats/${id}`), {
+            guestId: myGuestId,
             avatar: selectedAvatar,
-            name: guestName.trim(),
-            pin: pin.trim()
+            name: guestName.trim()
           });
         };
+
         wrap.appendChild(btn); seatEls[id] = btn;
       });
       hall.appendChild(wrap);
     }
 
     onValue(ref(db, "seats"), (s) => {
-      const seats = s.val() || {};
+      currentSeatsData = s.val() || {};
       Object.keys(seatEls).forEach((id) => {
-        const el = seatEls[id], data = seats[id];
+        const el = seatEls[id], data = currentSeatsData[id];
         if (data) {
           el.classList.add("taken");
           const avatarUrl = typeof data === "string" ? data : data.avatar;
           const guestName = typeof data === "object" && data.name ? data.name : "Khách mời";
-          const seatPin = typeof data === "object" && data.pin ? data.pin : "ryokoh";
-          el.dataset.name = guestName;
-          el.dataset.pin = seatPin;
           el.title = guestName;
           el.innerHTML = `<img src="${avatarUrl}" alt="${guestName}">`;
         } else {
           el.classList.remove("taken");
-          el.dataset.name = "";
-          el.dataset.pin = "";
           el.title = "";
           el.textContent = "Trống";
         }
       });
     });
-
     let lastTime = 0;
     window.celebrate = (type, text) => { spawnBurst(type); set(ref(db, "ceremony"), { type, text, time: Date.now() }); };
     onValue(ref(db, "ceremony"), (s) => {
