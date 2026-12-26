@@ -151,7 +151,7 @@
     .cake-caption { font-size: 13px; color: var(--silver); font-style: italic; margin-top: -4px; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9); }
 
     /* === KHUNG BÀN TIỆC & 6 GHẾ XUNG QUANH === */
-    .table-box {
+    .table-wrap {
       position: relative;
       width: 148px;
       height: 148px;
@@ -161,11 +161,11 @@
       justify-content: center;
       z-index: 2;
     }
-    .table-circle {
+    .table-core {
       width: 72px;
       height: 72px;
       border-radius: 50%;
-      background: radial-gradient(circle at 30% 30%, #2a2a32, #121216);
+      background: radial-gradient(circleat 30% 30%, #2a2a32, #121216);
       border: 1.5px solid rgba(255, 255, 255, 0.65);
       box-shadow: 0 8px 18px rgba(0,0,0,0.9), 0 0 15px rgba(255,255,255,0.2), inset 0 0 10px rgba(255,255,255,0.15);
       display: flex;
@@ -527,10 +527,6 @@
       angles.forEach((deg, idx) => {
         const id = `t${t}_s${idx + 1}`;
         const btn = document.createElement("div"); btn.className = "seat"; btn.textContent = "Trống";
-        const rad = (deg * Math.PI) / 180;
-        btn.style.left = (82.5 + 62 * Math.cos(rad) - 21) + "px";
-        btn.style.top = (82.5 + 62 * Math.sin(rad) - 21) + "px";
-
         btn.onclick = async () => {
           const seatInfo = currentSeatsData[id];
 
