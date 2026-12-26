@@ -462,24 +462,40 @@ body::before {
       fxLayer.appendChild(b);
     }
 
-    function spawnBurst(type) {
-      const icons = type === "flower" ? ["🤍","🕊️","🌸","💮"] : type === "champagne" ? ["🥂","🍾","🫧","🍻"] : ["✨","⚡️","💫","⭐"];
-      for (let i = 0; i < 35; i++) {
-        const el = document.createElement("div"); el.className = "burst-item";
-        el.textContent = icons[Math.floor(Math.random() * icons.length)];
-        el.style.left = Math.random() * 100 + "vw";
-        el.style.top = type === "firework" ? (20 + Math.random() * 50) + "vh" : "-30px";
-        el.style.fontSize = (18 + Math.random() * 16) + "px";
-        fxLayer.appendChild(el);
-        requestAnimationFrame(() => {
-          const y = type === "firework" ? (Math.random() - 0.5) * 300 : window.innerHeight + 50;
-          el.style.transform = `translate(${(Math.random()-0.5)*200}px, ${y}px) rotate(${Math.random()*360}deg)`;
-          el.style.opacity = "0";
-        });
-        setTimeout(() => el.remove(), 2500);
-      }
-    }
+        function spawnBurst(type) {
+      const icons = type === "flower" ? ["🤍","🕊️","🌸","💮"] 
+                  : type === "champagne" ? ["🥂","🍾","🫧","✨"] 
+                  : type === "cake" ? ["🍓","🍰","🎂","✨"] 
+                  : ["✨","⚡️","💫","⭐"];
 
+      // Tạo 3 cụm pháo nổ bung tỏa ngẫu nhiên giữa lễ đường
+      const bursts = 3;
+      for (let b = 0; b < bursts; b++) {
+        const centerX = 20 + Math.random() * 60; // Vị trí ngang 20% - 80%
+        const centerY = 20 + Math.random() * 45; // Vị trí dọc 20% - 65%
+
+        for (let i = 0; i < 16; i++) {
+          const el = document.createElement("div");
+          el.className = "burst-item";
+          el.textContent = icons[Math.floor(Math.random() * icons.length)];
+          el.style.left = centerX + "vw";
+          el.style.top = centerY + "vh";
+          el.style.fontSize = (20 + Math.random() * 16) + "px";
+          fxLayer.appendChild(el);
+
+          // Tính góc bắn tỏa tròn 360 độ như pháo sáng
+          const angle = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.4;
+          const distance = 90 + Math.random() * 160;
+          const tx = Math.cos(angle) * distance;
+          const ty = Math.sin(angle) * distance;
+
+          requestAnimationFrame(() => {
+            el.style.transform = `translate(${tx}px, ${ty}px) scale(1.25) rotate(${Math.random() * 360}deg)`;
+            el.style.opacity = "0";
+          });
+          setTimeout(() => el.remove(), 2500);
+        }
+      }
     let audioCtx = null, isPlaying = false, noteTimer = null, step = 0;
     const notes = [523.25, 659.25, 783.99, 1046.5, 987.77, 783.99, 659.25, 587.33];
     const musicBtn = document.getElementById("music-btn");
@@ -573,12 +589,29 @@ body::before {
       const core = document.createElement("div"); core.className = "table-core";
       core.innerHTML = `<b>Bàn ${t}</b><span class="menu-tag">📜 Menu</span>`;
       core.onclick = () => {
-  document.getElementById("menu-table-title").textContent = `✧ Thực Đơn Bàn ${t} ✧`;
-  document.getElementById("menu-items-list").innerHTML = `
-    <div style="text-align:left; margin:10px 0; padding-bottom:8px; border-bottom:1px dashed #444;"><small style="color:#aaa">KHAI VỊ</small><br><b>🥟 Sủi Cảo Nhật Gyoza Áp Chảo</b></div>
-    <div style="text-align:left; margin:10px 0; padding-bottom:8px; border-bottom:1px dashed #444;"><small style="color:#aaa">MÓN CHÍNH</small><br><b>🥩 Thịt Nướng Yakiniku Thượng Hạng</b></div>
-    <div style="text-align:left; margin:10px 0;"><small style="color:#aaa">MÓN NÓNG</small><br><b>🍜 Mì Ramen Nước Dùng Đậm Đà</b></div>`;
-  document.getElementById("menu-modal").classList.add("open");
+        document.getElementById("menu-table-title").textContent = `✧ Thực Đơn Bàn ${t} ✧`;
+        document.getElementById("menu-items-list").innerHTML = `
+          <div style="max-height: 300px; overflow-y: auto; padding-right: 4px;">
+            <div style="text-align:left; margin:8px 0; padding-bottom:6px; border-bottom:1px dashed #444;">
+              <small style="color:#aaa">KHAI VỊ 1</small><br><b>🥟 Sủi Cảo Nhật Gyoza Áp Chảo</b>
+            </div>
+            <div style="text-align:left; margin:8px 0; padding-bottom:6px; border-bottom:1px dashed #444;">
+              <small style="color:#aaa">KHAI VỊ 2</small><br><b>🍣 Cá Hồi Na Uy Áp Chảo Sốt Trứng Cá</b>
+            </div>
+            <div style="text-align:left; margin:8px 0; padding-bottom:6px; border-bottom:1px dashed #444;">
+              <small style="color:#aaa">SÚP HOÀNG GIA</small><br><b>🍲 Súp Kem Nấm Truffle Đen Tuyết Trắng</b>
+            </div>
+            <div style="text-align:left; margin:8px 0; padding-bottom:6px; border-bottom:1px dashed #444;">
+              <small style="color:#aaa">MÓN CHÍNH</small><br><b>🥩 Thịt Nướng Yakiniku Bò Wagyu Thượng Hạng</b>
+            </div>
+            <div style="text-align:left; margin:8px 0; padding-bottom:6px; border-bottom:1px dashed #444;">
+              <small style="color:#aaa">MÓN NÓNG</small><br><b>🍜 Mì Ramen Nước Dùng Hầm Xương Đậm Đà</b>
+            </div>
+            <div style="text-align:left; margin:8px 0;">
+              <small style="color:#aaa">TRÁNG MIỆNG & ĐỒ UỐNG</small><br><b>🍰 Bánh Kem Dâu Tây Hoàng Gia & Sâm Panh Bạc</b>
+            </div>
+          </div>`;
+        document.getElementById("menu-modal").classList.add("open");
       };
       wrap.appendChild(core);
 
