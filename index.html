@@ -218,7 +218,7 @@
     let targetGroom = 1;
     const groomInput = document.getElementById("groom-file-input");
     window.triggerGroomUpload = (num) => {
-      const pw = prompt("Nhập mật khẩu chú rể để đổi ảnh (ryokoh):");
+      const pw = prompt("Nhập mật khẩu chú rể để đổi ảnh");
       if (pw === null) return;
       if (pw.trim().toLowerCase() !== "ryokoh") return alert("Sai mật khẩu rồi!");
       targetGroom = num; groomInput.value = ""; groomInput.click();
@@ -266,23 +266,69 @@
       };
       wrap.appendChild(core);
 
-      angles.forEach((deg, idx) => {
+            angles.forEach((deg, idx) => {
         const id = `t${t}_s${idx + 1}`, rad = deg * Math.PI / 180;
         const btn = document.createElement("div"); btn.className = "seat";
         btn.style.left = (82.5 + 64 * Math.cos(rad) - 21) + "px";
         btn.style.top = (82.5 + 64 * Math.sin(rad) - 21) + "px";
         btn.textContent = "Trống";
-        btn.onclick = () => set(ref(db, `seats/${id}`), btn.dataset.avatar === selectedAvatar ? null : selectedAvatar);
+
+        // ĐOẠN CODE MỚI: Khóa ghế + hỏi tên & mật khẩu
+        btn.onclick = () => {
+          // Trường hợp 1: Ghế đã có người ngồi -> Chỉ cho phép hủy ghế nếu nhập đúng mật khẩu đã đặt
+          if (btn.classList.contains("taken")) {
+            const inputPin = prompt(`Ghế này đã được "${btn.dataset.name}" đặt trước.\nNếu là bạn và muốn rời ghế, hãy nhập mật khẩu của ghế này:`);
+            if (inputPin === null) return;
+            if (inputPin.trim() === btn.dataset.pin) {
+              set(ref(db, `seats/${id}`), null);
+              alert("Đã trả lại ghế trống!");
+            } else {
+              alert("Sai mật khẩu! Bạn không thể ngồi đè hoặc xóa ghế của người khác.");
+            }
+            return;
+          }
+
+          // Trường hợp 2: Ghế đang trống -> Yêu cầu nhập tên và đặt mật khẩu giữ ghế
+          const guestName = prompt("Nhập tên của bạn để hiển thị trên ghế:");
+          if (!guestName || !guestName.trim()) return;
+
+          const pin = prompt("Đặt một mật khẩu ngắn (VD: 1234) để khóa ghế, tránh người khác bấm nhầm:");
+          if (!pin || !pin.trim()) return;
+
+          set(ref(db, `seats/${id}`), {
+            avatar: selectedAvatar,
+            name: guestName.trim(),
+            pin: pin.trim()
+          });
+        };
+
         wrap.appendChild(btn); seatEls[id] = btn;
       });
       hall.appendChild(wrap);
     }
+
     onValue(ref(db, "seats"), (s) => {
       const seats = s.val() || {};
       Object.keys(seatEls).forEach((id) => {
-        const el = seatEls[id];
-        if (seats[id]) { el.classList.add("taken"); el.dataset.avatar = seats[id]; el.innerHTML = `<img src="${seats[id]}">`; }
-        else { el.classList.remove("taken"); el.dataset.avatar = ""; el.textContent = "Trống"; }
+        const el = seatEls[id], data = seats[id];
+        if (data) {
+          el.classList.add("taken");
+          // Hỗ trợ cả dữ liệu cũ (chỉ có link ảnh) và dữ liệu mới (có kèm tên + mật khẩu)
+          const avatarUrl = typeof data === "string" ? data : data.avatar;
+          const guestName = typeof data === "object" && data.name ? data.name : "Khách mời";
+          const seatPin = typeof data === "object" && data.pin ? data.pin : "ryokoh";
+
+          el.dataset.name = guestName;
+          el.dataset.pin = seatPin;
+          el.title = guestName; // Di chuột vào sẽ thấy tên khách
+          el.innerHTML = `<img src="${avatarUrl}" alt="${guestName}">`;
+        } else {
+          el.classList.remove("taken");
+          el.dataset.name = "";
+          el.dataset.pin = "";
+          el.title = "";
+          el.textContent = "Trống";
+        }
       });
     });
 
