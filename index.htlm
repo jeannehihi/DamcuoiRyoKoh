@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tiệc Cưới Online</title>
+  <style>
+    * { box-sizing: border-box; font-family: sans-serif; }
+    body {
+      margin: 0; background: #fff5f7; color: #4a2c2a;
+      display: flex; flex-direction: column; align-items: center;
+    }
+    header {
+      text-align: center; padding: 16px; width: 100%;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      color: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    header h1 { margin: 0; font-size: 22px; }
+    header p { margin: 4px 0 0; font-size: 13px; }
+
+    /* Bảng nhập tên & chọn ảnh nhân vật */
+    .control-box {
+      background: #fff; padding: 12px 16px; margin: 12px;
+      border-radius: 14px; box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      width: 92%; max-width: 480px; text-align: center;
+    }
+    .control-box input {
+      width: 100%; padding: 10px; border: 1px solid #f3c1c6;
+      border-radius: 8px; margin-bottom: 10px; font-size: 14px;
+    }
+    .avatars { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+    .avatar-btn {
+      width: 52px; height: 52px; padding: 3px; border: 2px solid transparent;
+      border-radius: 12px; background: #fff0f3; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .avatar-btn img {
+      width: 100%; height: 100%; object-fit: cover; border-radius: 8px;
+    }
+    .avatar-btn.active { border-color: #e63946; background: #ffe3e8; transform: scale(1.1); }
+
+    /* Sảnh tiệc cưới */
+    .hall {
+      width: 94%; max-width: 520px; background: #fff;
+      border: 3px solid #f7cad0; border-radius: 20px;
+      padding: 16px; margin-bottom: 24px; position: relative;
+      box-shadow: 0 8px 20px rgba(238,156,167,0.2);
+    }
+    .stage {
+      background: linear-gradient(to right, #ffccd5, #ffb3c1, #ffccd5);
+      border-radius: 14px; padding: 14px; text-align: center;
+      margin-bottom: 24px; border: 2px dashed #ff758f;
+    }
+    .grooms {
+      display: flex; justify-content: center; align-items: center; gap: 12px;
+      margin-bottom: 6px;
+    }
+    .grooms img {
+      width: 64px; height: 64px; object-fit: cover;
+      border-radius: 50%; border: 3px solid #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    .tables-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 22px;
+    }
+    .table-wrap {
+      display: flex; flex-direction: column; align-items: center;
+    }
+    .table-circle {
+      width: 130px; height: 130px; border-radius: 50%;
+      background: #fff0f3; border: 3px solid #ff8fa3;
+      position: relative; display: flex; align-items: center; justify-content: center;
+      font-weight: bold; font-size: 13px; color: #c9184a;
+      margin: 22px 0;
+    }
+    .seat {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: #fff; border: 2px dashed #ff8fa3;
+      position: absolute; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      font-size: 11px; cursor: pointer; transition: all 0.3s ease;
+    }
+    .seat.occupied {
+      border-style: solid; border-color: #e63946;
+      background: #ffe5ec; transform: scale(1.12);
+    }
+    .seat img {
+      width: 42px; height: 42px; object-fit: cover; border-radius: 50%;
+    }
+    .seat .guest-name {
+      position: absolute; bottom: -16px; background: #c9184a;
+      color: #fff; padding: 1px 6px; border-radius: 6px;
+      font-size: 9px; white-space: nowrap; z-index: 2;
+    }
+    .s1 { top: -24px; left: 39px; }
+    .s2 { bottom: -24px; left: 39px; }
+    .s3 { left: -24px; top: 39px; }
+    .s4 { right: -24px; top: 39px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>💒 Lễ Thành Hôn: Shisaka Ryoto & Koizumi Kohsaku</h1>
+    <p>Nhập tên, chọn nhân vật và chạm vào ghế trống để vào bàn tiệc nhé!</p>
+  </header>
+
+  <div class="control-box">
+    <input type="text" id="guestName" placeholder="Nhập tên của bạn..." maxlength="15" />
+    <div class="avatars" id="avatarList">
+      <!-- Thay tên file ảnh nhân vật của bạn ở đây -->
+      <button class="avatar-btn active" data-img="nv1.png"><img src="nv1.png" alt="NV1"></button>
+      <button class="avatar-btn" data-img="nv2.png"><img src="nv2.png" alt="NV2"></button>
+      <button class="avatar-btn" data-img="nv3.png"><img src="nv3.png" alt="NV3"></button>
+      <button class="avatar-btn" data-img="nv4.png"><img src="nv4.png" alt="NV4"></button>
+    </div>
+  </div>
+
+  <div class="hall">
+    <div class="stage">
+      <div class="grooms">
+        <!-- Thay tên file ảnh 2 chú rể ở đây -->
+        <img src="chure1.png" alt="Chú rể 1">
+        <span style="font-size: 24px;">💍</span>
+        <img src="chure2.png" alt="Chú rể 2">
+      </div>
+      <strong>Sân Khấu Hôn Lễ</strong>
+    </div>
+
+    <div class="tables-grid" id="tablesGrid"></div>
+  </div>
+
+  <script>
+    let selectedImg = "nv1.png";
+    const avatarBtns = document.querySelectorAll(".avatar-btn");
+    avatarBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        avatarBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedImg = btn.dataset.img;
+      });
+    });
+
+    const tablesGrid = document.getElementById("tablesGrid");
+    for (let t = 1; t <= 4; t++) {
+      const wrap = document.createElement("div");
+      wrap.className = "table-wrap";
+      wrap.innerHTML = `
+        <div class="table-circle">
+          Bàn ${t}
+          <div class="seat s1" data-seat="B${t}-1">Ghế</div>
+          <div class="seat s2" data-seat="B${t}-2">Ghế</div>
+          <div class="seat s3" data-seat="B${t}-3">Ghế</div>
+          <div class="seat s4" data-seat="B${t}-4">Ghế</div>
+        </div>
+      `;
+      tablesGrid.appendChild(wrap);
+    }
+
+    document.querySelectorAll(".seat").forEach(seat => {
+      seat.addEventListener("click", () => {
+        const nameInput = document.getElementById("guestName").value.trim();
+        if (!nameInput) {
+          alert("Bạn nhập tên trước khi chọn ghế nhé!");
+          return;
+        }
+        document.querySelectorAll(".seat.my-seat").forEach(old => {
+          old.classList.remove("occupied", "my-seat");
+          old.innerHTML = "Ghế";
+        });
+        seat.classList.add("occupied", "my-seat");
+        seat.innerHTML = `<img src="${selectedImg}" alt="avatar"><span class="guest-name">${nameInput}</span>`;
+      });
+    });
+  </script>
+</body>
+</html>
