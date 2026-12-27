@@ -972,7 +972,20 @@ onValue(ref(db,'gifts'),s=>{
     }
     _oRnd(sc,cm);
   };
-})();       
-    </script>
+})();      
+    })();
+  </script>
+  <!-- Khung phát nhạc Playlist Cưới SoundCloud -->
+<div style="position: fixed; bottom: 15px; left: 15px; z-index: 9999; width: 310px; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.45); border: 1px solid rgba(255,255,255,0.2); background: #111;">
+  <iframe id="sc-wedding-player" width="100%" height="130" scrolling="no" frameborder="no" allow="autoplay"></iframe>
+</div>
+
+<script>
+  const playlistUrl = "https://soundcloud.com" + "/v-n-kh-nh-nguy-n-912515974/sets/wedding";
+  const playerHost = "https://soundcloud.com" + "/player/?url=";
+  const options = "&color=%23ffffff&auto_play=true&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false";
+  
+  document.getElementById("sc-wedding-player").src = playerHost + encodeURIComponent(playlistUrl) + options;
+</script>
 </body>
 </html>
