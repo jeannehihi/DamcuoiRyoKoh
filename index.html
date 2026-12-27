@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Hôn Lễ — Shisaka Ryoto &amp; Koizumi Kohsaku</title>
+  <title>Hôn Lễ Cổ Tích 3D — Shisaka Ryoto &amp; Koizumi Kohsaku</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
@@ -16,11 +16,11 @@
   </script>
   <style>
     :root {
-      --black: #0e0e11;
+      --black: #0e0e12;
       --white: #ffffff;
       --ivory: #f8f7f3;
       --silver: #d4d4d8;
-      --glass: rgba(14, 14, 18, 0.78);
+      --glass: rgba(12, 12, 16, 0.8);
       --border: rgba(255, 255, 255, 0.25);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -28,7 +28,7 @@
       width: 100%; height: 100%; overflow: hidden;
       background: #121216; color: var(--white);
       font-family: 'Cormorant Garamond', Georgia, serif;
-      touch-action: none;
+      touch-action: none; user-select: none;
     }
     .title-font { font-family: 'Cinzel', 'Playfair Display', 'Cormorant Garamond', serif; letter-spacing: 0.7px; }
     .script-font { font-family: 'Great Vibes', cursive; font-weight: 400; }
@@ -44,7 +44,7 @@
     }
     #loading-screen.hide { opacity: 0; visibility: hidden; pointer-events: none; }
     .load-script { font-size: clamp(44px, 9vw, 68px); color: #fff; text-shadow: 0 0 24px rgba(255,244,210,0.6); }
-    .load-sub { margin-top: 8px; font-size: 16px; color: var(--silver); letter-spacing: 1.5px; font-style: italic; }
+    .load-sub { margin-top: 8px; font-size: 16px; color: var(--silver); letter-spacing: 1.4px; font-style: italic; }
     .spinner {
       width: 34px; height: 34px; margin-top: 20px; border-radius: 50%;
       border: 2px solid rgba(255,255,255,0.2); border-top-color: #fff;
@@ -56,12 +56,12 @@
       position: fixed; inset: 0; background: #fff; opacity: 0;
       pointer-events: none; z-index: 1600; transition: opacity 0.12s ease;
     }
-    .camera-flash.active { opacity: 0.92; }
+    .camera-flash.active { opacity: 0.9; }
 
     /* HUD TRÊN CÙNG */
     .hud-top {
       position: fixed; top: 10px; left: 50%; transform: translateX(-50%);
-      width: min(96vw, 960px); z-index: 30;
+      width: min(96vw, 980px); z-index: 30;
       display: flex; flex-direction: column; align-items: center; gap: 6px;
       pointer-events: none;
     }
@@ -79,27 +79,41 @@
     }
     .top-right { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
     .toast-banner {
-      padding: 4px 16px; border-radius: 999px; background: rgba(14,14,18,0.74);
+      padding: 4px 16px; border-radius: 999px; background: rgba(12,12,16,0.78);
       backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.22);
       font-size: 14px; font-style: italic; color: #f8f7f3; text-align: center; max-width: 94vw;
     }
-    .hint-pill {
-      padding: 2px 12px; border-radius: 999px; background: rgba(255,255,255,0.88);
-      color: #111; font-size: 11.5px; font-weight: 700; transition: opacity 0.8s ease;
-    }
-    .hint-pill.fade { opacity: 0; }
 
-    /* KHUNG CHAT NỔI GÓC TRÁI DƯỚI */
+    /* JOYSTICK KIỂU LIÊN QUÂN */
+    #joystick-zone {
+      position: fixed; left: 16px; bottom: 72px; z-index: 34;
+      width: 108px; height: 108px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.10) 0%, rgba(12,12,16,0.45) 75%);
+      border: 2px solid rgba(255,255,255,0.34);
+      backdrop-filter: blur(6px);
+      display: flex; align-items: center; justify-content: center;
+      touch-action: none; cursor: grab;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.42), inset 0 0 18px rgba(255,255,255,0.08);
+    }
+    #joystick-zone:active { cursor: grabbing; border-color: rgba(255,255,255,0.7); }
+    #joystick-knob {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ffffff, #d4d4d8 65%, #71717a 100%);
+      border: 2px solid #111114;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.55);
+      pointer-events: none;
+      transform: translate(0px, 0px);
+    }
+
+    /* KHUNG CHAT NỔI GÓC PHẢI DƯỚI */
     .chat-widget {
-      position: fixed; left: 12px; bottom: 68px; z-index: 35;
-      width: min(86vw, 310px);
+      position: fixed; right: 12px; bottom: 72px; z-index: 35;
+      width: min(76vw, 300px);
       display: flex; flex-direction: column;
-      background: rgba(12, 12, 16, 0.84); backdrop-filter: blur(12px);
+      background: rgba(12, 12, 16, 0.85); backdrop-filter: blur(12px);
       border: 1px solid var(--border); border-radius: 16px;
       box-shadow: 0 12px 30px rgba(0,0,0,0.52);
-      overflow: hidden;
-      transition: all 0.2s ease;
-      touch-action: auto;
+      overflow: hidden; touch-action: auto; user-select: text;
     }
     .chat-widget.collapsed { width: auto; border-radius: 999px; }
     .chat-header {
@@ -108,9 +122,9 @@
       background: rgba(255,255,255,0.08);
     }
     .chat-widget.collapsed .chat-body { display: none; }
-    .chat-body { display: flex; flex-direction: column; padding: 8px; gap: 7px; }
+    .chat-body { display: flex; flex-direction: column; padding: 8px; gap: 6px; }
     .chat-messages {
-      max-height: 168px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px;
+      max-height: 160px; overflow-y: auto; display: flex; flex-direction: column; gap: 5px;
       padding-right: 3px; font-size: 14px;
     }
     .chat-msg {
@@ -122,13 +136,13 @@
     .chat-input-row input {
       flex: 1; min-width: 0; background: #09090b; color: #fff;
       border: 1px solid rgba(255,255,255,0.3); border-radius: 999px;
-      padding: 6px 10px; font-family: inherit; font-size: 14px;
+      padding: 6px 10px; font-family: inherit; font-size: 14px; user-select: text;
     }
 
     /* HUD DƯỚI CÙNG */
     .hud-bottom {
       position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%);
-      width: min(98vw, 980px); z-index: 30;
+      width: min(98vw, 1020px); z-index: 30;
       display: flex; justify-content: center; pointer-events: none;
     }
     .dock-row {
@@ -166,7 +180,7 @@
       position: fixed; inset: 0; z-index: 1200;
       background: rgba(0,0,0,0.72); backdrop-filter: blur(6px);
       display: none; align-items: center; justify-content: center; padding: 14px;
-      touch-action: auto;
+      touch-action: auto; user-select: text;
     }
     .modal-backdrop.open { display: flex; }
     .card {
@@ -204,7 +218,7 @@
       padding: 10px; margin-bottom: 10px;
     }
     #face-preview-canvas {
-      width: 78px; height: 78px; border-radius: 50%;
+      width: 82px; height: 82px; border-radius: 50%;
       background: #f9dcc4; border: 2px solid #111;
     }
 
@@ -225,11 +239,11 @@
     .form-row { display: flex; gap: 6px; align-items: center; }
     .input-light {
       width: 100%; background: #fff; border: 1px solid #27272a; color: #111;
-      padding: 8px 12px; border-radius: 10px; font-family: inherit; font-size: 15px;
+      padding: 8px 12px; border-radius: 10px; font-family: inherit; font-size: 15px; user-select: text;
     }
     .input-dark {
       width: 100%; background: #09090b; border: 1px solid rgba(255,255,255,0.34); color: #fff;
-      padding: 8px 12px; border-radius: 10px; font-family: inherit; font-size: 15px;
+      padding: 8px 12px; border-radius: 10px; font-family: inherit; font-size: 15px; user-select: text;
     }
     .list-box { display: flex; flex-direction: column; gap: 8px; max-height: 210px; overflow-y: auto; padding-right: 4px; }
     .wish-item {
@@ -249,12 +263,15 @@
       background: rgba(255,255,255,0.06); border: 1px dashed rgba(255,255,255,0.3);
       border-radius: 12px; padding: 12px; margin-bottom: 12px; text-align: center;
     }
-    .photo-preview-big {
-      width: 100%; max-height: 210px; object-fit: cover; object-position: center 22%;
-      border-radius: 12px; border: 2px solid #fff; background: #202026; margin-bottom: 10px;
+    .slot-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 8px 10px; border-radius: 12px;
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.2);
+      margin-bottom: 8px;
     }
-    .upload-disabled { opacity: 0.42; pointer-events: none; }
-    .photo-status { text-align: center; font-size: 13.5px; font-style: italic; color: #fef08a; min-height: 20px; margin-top: 8px; }
+    .slot-thumb { width: 52px; height: 52px; border-radius: 8px; object-fit: cover; background: #222; border: 1px solid #fff; flex-shrink: 0; }
+    .upload-disabled { opacity: 0.4; pointer-events: none; }
+    .photo-status { text-align: center; font-size: 13px; font-style: italic; color: #fef08a; min-height: 20px; margin-top: 6px; }
 
     .polaroid {
       position: relative; width: 100%; max-width: 340px; background: #fff; color: #111;
@@ -273,13 +290,16 @@
       .btn { padding: 4px 9px; font-size: 12px; }
       .toast-banner { font-size: 12.5px; padding: 3px 10px; }
       .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      #joystick-zone { width: 92px; height: 92px; left: 10px; bottom: 64px; }
+      #joystick-knob { width: 38px; height: 38px; }
+      .chat-widget { right: 8px; bottom: 64px; }
     }
   </style>
 </head>
 <body>
   <div id="loading-screen">
     <div class="load-script script-font">Ryoto &amp; Kohsaku</div>
-    <div class="load-sub" id="loading-text">Đang mở cửa lễ đường cổ tích 3D...</div>
+    <div class="load-sub" id="loading-text">Đang dựng lễ đường 3D sắc nét, sân vườn &amp; đội phục vụ...</div>
     <div class="spinner" id="loading-spinner"></div>
   </div>
 
@@ -295,15 +315,19 @@
       </div>
       <div class="top-right">
         <button class="btn btn-disco" type="button" id="disco-btn">🪩 Tắt đèn / Disco</button>
-        <button class="btn" type="button" onclick="openModal('modal-music')">🎵 Chọn nhạc</button>
-        <button class="btn btn-white" type="button" id="music-toggle-btn">▶ Nhạc</button>
+        <button class="btn" type="button" onclick="openModal('modal-music')">🎵 Nhạc</button>
+        <button class="btn btn-white" type="button" id="music-toggle-btn">🔊 Tự phát</button>
       </div>
     </div>
-    <div class="toast-banner" id="ceremony-msg">Chào mừng đến lễ đường 3D! Chạm sàn để đi • Kéo nhẹ để chỉnh góc nhìn</div>
-    <div class="hint-pill" id="hint-pill">🚶 Chạm sàn hoặc phím WASD để đi lại • Kéo nhẹ để đổi góc nhìn (không chóng mặt)</div>
+    <div class="toast-banner" id="ceremony-msg">Kéo cần xoay góc trái để đi • Chạm 2 chú rể để nghe lời cảm ơn tiếng Nhật!</div>
   </div>
 
-  <!-- KHUNG CHAT TRỰC TIẾP TRONG SẢNH -->
+  <!-- CẦN KÉO DI CHUYỂN KIỂU LIÊN QUÂN -->
+  <div id="joystick-zone" aria-label="Cần di chuyển">
+    <div id="joystick-knob"></div>
+  </div>
+
+  <!-- KHUNG CHAT NỔI -->
   <div class="chat-widget collapsed" id="chat-widget">
     <div class="chat-header" id="chat-toggle">
       <span>💬 Chat (<span id="chat-count">0</span>)</span>
@@ -312,20 +336,22 @@
     <div class="chat-body">
       <div class="chat-messages" id="chat-messages"></div>
       <div class="chat-input-row">
-        <input id="chat-input" placeholder="Nhắn gì đó với cả sảnh..." maxlength="120">
+        <input id="chat-input" placeholder="Nhắn gì đó..." maxlength="120">
         <button class="btn btn-white btn-xs" type="button" id="chat-send-btn">Gửi</button>
       </div>
     </div>
   </div>
 
-  <!-- HUD DƯỚI CÙNG -->
+  <!-- THANH HÀNH ĐỘNG DƯỚI CÙNG -->
   <div class="hud-bottom">
     <div class="dock-row">
       <button class="btn btn-white" type="button" onclick="openModal('modal-avatar')">👤 Tủ đồ &amp; Mặt</button>
       <button class="btn" type="button" id="dance-toggle-btn">💃 Nhảy</button>
       <button class="btn" type="button" onclick="triggerApplause()">👏 Vỗ tay</button>
       <button class="btn" type="button" onclick="openModal('modal-dining')">🍽️ Ăn uống</button>
-      <button class="btn" type="button" onclick="openModal('modal-photos')">🖼️ Ảnh đôi</button>
+      <button class="btn" type="button" onclick="interactWithGrooms()">🙏 Chào chú rể</button>
+      <button class="btn" type="button" onclick="triggerCoupleDance()">💑 2 chú rể nhảy đôi</button>
+      <button class="btn" type="button" onclick="openModal('modal-photos')">🖼️ Ảnh &amp; Giọng</button>
       <button class="btn" type="button" onclick="openModal('modal-wishes')">📖 Lưu bút (<span id="wish-count">0</span>)</button>
       <button class="btn" type="button" onclick="openModal('modal-gifts')">🎁 Quà (<span id="gift-count">0</span>)</button>
       <button class="btn" type="button" onclick="tossBouquet()">💐 Tung hoa</button>
@@ -335,18 +361,18 @@
     </div>
   </div>
 
-  <!-- MODAL TỦ ĐỒ & GƯƠNG MẶT TOMODACHI LIFE -->
+  <!-- MODAL TỦ ĐỒ & MẶT TOMODACHI LIFE -->
   <div class="modal-backdrop" id="modal-avatar" onclick="if(event.target===this)this.classList.remove('open')">
     <div class="card card-white">
       <button class="close-btn" type="button" onclick="closeModal('modal-avatar')">✕</button>
       <div class="card-title title-font">👤 Tủ Đồ &amp; Gương Mặt Chibi</div>
-      <div class="card-sub">Phong cách Tomodachi Life — đổi quần áo, tóc, mặt &amp; tên riêng của bạn</div>
+      <div class="card-sub">Mỗi người tự đổi quần áo, màu sắc, kiểu tóc &amp; mặt riêng</div>
 
       <div class="face-preview-wrap">
-        <canvas id="face-preview-canvas" width="160" height="160"></canvas>
+        <canvas id="face-preview-canvas" width="256" height="256"></canvas>
         <div style="flex:1;">
           <input class="input-light" id="player-name-input" placeholder="Tên của bạn..." maxlength="18" style="margin-bottom:6px;">
-          <div style="font-size:12.5px;color:#52525b;">Chỉnh xong bấm <b>Lưu diện mạo</b> để mọi người thấy ngay trên 3D!</div>
+          <div style="font-size:12.5px;color:#52525b;">Bấm <b>Lưu diện mạo</b> để thay đồ ngay trên 3D!</div>
         </div>
       </div>
 
@@ -357,11 +383,9 @@
         <button type="button" class="choice-chip-light" data-val="suit">🤵 Vest</button>
         <button type="button" class="choice-chip-light" data-val="cape">🧥 Áo choàng</button>
       </div>
-
       <div class="sec-label">2. Màu quần áo</div>
       <div class="swatch-row" id="cloth-colors"></div>
-
-      <div class="sec-label">3. Gương mặt (Tomodachi Life)</div>
+      <div class="sec-label">3. Gương mặt rõ nét</div>
       <div class="grid-4" id="face-choices">
         <button type="button" class="choice-chip-light active" data-val="happy">😄 Vui vẻ</button>
         <button type="button" class="choice-chip-light" data-val="sweet">😊 Dịu dàng</button>
@@ -372,7 +396,6 @@
         <button type="button" class="choice-chip-light" data-val="shy">🥰 Ngại ngùng</button>
         <button type="button" class="choice-chip-light" data-val="playful">😜 Lém lỉnh</button>
       </div>
-
       <div class="sec-label">4. Kiểu tóc &amp; Phụ kiện</div>
       <div class="grid-4" id="hair-choices">
         <button type="button" class="choice-chip-light active" data-val="bun">Búi nơ</button>
@@ -380,10 +403,8 @@
         <button type="button" class="choice-chip-light" data-val="short">Tóc ngắn</button>
         <button type="button" class="choice-chip-light" data-val="bow">Nơ lớn</button>
       </div>
-
       <div class="sec-label">5. Màu tóc</div>
       <div class="swatch-row" id="hair-colors"></div>
-
       <div class="sec-label">6. Tông da</div>
       <div class="swatch-row" id="skin-colors"></div>
 
@@ -391,15 +412,15 @@
     </div>
   </div>
 
-  <!-- MODAL ẢNH ĐÔI DUY NHẤT TRÊN SÂN KHẤU LỚN -->
+  <!-- MODAL ẢNH ĐÔI + MẶT THẬT 2 CHÚ RỂ + GIỌNG NÓI THẬT -->
   <div class="modal-backdrop" id="modal-photos" onclick="if(event.target===this)this.classList.remove('open')">
     <div class="card card-black">
       <button class="close-btn" type="button" onclick="closeModal('modal-photos')">✕</button>
-      <div class="card-title title-font">🖼️ Ảnh Đôi Sân Khấu Lớn</div>
-      <div class="card-sub">Sân khấu chỉ dùng 1 khung ảnh đôi duy nhất của Shisaka Ryoto &amp; Koizumi Kohsaku</div>
+      <div class="card-title title-font">🖼️ Ảnh Đôi, Mặt &amp; Giọng 2 Chú Rể</div>
+      <div class="card-sub">Tải ảnh sân khấu, ảnh mặt giống đời thực &amp; file ghi âm giọng nói thật từ điện thoại</div>
 
       <div class="photo-lock-box" id="photo-lock-box">
-        <div style="font-size:13.5px;margin-bottom:8px;">Nhập mật khẩu chú rể để mở khóa tải ảnh từ điện thoại:</div>
+        <div style="font-size:13.5px;margin-bottom:8px;">Nhập mật khẩu chú rể để mở khóa tải lên:</div>
         <div class="form-row">
           <input class="input-dark" type="password" id="photo-pw-input" placeholder="Mật khẩu...">
           <button class="btn btn-white" type="button" id="photo-unlock-btn">Mở khóa</button>
@@ -407,13 +428,36 @@
       </div>
 
       <div id="photo-slots-wrap" class="upload-disabled">
-        <img class="photo-preview-big" id="thumb-backdrop" alt="Ảnh đôi sân khấu">
-        <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
-          <label class="btn btn-white" for="file-backdrop">📷 Chọn ảnh đôi từ ĐT</label>
-          <button class="btn btn-danger" type="button" id="remove-backdrop-btn" style="display:none;">🗑️ Gỡ ảnh</button>
+        <div class="slot-row">
+          <img class="slot-thumb" id="thumb-backdrop" alt="Ảnh đôi">
+          <div style="flex:1;min-width:0;"><b>🖼️ Ảnh đôi sân khấu lớn</b><br><small>1 khung ảnh đôi duy nhất trên lễ đài</small></div>
+          <label class="btn btn-white btn-xs" for="file-backdrop">+ Ảnh</label>
+        </div>
+        <div class="slot-row">
+          <img class="slot-thumb" id="thumb-groom1" alt="Ryoto">
+          <div style="flex:1;min-width:0;"><b>👤 Mặt chibi Shisaka Ryoto</b><br><small>Ghép mặt thật lên nhân vật Ryoto</small></div>
+          <label class="btn btn-white btn-xs" for="file-groom1">+ Ảnh</label>
+        </div>
+        <div class="slot-row">
+          <img class="slot-thumb" id="thumb-groom2" alt="Kohsaku">
+          <div style="flex:1;min-width:0;"><b>👤 Mặt chibi Koizumi Kohsaku</b><br><small>Ghép mặt thật lên nhân vật Kohsaku</small></div>
+          <label class="btn btn-white btn-xs" for="file-groom2">+ Ảnh</label>
+        </div>
+        <div class="slot-row">
+          <div style="flex:1;min-width:0;"><b>🎙️ Giọng thật Ryoto (tiếng Nhật)</b><br><small id="voice1-lbl">Mặc định: giọng AI tiếng Nhật</small></div>
+          <label class="btn btn-white btn-xs" for="file-voice1">+ MP3/M4A</label>
+        </div>
+        <div class="slot-row">
+          <div style="flex:1;min-width:0;"><b>🎙️ Giọng thật Kohsaku (tiếng Nhật)</b><br><small id="voice2-lbl">Mặc định: giọng AI tiếng Nhật</small></div>
+          <label class="btn btn-white btn-xs" for="file-voice2">+ MP3/M4A</label>
         </div>
       </div>
+
       <input type="file" id="file-backdrop" accept="image/*">
+      <input type="file" id="file-groom1" accept="image/*">
+      <input type="file" id="file-groom2" accept="image/*">
+      <input type="file" id="file-voice1" accept="audio/*">
+      <input type="file" id="file-voice2" accept="audio/*">
       <div class="photo-status" id="photo-status"></div>
     </div>
   </div>
@@ -422,31 +466,31 @@
   <div class="modal-backdrop" id="modal-music" onclick="if(event.target===this)this.classList.remove('open')">
     <div class="card card-black">
       <button class="close-btn" type="button" onclick="closeModal('modal-music')">✕</button>
-      <div class="card-title title-font">🎵 Chọn Nhạc Lễ Đường</div>
-      <div class="card-sub">Nhạc lên để thưởng thức — khi nào muốn nhảy hãy bấm nút <b>💃 Nhảy</b>!</div>
+      <div class="card-title title-font">🎵 Nhạc Lễ Đường (Tự Phát &amp; Random)</div>
+      <div class="card-sub">Nhạc tự động phát ngẫu nhiên nhiều bài • Bạn vẫn có thể chọn bài hoặc tải MP3</div>
       <div class="grid-2" id="track-list">
-        <button type="button" class="choice-chip active" data-track="canon">🎼 Canon in D<br><small>Êm dịu • Cổ điển</small></button>
-        <button type="button" class="choice-chip" data-track="waltz">🎹 Waltz Cổ Tích<br><small>Lãng mạn • Nhẹ nhàng</small></button>
-        <button type="button" class="choice-chip" data-track="march">💒 Wedding March<br><small>Rộn ràng • Hân hoan</small></button>
-        <button type="button" class="choice-chip" data-track="party">🎶 Tiệc Disco<br><small>Sôi động • Bắt tai</small></button>
+        <button type="button" class="choice-chip active" data-track="canon">🎼 Canon in D</button>
+        <button type="button" class="choice-chip" data-track="waltz">🎹 Waltz Cổ Tích</button>
+        <button type="button" class="choice-chip" data-track="march">💒 Wedding March</button>
+        <button type="button" class="choice-chip" data-track="serenade">🌙 Dạ Khúc Tình Yêu</button>
+        <button type="button" class="choice-chip" data-track="party">🎶 Đêm Tiệc Disco</button>
+        <button type="button" class="choice-chip" id="random-track-btn" data-track="__rand__">🔀 Bài ngẫu nhiên</button>
       </div>
-      <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-        <label class="btn btn-white" for="custom-mp3-input">📂 Chọn nhạc MP3 trên máy</label>
+      <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+        <label class="btn btn-white" for="custom-mp3-input">📂 Chọn MP3 trên máy</label>
         <input type="file" id="custom-mp3-input" accept="audio/*">
-      </div>
-      <div style="text-align:center;">
-        <button class="btn btn-white" type="button" id="modal-play-btn">▶ Bắt đầu phát nhạc</button>
+        <button class="btn btn-white" type="button" id="modal-play-btn">⏸ Tạm dừng</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL ĂN UỐNG THẬT -->
+  <!-- MODAL ĂN UỐNG (ĐỒ ĂN/UỐNG CẠN DẦN RỒI TỰ BIẾN MẤT!) -->
   <div class="modal-backdrop" id="modal-dining" onclick="if(event.target===this)this.classList.remove('open')">
     <div class="card card-white">
       <button class="close-btn" type="button" onclick="closeModal('modal-dining')">✕</button>
       <div class="script-font" style="font-size:34px;text-align:center;line-height:1;">Royal Feast</div>
-      <div class="card-title title-font" id="menu-table-title">Ăn Uống Thật Tại Tiệc</div>
-      <div class="card-sub">Món ăn sẽ hiện thẳng trên tay chibi của bạn &amp; thực hiện động tác ăn/uống!</div>
+      <div class="card-title title-font">Ăn Uống Thật Tại Tiệc</div>
+      <div class="card-sub">Đồ ăn sẽ vơi dần, nước sẽ cạn dần — hết là đĩa/ly tự biến mất &amp; dừng trạng thái ăn!</div>
       <div class="grid-2" id="food-choices">
         <button type="button" class="choice-chip-light active" data-food="gyoza">🥟 Há Cảo Gyoza</button>
         <button type="button" class="choice-chip-light" data-food="salmon">🍣 Cá Hồi Na Uy</button>
@@ -458,8 +502,7 @@
         <button type="button" class="choice-chip-light" data-food="tea">🍵 Trà Hoa Cúc</button>
       </div>
       <div style="display:flex;flex-direction:column;gap:8px;">
-        <button class="btn btn-dark" type="button" onclick="eatSelectedFood()">🍽️ Cầm món &amp; Ăn ngay!</button>
-        <button class="btn btn-outline-dark" type="button" onclick="stopEating()">✋ Đặt đĩa/ly xuống</button>
+        <button class="btn btn-dark" type="button" onclick="eatSelectedFood()">🍽️ Cầm món &amp; Ăn/Uống ngay!</button>
         <button class="btn btn-dark" type="button" onclick="cheersAllTables()">🥂 Cụng ly cả sảnh (Cheers!)</button>
         <button class="btn btn-outline-dark" type="button" onclick="serveAllTables()">🍱 Dọn đĩa đồ ăn lên cả 6 bàn 3D</button>
       </div>
@@ -471,8 +514,7 @@
     <div class="card card-white">
       <button class="close-btn" type="button" onclick="closeModal('modal-wishes')">✕</button>
       <div class="card-title title-font">📖 Sổ Lưu Bút Chúc Phúc</div>
-      <div class="card-sub">Bấm <b>✏️ Sửa</b> để chỉnh lại lời chúc của bạn bất cứ lúc nào</div>
-
+      <div class="card-sub">Bấm <b>✏️ Sửa</b> để chỉnh lại lời chúc của bạn</div>
       <div class="wish-edit-box" id="wish-edit-box">
         <div style="font-size:13px;font-weight:700;">✏️ Đang chỉnh sửa lời chúc</div>
         <input class="input-light" id="edit-wish-name" placeholder="Tên người chúc...">
@@ -483,7 +525,6 @@
           <button class="btn btn-outline-dark btn-xs" type="button" id="cancel-edit-wish-btn">Hủy</button>
         </div>
       </div>
-
       <div class="form-col">
         <input class="input-light" id="wish-name" placeholder="Tên của bạn...">
         <input class="input-light" id="wish-text" placeholder="Lời chúc gửi hai chú rể...">
@@ -514,13 +555,11 @@
     </div>
   </div>
 
-  <!-- MODAL ẢNH POLAROID -->
+  <!-- MODAL POLAROID -->
   <div class="modal-backdrop" id="modal-photo" onclick="if(event.target===this)this.classList.remove('open')">
     <div class="polaroid">
       <button class="close-btn" style="color:#111;top:4px;right:8px;" type="button" onclick="closeModal('modal-photo')">✕</button>
-      <div class="polaroid-photo">
-        <img id="polaroid-full" alt="Ảnh đôi Ryoto & Kohsaku">
-      </div>
+      <div class="polaroid-photo"><img id="polaroid-full" alt="Ảnh đôi Ryoto & Kohsaku"></div>
       <div class="polaroid-caption script-font">Ryoto &amp; Kohsaku</div>
       <div class="polaroid-meta" id="polaroid-meta">Hôn Lễ Cổ Tích</div>
     </div>
@@ -533,7 +572,6 @@
 
     window.openModal = (id) => document.getElementById(id).classList.add('open');
     window.closeModal = (id) => document.getElementById(id).classList.remove('open');
-    setTimeout(() => document.getElementById('hint-pill').classList.add('fade'), 8000);
 
     // === FIREBASE ===
     const fbBase = "https://www.gstatic.com/firebasejs/10.8.0/";
@@ -542,13 +580,12 @@
     const dbUrl = "https://ryokoh-f2ffb-default-rtdb.asia-southeast1.firebasedatabase.app/";
     const db = getDatabase(initializeApp({ databaseURL: dbUrl }));
 
-    // === ĐỊNH DANH & TỦ ĐỒ CÁ NHÂN ===
+    // === ĐỊNH DANH & TỦ ĐỒ ===
     let myGuestId = localStorage.getItem("ryokoh_guest_id");
     if (!myGuestId) {
       myGuestId = "guest_" + Date.now() + "_" + Math.random().toString(36).substring(2, 8);
       localStorage.setItem("ryokoh_guest_id", myGuestId);
     }
-
     const HOST_PW = "ryokoh";
     let hostUnlocked = sessionStorage.getItem("ryokoh_host_unlocked") === "1";
 
@@ -557,215 +594,232 @@
     const SKIN_PALETTE  = ['#fce7d6', '#f9dcc4', '#f1c27d', '#c68642'];
 
     const FOOD_META = {
-      gyoza:     { label: '🥟 Há Cảo Gyoza', color: 0xeab308 },
-      salmon:    { label: '🍣 Cá Hồi Na Uy', color: 0xf97316 },
-      soup:      { label: '🥣 Súp Nấm Truffle', color: 0xd6d3d1 },
-      wagyu:     { label: '🥩 Bò Wagyu Nướng', color: 0x7f1d1d },
-      ramen:     { label: '🍜 Mì Ramen', color: 0xfbbf24 },
-      cake:      { label: '🍰 Bánh Kem Dâu', color: 0xf43f5e },
-      champagne: { label: '🥂 Sâm Panh Brut', color: 0xfef08a },
-      tea:       { label: '🍵 Trà Hoa Cúc', color: 0x84cc16 }
+      gyoza:     { label: '🥟 Há Cảo Gyoza', color: 0xeab308, isDrink: false },
+      salmon:    { label: '🍣 Cá Hồi Na Uy', color: 0xf97316, isDrink: false },
+      soup:      { label: '🥣 Súp Nấm Truffle', color: 0xd6d3d1, isDrink: true },
+      wagyu:     { label: '🥩 Bò Wagyu Nướng', color: 0x7f1d1d, isDrink: false },
+      ramen:     { label: '🍜 Mì Ramen', color: 0xfbbf24, isDrink: true },
+      cake:      { label: '🍰 Bánh Kem Dâu', color: 0xf43f5e, isDrink: false },
+      champagne: { label: '🥂 Sâm Panh Brut', color: 0xfef08a, isDrink: true },
+      tea:       { label: '🍵 Trà Hoa Cúc', color: 0x84cc16, isDrink: true }
     };
 
-    const defaultStyle = {
-      outfit: 'dress', clothColor: '#f5f4ef',
-      face: 'happy', hair: 'bun', hairColor: '#18181d', skinColor: '#f9dcc4'
-    };
+    const defaultStyle = { outfit: 'dress', clothColor: '#f5f4ef', face: 'happy', hair: 'bun', hairColor: '#18181d', skinColor: '#f9dcc4' };
     let myName = localStorage.getItem("ryokoh_guest_name") || "Khách mời";
     let myStyle = { ...defaultStyle };
     try { Object.assign(myStyle, JSON.parse(localStorage.getItem("ryokoh_style") || "{}")); } catch {}
+
     let myEating = '';
+    let myEatProgress = 0; // 1.0 -> 0.0 rồi tự biến mất!
     let myDancing = false;
-    let isClapping = false;
+    let myDanceStyle = 0;
     let clapEndTime = 0;
 
-    // === VẼ GƯƠNG MẶT CHIBI KIỂU TOMODACHI LIFE ===
-    function drawTomodachiFaceToCanvas(canvas, faceType = 'happy', skinColor = '#f9dcc4', dynamicState = '') {
+    // === VẼ MẶT SẮC NÉT 512x512 (CHÂN THỰC CHO 2 CHÚ RỂ & RÕ NÉT CHO KHÁCH) ===
+    function drawFaceCanvas(canvas, faceType = 'happy', skinColor = '#f9dcc4', dynState = '', realImg = null, isGroom = false) {
       const ctx = canvas.getContext('2d');
       const w = canvas.width, h = canvas.height;
       ctx.clearRect(0, 0, w, h);
 
-      // Nếu là preview canvas có nền tròn thì tô màu da
       if (canvas.id === 'face-preview-canvas') {
-        ctx.fillStyle = skinColor;
-        ctx.fillRect(0, 0, w, h);
+        ctx.fillStyle = skinColor; ctx.fillRect(0, 0, w, h);
       }
 
-      const cx = w / 2, cy = h * 0.52;
-      const eff = dynamicState === 'eat' ? 'eat'
-                : dynamicState === 'clap' ? 'calm'
-                : dynamicState === 'dance' ? 'star'
-                : faceType;
+      // Nếu có ảnh mặt thật của 2 chú rể -> ghép mềm vào khuôn mặt!
+      if (isGroom && realImg && realImg.complete && realImg.naturalWidth > 0) {
+        ctx.save();
+        ctx.beginPath();
+        ctx.ellipse(w/2, h*0.52, w*0.36, h*0.40, 0, 0, Math.PI*2);
+        ctx.clip();
+        const sc = Math.max((w*0.76)/realImg.naturalWidth, (h*0.84)/realImg.naturalHeight);
+        const dw = realImg.naturalWidth * sc, dh = realImg.naturalHeight * sc;
+        ctx.drawImage(realImg, (w - dw)/2, h*0.1 + (h*0.82 - dh)*0.22, dw, dh);
+        ctx.restore();
+        return;
+      }
 
-      // Má hồng đặc trưng Tomodachi
-      ctx.fillStyle = 'rgba(244, 128, 146, 0.48)';
-      ctx.beginPath(); ctx.ellipse(cx - w * 0.24, cy + h * 0.08, w * 0.09, h * 0.055, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.ellipse(cx + w * 0.24, cy + h * 0.08, w * 0.09, h * 0.055, 0, 0, Math.PI * 2); ctx.fill();
+      const cx = w/2, cy = h*0.52;
+      const eff = dynState === 'eat' ? 'eat' : dynState === 'clap' ? 'calm' : dynState === 'dance' ? 'star' : dynState === 'kiss' ? 'shy' : faceType;
 
-      // Lông mày mảnh
-      ctx.strokeStyle = '#1f1f24';
-      ctx.lineWidth = w * 0.025;
-      ctx.lineCap = 'round';
+      // Bóng khối mũi & gò má cho nét chân thực
+      ctx.fillStyle = 'rgba(180, 110, 90, 0.14)';
+      ctx.beginPath(); ctx.ellipse(cx, cy + h*0.03, w*0.035, h*0.095, 0, 0, Math.PI*2); ctx.fill();
+      ctx.fillStyle = 'rgba(244, 128, 146, 0.36)';
+      ctx.beginPath(); ctx.ellipse(cx - w*0.23, cy + h*0.09, w*0.09, h*0.048, 0, 0, Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.ellipse(cx + w*0.23, cy + h*0.09, w*0.09, h*0.048, 0, 0, Math.PI*2); ctx.fill();
+
+      // Lông mày sắc nét
+      ctx.strokeStyle = '#1d1b1a'; ctx.lineWidth = isGroom ? w*0.032 : w*0.026; ctx.lineCap = 'round';
       if (eff === 'cool') {
-        ctx.beginPath(); ctx.moveTo(cx - w*0.26, cy - h*0.18); ctx.lineTo(cx - w*0.09, cy - h*0.14); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(cx + w*0.26, cy - h*0.18); ctx.lineTo(cx + w*0.09, cy - h*0.14); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(cx - w*0.28, cy - h*0.18); ctx.lineTo(cx - w*0.08, cy - h*0.14); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(cx + w*0.28, cy - h*0.18); ctx.lineTo(cx + w*0.08, cy - h*0.14); ctx.stroke();
       } else {
-        ctx.beginPath(); ctx.arc(cx - w*0.17, cy - h*0.12, w*0.09, Math.PI*1.15, Math.PI*1.85); ctx.stroke();
-        ctx.beginPath(); ctx.arc(cx + w*0.17, cy - h*0.12, w*0.09, Math.PI*1.15, Math.PI*1.85); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(cx - w*0.27, cy - h*0.14); ctx.quadraticCurveTo(cx - w*0.17, cy - h*0.19, cx - w*0.08, cy - h*0.15); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(cx + w*0.27, cy - h*0.14); ctx.quadraticCurveTo(cx + w*0.17, cy - h*0.19, cx + w*0.08, cy - h*0.15); ctx.stroke();
       }
 
-      // Mắt
-      const lx = cx - w * 0.17, rx = cx + w * 0.17, ey = cy - h * 0.02;
-      const drawDotEye = (x, sparkle = false) => {
-        ctx.fillStyle = '#141418';
-        ctx.beginPath(); ctx.ellipse(x, ey, w * 0.06, h * 0.075, 0, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#ffffff';
-        ctx.beginPath(); ctx.arc(x - w*0.018, ey - h*0.028, w * (sparkle ? 0.026 : 0.018), 0, Math.PI * 2); ctx.fill();
-        if (sparkle) {
-          ctx.beginPath(); ctx.arc(x + w*0.02, ey + h*0.025, w * 0.014, 0, Math.PI * 2); ctx.fill();
+      const lx = cx - w*0.175, rx = cx + w*0.175, ey = cy - h*0.025;
+      const drawDetailedEye = (x, sparkle = false) => {
+        if (isGroom) {
+          // Mắt nam rõ nét bán chân thực (tròng trắng + mống mắt có chiều sâu + viền mi sắc)
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath(); ctx.ellipse(x, ey, w*0.08, h*0.055, 0, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = '#2a221d';
+          ctx.beginPath(); ctx.arc(x, ey, w*0.044, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = '#0a0a0c';
+          ctx.beginPath(); ctx.arc(x, ey, w*0.023, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath(); ctx.arc(x - w*0.016, ey - h*0.016, w*0.014, 0, Math.PI*2); ctx.fill();
+          ctx.strokeStyle = '#141418'; ctx.lineWidth = w*0.022;
+          ctx.beginPath(); ctx.arc(x, ey + h*0.018, w*0.082, Math.PI*1.12, Math.PI*1.88); ctx.stroke();
+        } else {
+          ctx.fillStyle = '#141418';
+          ctx.beginPath(); ctx.ellipse(x, ey, w*0.062, h*0.075, 0, 0, Math.PI*2); ctx.fill();
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath(); ctx.arc(x - w*0.018, ey - h*0.026, w*(sparkle ? 0.025 : 0.018), 0, Math.PI*2); ctx.fill();
+          if (sparkle) { ctx.beginPath(); ctx.arc(x + w*0.02, ey + h*0.024, w*0.013, 0, Math.PI*2); ctx.fill(); }
         }
       };
-      const drawArcEye = (x, up = true) => {
-        ctx.strokeStyle = '#141418'; ctx.lineWidth = w * 0.032;
-        ctx.beginPath();
-        if (up) ctx.arc(x, ey + h*0.025, w*0.072, Math.PI*1.15, Math.PI*1.85);
-        else ctx.arc(x, ey - h*0.02, w*0.07, Math.PI*0.15, Math.PI*0.85);
-        ctx.stroke();
+      const drawArcEye = (x) => {
+        ctx.strokeStyle = '#141418'; ctx.lineWidth = w*0.03;
+        ctx.beginPath(); ctx.arc(x, ey + h*0.025, w*0.072, Math.PI*1.15, Math.PI*1.85); ctx.stroke();
       };
 
-      if (eff === 'calm' || eff === 'eat') {
-        drawArcEye(lx, true); drawArcEye(rx, true);
-      } else if (eff === 'wink' || eff === 'playful') {
-        drawDotEye(lx, false); drawArcEye(rx, true);
-      } else if (eff === 'star' || eff === 'shy') {
-        drawDotEye(lx, true); drawDotEye(rx, true);
-      } else if (eff === 'cool') {
-        // Kính mát thời trang
+      if (eff === 'calm' || eff === 'eat') { drawArcEye(lx); drawArcEye(rx); }
+      else if (eff === 'wink' || eff === 'playful') { drawDetailedEye(lx, false); drawArcEye(rx); }
+      else if (eff === 'star' || eff === 'shy') { drawDetailedEye(lx, true); drawDetailedEye(rx, true); }
+      else if (eff === 'cool') {
         ctx.fillStyle = '#111114';
-        ctx.beginPath(); ctx.roundRect(cx - w*0.30, ey - h*0.075, w*0.24, h*0.145, 8); ctx.fill();
-        ctx.beginPath(); ctx.roundRect(cx + w*0.06, ey - h*0.075, w*0.24, h*0.145, 8); ctx.fill();
-        ctx.fillRect(cx - w*0.07, ey - h*0.03, w*0.14, h*0.028);
-        ctx.strokeStyle = 'rgba(255,255,255,0.55)'; ctx.lineWidth = w * 0.018;
-        ctx.beginPath(); ctx.moveTo(cx - w*0.24, ey - h*0.04); ctx.lineTo(cx - w*0.14, ey + h*0.04); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(cx + w*0.12, ey - h*0.04); ctx.lineTo(cx + w*0.22, ey + h*0.04); ctx.stroke();
-      } else {
-        drawDotEye(lx, false); drawDotEye(rx, false);
-      }
+        ctx.beginPath(); ctx.roundRect(cx-w*0.3, ey-h*0.075, w*0.24, h*0.14, 12); ctx.fill();
+        ctx.beginPath(); ctx.roundRect(cx+w*0.06, ey-h*0.075, w*0.24, h*0.14, 12); ctx.fill();
+        ctx.fillRect(cx-w*0.07, ey-h*0.03, w*0.14, h*0.028);
+      } else { drawDetailedEye(lx, false); drawDetailedEye(rx, false); }
 
-      // Mũi nhỏ đặc trưng Mii/Tomodachi
-      ctx.fillStyle = 'rgba(150, 96, 68, 0.35)';
-      ctx.beginPath(); ctx.arc(cx, cy + h*0.06, w*0.022, 0, Math.PI*2); ctx.fill();
+      // Sống mũi & cánh mũi
+      ctx.strokeStyle = 'rgba(120, 74, 52, 0.35)'; ctx.lineWidth = w*0.014;
+      ctx.beginPath(); ctx.moveTo(cx - w*0.018, cy + h*0.072); ctx.quadraticCurveTo(cx, cy + h*0.088, cx + w*0.018, cy + h*0.072); ctx.stroke();
 
-      // Miệng biểu cảm
-      const my = cy + h * 0.165;
-      ctx.strokeStyle = '#3b1c1c'; ctx.lineWidth = w * 0.026;
+      // Môi & miệng
+      const my = cy + h*0.175;
+      ctx.strokeStyle = '#5c2424'; ctx.lineWidth = w*0.024;
       if (eff === 'happy' || eff === 'star') {
         ctx.fillStyle = '#e11d48';
-        ctx.beginPath(); ctx.arc(cx, my - h*0.02, w*0.11, 0, Math.PI); ctx.closePath(); ctx.fill();
-        ctx.stroke();
+        ctx.beginPath(); ctx.arc(cx, my - h*0.018, w*0.105, 0, Math.PI); ctx.closePath(); ctx.fill(); ctx.stroke();
       } else if (eff === 'eat') {
         ctx.fillStyle = '#be123c';
-        ctx.beginPath(); ctx.ellipse(cx, my + h*0.01, w*0.075, h*0.065, 0, 0, Math.PI*2); ctx.fill();
-        ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(cx, my + h*0.01, w*0.072, h*0.06, 0, 0, Math.PI*2); ctx.fill(); ctx.stroke();
       } else if (eff === 'playful') {
         ctx.beginPath(); ctx.arc(cx, my - h*0.02, w*0.09, 0.1*Math.PI, 0.9*Math.PI); ctx.stroke();
-        ctx.fillStyle = '#fb7185';
-        ctx.beginPath(); ctx.arc(cx + w*0.03, my + h*0.045, w*0.045, 0, Math.PI); ctx.fill();
+        ctx.fillStyle = '#fb7185'; ctx.beginPath(); ctx.arc(cx+w*0.03, my+h*0.04, w*0.042, 0, Math.PI); ctx.fill();
       } else if (eff === 'sweet') {
-        ctx.beginPath(); ctx.arc(cx - w*0.04, my, w*0.042, 0, Math.PI); ctx.stroke();
-        ctx.beginPath(); ctx.arc(cx + w*0.04, my, w*0.042, 0, Math.PI); ctx.stroke();
+        ctx.beginPath(); ctx.arc(cx - w*0.04, my, w*0.04, 0, Math.PI); ctx.stroke();
+        ctx.beginPath(); ctx.arc(cx + w*0.04, my, w*0.04, 0, Math.PI); ctx.stroke();
       } else if (eff === 'cool') {
-        ctx.beginPath(); ctx.moveTo(cx - w*0.08, my + h*0.01); ctx.quadraticCurveTo(cx + w*0.02, my + h*0.04, cx + w*0.1, my - h*0.03); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(cx-w*0.08, my+h*0.01); ctx.quadraticCurveTo(cx+w*0.02, my+h*0.04, cx+w*0.1, my-h*0.03); ctx.stroke();
       } else {
-        ctx.beginPath(); ctx.arc(cx, my - h*0.03, w*0.085, 0.15*Math.PI, 0.85*Math.PI); ctx.stroke();
+        ctx.beginPath(); ctx.arc(cx, my - h*0.025, w*0.082, 0.15*Math.PI, 0.85*Math.PI); ctx.stroke();
       }
     }
 
-    // === SCENE & RENDERER (GIẢM SÁNG DỊU HƠN!) ===
+    // === RENDERER SẮC NÉT CÓ ĐỔ BÓNG THẬT ===
     const wrap = document.getElementById('canvas-wrap');
     let renderer;
     try {
       renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-    } catch (err) {
+    } catch {
       document.getElementById('loading-text').textContent = 'Trình duyệt không hỗ trợ WebGL 3D.';
       document.getElementById('loading-spinner').style.display = 'none';
-      throw err;
+      throw new Error('WebGL unavailable');
     }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 0.88; // Giảm sáng cho ấm cúng sang trọng
+    renderer.toneMappingExposure = 0.88;
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     wrap.appendChild(renderer.domElement);
+    const maxAniso = renderer.capabilities.getMaxAnisotropy();
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0xd2cbc0);
-    scene.fog = new THREE.FogExp2(0xd2cbc0, 0.015);
+    scene.fog = new THREE.FogExp2(0xd2cbc0, 0.0135);
 
-    const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 100);
+    const camera = new THREE.PerspectiveCamera(48, window.innerWidth / window.innerHeight, 0.1, 120);
 
-    // === ÁNH SÁNG ẤM DỊU + DISCO LIGHTS ===
-    const hemiLight = new THREE.HemisphereLight(0xf6efe2, 0x242228, 0.68);
+    // === ÁNH SÁNG ẤM DỊU & ĐÈN BÓNG MỀM ===
+    const hemiLight = new THREE.HemisphereLight(0xf6efe2, 0x242228, 0.66);
     scene.add(hemiLight);
-    const dirLight = new THREE.DirectionalLight(0xfff1d6, 0.48);
-    dirLight.position.set(4, 14, 6); scene.add(dirLight);
-    const altarLight = new THREE.PointLight(0xffe8ba, 16, 22, 1.4);
-    altarLight.position.set(0, 6.2, -11.2); scene.add(altarLight);
-    const midLight = new THREE.PointLight(0xffe6b8, 12, 24, 1.4);
-    midLight.position.set(0, 7.2, -0.5); scene.add(midLight);
-    const lobbyLight = new THREE.PointLight(0xffeacc, 10, 20, 1.4);
-    lobbyLight.position.set(0, 5.6, 11.2); scene.add(lobbyLight);
+    const dirLight = new THREE.DirectionalLight(0xfff1d6, 0.72);
+    dirLight.position.set(5, 16, 7);
+    dirLight.castShadow = true;
+    dirLight.shadow.mapSize.set(1024, 1024);
+    dirLight.shadow.camera.left = -13; dirLight.shadow.camera.right = 13;
+    dirLight.shadow.camera.top = 18; dirLight.shadow.camera.bottom = -18;
+    dirLight.shadow.bias = -0.0005;
+    scene.add(dirLight);
 
-    // Đèn sân khấu Disco nhiều màu
+    const altarLight = new THREE.PointLight(0xffe8ba, 15, 22, 1.4); altarLight.position.set(0, 6.2, -11.2); scene.add(altarLight);
+    const midLight = new THREE.PointLight(0xffe6b8, 11, 24, 1.4); midLight.position.set(0, 7.2, -0.5); scene.add(midLight);
+    const gardenLight = new THREE.PointLight(0xfff5da, 14, 18, 1.3); gardenLight.position.set(0, 5.2, 20.5); scene.add(gardenLight);
+
     const discoSpots = [
-      { l: new THREE.SpotLight(0xf472b6, 0, 26, Math.PI / 6, 0.5, 1), a: 0 },
-      { l: new THREE.SpotLight(0x38bdf8, 0, 26, Math.PI / 6, 0.5, 1), a: 2.1 },
-      { l: new THREE.SpotLight(0xfef08a, 0, 26, Math.PI / 6, 0.5, 1), a: 4.2 }
+      { l: new THREE.SpotLight(0xf472b6, 0, 28, Math.PI/6, 0.5, 1), a: 0 },
+      { l: new THREE.SpotLight(0x38bdf8, 0, 28, Math.PI/6, 0.5, 1), a: 2.1 },
+      { l: new THREE.SpotLight(0xfef08a, 0, 28, Math.PI/6, 0.5, 1), a: 4.2 }
     ];
-    discoSpots.forEach(s => {
-      s.l.position.set(0, 5.6, -10.3);
-      s.l.target.position.set(0, 0.8, -10.3);
-      scene.add(s.l, s.l.target);
-    });
+    discoSpots.forEach(s => { s.l.position.set(0, 5.6, -10.3); s.l.target.position.set(0, 0.8, -10.3); scene.add(s.l, s.l.target); });
 
-    // === TEXTURES ===
+    // === TEXTURES ĐỘ NÉT CAO (1024x1024) ===
+    function enhanceTex(tex) {
+      tex.colorSpace = THREE.SRGBColorSpace;
+      tex.anisotropy = maxAniso;
+      return tex;
+    }
+
     function makeCheckeredMarbleTex(rx = 6, ry = 9) {
-      const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+      const c = document.createElement('canvas'); c.width = 1024; c.height = 1024;
       const ctx = c.getContext('2d');
-      ctx.fillStyle = '#eceae4'; ctx.fillRect(0, 0, 512, 512);
+      ctx.fillStyle = '#eceae4'; ctx.fillRect(0, 0, 1024, 1024);
+      ctx.strokeStyle = 'rgba(130,126,118,0.16)'; ctx.lineWidth = 2.4;
+      for (let i = 0; i < 28; i++) {
+        ctx.beginPath(); ctx.moveTo(Math.random()*1024, 0);
+        ctx.bezierCurveTo(Math.random()*1024, 340, Math.random()*1024, 680, Math.random()*1024, 1024); ctx.stroke();
+      }
       const d = (cx, cy, s, col) => {
         ctx.fillStyle = col; ctx.beginPath();
-        ctx.moveTo(cx, cy - s); ctx.lineTo(cx + s, cy); ctx.lineTo(cx, cy + s); ctx.lineTo(cx - s, cy);
-        ctx.closePath(); ctx.fill();
+        ctx.moveTo(cx, cy-s); ctx.lineTo(cx+s, cy); ctx.lineTo(cx, cy+s); ctx.lineTo(cx-s, cy); ctx.closePath(); ctx.fill();
       };
-      [[256,0],[256,512],[0,256],[512,256],[256,256]].forEach(([x,y]) => d(x, y, 128, '#141418'));
-      const tex = new THREE.CanvasTexture(c);
-      tex.colorSpace = THREE.SRGBColorSpace; tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(rx, ry);
-      return tex;
+      [[512,0],[512,1024],[0,512],[1024,512],[512,512]].forEach(([x,y]) => d(x, y, 256, '#141418'));
+      const tex = enhanceTex(new THREE.CanvasTexture(c));
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(rx, ry); return tex;
     }
 
     function makeWhiteMarbleTex() {
       const c = document.createElement('canvas'); c.width = 512; c.height = 512;
-      const ctx = c.getContext('2d');
-      ctx.fillStyle = '#ebe9e3'; ctx.fillRect(0, 0, 512, 512);
-      for (let i = 0; i < 20; i++) {
-        ctx.strokeStyle = `rgba(110,108,104,${0.06 + Math.random()*0.09})`; ctx.lineWidth = 1.5;
+      const ctx = c.getContext('2d'); ctx.fillStyle = '#ebe9e3'; ctx.fillRect(0, 0, 512, 512);
+      for (let i = 0; i < 26; i++) {
+        ctx.strokeStyle = `rgba(110,108,104,${0.06+Math.random()*0.1})`; ctx.lineWidth = 1.6;
         ctx.beginPath(); ctx.moveTo(Math.random()*512, 0);
         ctx.bezierCurveTo(Math.random()*512, 170, Math.random()*512, 340, Math.random()*512, 512); ctx.stroke();
       }
-      const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; return tex;
+      return enhanceTex(new THREE.CanvasTexture(c));
     }
 
     function makeStoneTex() {
-      const c = document.createElement('canvas'); c.width = 256; c.height = 256;
-      const ctx = c.getContext('2d'); ctx.fillStyle = '#cdc5b8'; ctx.fillRect(0, 0, 256, 256);
-      ctx.strokeStyle = 'rgba(70,64,56,0.22)'; ctx.lineWidth = 2;
-      for (let y = 0; y < 256; y += 32) {
-        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(256, y); ctx.stroke();
-        const off = (y/32)%2 === 0 ? 0 : 32;
-        for (let x = off; x < 256; x += 64) { ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y+32); ctx.stroke(); }
+      const c = document.createElement('canvas'); c.width = 512; c.height = 512;
+      const ctx = c.getContext('2d'); ctx.fillStyle = '#cfc7ba'; ctx.fillRect(0, 0, 512, 512);
+      for (let y = 0; y < 512; y += 64) {
+        ctx.strokeStyle = 'rgba(70,64,56,0.28)'; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(512, y); ctx.stroke();
+        const off = (y/64)%2 === 0 ? 0 : 64;
+        for (let x = off; x < 512; x += 128) {
+          ctx.fillStyle = `rgba(255,255,255,${Math.random()*0.05})`;
+          ctx.fillRect(x+2, y+2, 124, 60);
+          ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y+64); ctx.stroke();
+        }
       }
-      const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+      const tex = enhanceTex(new THREE.CanvasTexture(c));
       tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.repeat.set(4, 3); return tex;
     }
 
@@ -776,26 +830,26 @@
       ctx.strokeStyle = fg; ctx.lineWidth = 4; ctx.stroke();
       ctx.fillStyle = fg; ctx.font = font; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
       ctx.fillText(text, w/2, h/2 + 2);
-      const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; return tex;
+      return enhanceTex(new THREE.CanvasTexture(c));
     }
     function makeLabelSprite(text, bg = '#111114', fg = '#fff', sw = 1.6, sh = 0.36) {
       const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: makeBannerTex(text, bg, fg), transparent: true }));
       sp.scale.set(sw, sh, 1); return sp;
     }
 
-    // === VẬT LIỆU CHUNG ===
+    // === VẬT LIỆU ===
     const whiteMarbleTex = makeWhiteMarbleTex();
-    const marbleMat = new THREE.MeshStandardMaterial({ map: whiteMarbleTex, roughness: 0.3, metalness: 0.05 });
+    const marbleMat = new THREE.MeshStandardMaterial({ map: whiteMarbleTex, roughness: 0.28, metalness: 0.06 });
     const stoneMat = new THREE.MeshStandardMaterial({ map: makeStoneTex(), roughness: 0.85, side: THREE.DoubleSide });
-    const velvetBlackMat = new THREE.MeshStandardMaterial({ color: 0x111115, roughness: 0.8, metalness: 0.1 });
-    const ivoryMat = new THREE.MeshStandardMaterial({ color: 0xf4f2ec, roughness: 0.46 });
-    const silverMat = new THREE.MeshStandardMaterial({ color: 0xd4d4d8, roughness: 0.2, metalness: 0.85 });
-    const goldMat = new THREE.MeshStandardMaterial({ color: 0xe6c77a, roughness: 0.24, metalness: 0.82 });
+    const velvetBlackMat = new THREE.MeshStandardMaterial({ color: 0x111115, roughness: 0.78, metalness: 0.12 });
+    const ivoryMat = new THREE.MeshStandardMaterial({ color: 0xf4f2ec, roughness: 0.44 });
+    const silverMat = new THREE.MeshStandardMaterial({ color: 0xd4d4d8, roughness: 0.18, metalness: 0.88 });
+    const goldMat = new THREE.MeshStandardMaterial({ color: 0xe6c77a, roughness: 0.22, metalness: 0.84 });
     const leafMat = new THREE.MeshStandardMaterial({ color: 0x1c2f23, roughness: 0.82 });
-    const roseWhiteMat = new THREE.MeshStandardMaterial({ color: 0xf7f6f0, roughness: 0.6 });
+    const roseWhiteMat = new THREE.MeshStandardMaterial({ color: 0xf7f6f0, roughness: 0.58 });
     const candleWaxMat = new THREE.MeshStandardMaterial({ color: 0xfffdf3, roughness: 0.5 });
     const flameMat = new THREE.MeshBasicMaterial({ color: 0xffd166 });
-    const glassMat = new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.55, roughness: 0.08, metalness: 0.38 });
+    const glassMat = new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.55, roughness: 0.08, metalness: 0.4 });
 
     const flameMeshes = [];
     function addCandle(parent, x, y, z, h = 0.45, r = 0.065) {
@@ -809,12 +863,12 @@
     function addRoseCluster(parent, x, y, z, scale = 1, withCandle = false) {
       const g = new THREE.Group(); g.position.set(x, y, z);
       for (let i = 0; i < 4; i++) {
-        const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.2*scale, 6, 6), leafMat);
+        const leaf = new THREE.Mesh(new THREE.SphereGeometry(0.2*scale, 7, 7), leafMat);
         leaf.scale.set(1.25, 0.45, 0.95);
         const a = (Math.PI*2*i)/4; leaf.position.set(Math.cos(a)*0.2*scale, 0.06*scale, Math.sin(a)*0.2*scale); g.add(leaf);
       }
       [[0,0.22,0,0.19],[0.19,0.16,0.13,0.15],[-0.19,0.15,0.11,0.15],[0.12,0.15,-0.17,0.14],[-0.14,0.16,-0.14,0.15]].forEach(([sx,sy,sz,sr]) => {
-        const r = new THREE.Mesh(new THREE.DodecahedronGeometry(sr*scale, 0), roseWhiteMat);
+        const r = new THREE.Mesh(new THREE.DodecahedronGeometry(sr*scale, 1), roseWhiteMat);
         r.position.set(sx*scale, sy*scale, sz*scale); g.add(r);
       });
       if (withCandle) {
@@ -827,39 +881,68 @@
     function addTallAisleStand(x, z, h = 0.78) {
       const g = new THREE.Group(); g.position.set(x, 0, z);
       const base = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.24, 0.08, 12), ivoryMat); base.position.y = 0.04; g.add(base);
-      const pil = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, h, 10), silverMat); pil.position.y = h/2 + 0.06; g.add(pil);
+      const pil = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, h, 10), silverMat); pil.position.y = h/2 + 0.06; pil.castShadow = true; g.add(pil);
       const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.1, 0.12, 12), ivoryMat); bowl.position.y = h + 0.1; g.add(bowl);
-      addRoseCluster(g, 0, h + 0.12, 0, 1.25, false);
-      addRoseCluster(g, x > 0 ? -0.28 : 0.28, 0, 0.15, 0.92, true);
+      addRoseCluster(g, 0, h + 0.12, 0, 1.22, false);
+      addRoseCluster(g, x > 0 ? -0.28 : 0.28, 0, 0.15, 0.9, true);
       addCandle(g, 0, h + 0.26, 0, 0.24, 0.045);
       scene.add(g);
     }
 
-    // === 1. SẢNH, TƯỜNG, CỬA ĐÔI RA VÀO ===
-    const floor = new THREE.Mesh(new THREE.PlaneGeometry(20, 32), new THREE.MeshStandardMaterial({ map: makeCheckeredMarbleTex(6, 9), roughness: 0.2, metalness: 0.14 }));
-    floor.rotation.x = -Math.PI/2; floor.position.set(0, 0, -0.3); scene.add(floor);
+    // === 1. SẢNH, TƯỜNG (CHỪA LỖ CỬA RA VÀO THẬT!), QUANG CẢNH NGOÀI SÂN ===
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(20, 32), new THREE.MeshStandardMaterial({ map: makeCheckeredMarbleTex(6, 9), roughness: 0.18, metalness: 0.18 }));
+    floor.rotation.x = -Math.PI/2; floor.position.set(0, 0, -0.3); floor.receiveShadow = true; scene.add(floor);
 
     const backWall = new THREE.Mesh(new THREE.PlaneGeometry(20, 12.6), stoneMat); backWall.position.set(0, 6.3, -15.6); scene.add(backWall);
     const leftWall = new THREE.Mesh(new THREE.PlaneGeometry(31, 12.6), stoneMat); leftWall.rotation.y = Math.PI/2; leftWall.position.set(-10, 6.3, -0.3); scene.add(leftWall);
     const rightWall = new THREE.Mesh(new THREE.PlaneGeometry(31, 12.6), stoneMat); rightWall.rotation.y = -Math.PI/2; rightWall.position.set(10, 6.3, -0.3); scene.add(rightWall);
-    const frontWall = new THREE.Mesh(new THREE.PlaneGeometry(20, 12.6), stoneMat); frontWall.rotation.y = Math.PI; frontWall.position.set(0, 6.3, 15.0); scene.add(frontWall);
 
-    const ceilGeo = new THREE.CylinderGeometry(10.2, 10.2, 31.2, 20, 1, true, 0, Math.PI);
-    ceilGeo.rotateZ(Math.PI/2); ceilGeo.rotateY(Math.PI/2);
-    const ceiling = new THREE.Mesh(ceilGeo, stoneMat); ceiling.position.set(0, 4.2, -0.3); scene.add(ceiling);
+    // Tường trước khoét lỗ cửa thật để nhìn xuyên ra sân vườn ngoài trời!
+    const frontShape = new THREE.Shape();
+    frontShape.moveTo(-10, 0); frontShape.lineTo(10, 0); frontShape.lineTo(10, 12.6); frontShape.lineTo(-10, 12.6); frontShape.closePath();
+    const hole = new THREE.Path();
+    hole.moveTo(-2.35, 0); hole.lineTo(-2.35, 4.1); hole.absarc(0, 4.1, 2.35, Math.PI, 0, true); hole.lineTo(2.35, 0); hole.closePath();
+    frontShape.holes.push(hole);
+    const frontWall = new THREE.Mesh(new THREE.ShapeGeometry(frontShape), stoneMat);
+    frontWall.rotation.y = Math.PI; frontWall.position.set(0, 0, 15.0); scene.add(frontWall);
 
-    // Cửa đôi ra vào
-    const doorBackdrop = new THREE.Mesh(new THREE.PlaneGeometry(4.8, 6.2), new THREE.MeshBasicMaterial({ color: 0xfff5dc }));
-    doorBackdrop.rotation.y = Math.PI; doorBackdrop.position.set(0, 3.1, 14.94); scene.add(doorBackdrop);
-    const doorTop = new THREE.Mesh(new THREE.TorusGeometry(2.45, 0.24, 10, 28, Math.PI), velvetBlackMat);
-    doorTop.position.set(0, 4.1, 14.88); scene.add(doorTop);
+    // QUANG CẢNH NGOÀI SÂN VƯỜN CỔ TÍCH (z = 15..28)
+    const gardenGroup = new THREE.Group();
+    const grass = new THREE.Mesh(new THREE.PlaneGeometry(28, 15), new THREE.MeshStandardMaterial({ color: 0x3b6e3f, roughness: 0.92 }));
+    grass.rotation.x = -Math.PI/2; grass.position.set(0, -0.02, 22.0); gardenGroup.add(grass);
+    const stonePath = new THREE.Mesh(new THREE.PlaneGeometry(4.8, 12.5), new THREE.MeshStandardMaterial({ color: 0xd8d3c8, roughness: 0.65 }));
+    stonePath.rotation.x = -Math.PI/2; stonePath.position.set(0, 0.0, 21.0); gardenGroup.add(stonePath);
+    // Bầu trời xanh ngát ngoài sân
+    const skyBackdrop = new THREE.Mesh(new THREE.PlaneGeometry(34, 18), new THREE.MeshBasicMaterial({ color: 0x9ec5e6 }));
+    skyBackdrop.rotation.y = Math.PI; skyBackdrop.position.set(0, 8.2, 28.5); gardenGroup.add(skyBackdrop);
+    // Cây cảnh & đèn vườn 2 bên lối đi ngoài sân
+    [[-4.2, 18.5], [4.2, 18.5], [-5.2, 23.0], [5.2, 23.0], [-2.8, 25.5], [2.8, 25.5]].forEach(([tx, tz]) => {
+      const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.24, 1.5, 8), new THREE.MeshStandardMaterial({ color: 0x4b3621 }));
+      trunk.position.set(tx, 0.75, tz); gardenGroup.add(trunk);
+      const crown = new THREE.Mesh(new THREE.DodecahedronGeometry(1.35, 1), new THREE.MeshStandardMaterial({ color: 0x2f6838 }));
+      crown.position.set(tx, 2.35, tz); gardenGroup.add(crown);
+    });
+    [[-2.8, 17.5], [2.8, 17.5], [-2.8, 21.5], [2.8, 21.5]].forEach(([lx, lz]) => {
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.09, 2.3, 8), velvetBlackMat);
+      post.position.set(lx, 1.15, lz); gardenGroup.add(post);
+      const globe = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 10), new THREE.MeshBasicMaterial({ color: 0xfff3c4 }));
+      globe.position.set(lx, 2.4, lz); gardenGroup.add(globe);
+    });
+    addRoseCluster(gardenGroup, -3.1, 0, 19.6, 1.15, false);
+    addRoseCluster(gardenGroup, 3.1, 0, 19.6, 1.15, false);
+    const outArch = new THREE.Mesh(new THREE.TorusGeometry(2.6, 0.22, 8, 22, Math.PI), ivoryMat);
+    outArch.position.set(0, 2.9, 22.8); gardenGroup.add(outArch);
+    const gardenSign = makeLabelSprite('🌿 Sân Vườn Lễ Đường • Chạm cửa đóng/mở 🌿', '#1f3824', '#ffffff', 3.6, 0.44);
+    gardenSign.position.set(0, 5.2, 22.5); gardenGroup.add(gardenSign);
+    scene.add(gardenGroup);
+
+    // Khung & Cửa đôi ra vào mở ra sân vườn
+    const doorTop = new THREE.Mesh(new THREE.TorusGeometry(2.45, 0.24, 10, 28, Math.PI), velvetBlackMat); doorTop.position.set(0, 4.1, 14.9); scene.add(doorTop);
     [-2.45, 2.45].forEach(dx => {
-      const post = new THREE.Mesh(new THREE.BoxGeometry(0.42, 4.3, 0.35), velvetBlackMat);
-      post.position.set(dx, 2.15, 14.88); scene.add(post);
+      const post = new THREE.Mesh(new THREE.BoxGeometry(0.42, 4.3, 0.35), velvetBlackMat); post.position.set(dx, 2.15, 14.9); scene.add(post);
       addRoseCluster(scene, dx > 0 ? dx - 0.1 : dx + 0.1, 0, 14.4, 1.3, true);
     });
-    const doorSign = makeLabelSprite('Chào Mừng Đến Hôn Lễ RyoKoh', '#111114', '#ffffff', 3.4, 0.54);
-    doorSign.position.set(0, 7.2, 14.62); scene.add(doorSign);
+    const doorSign = makeLabelSprite('🚪 Chạm cửa để mở / đóng', '#111114', '#ffffff', 3.2, 0.48); doorSign.position.set(0, 7.15, 14.55); scene.add(doorSign);
 
     const doorLeftPivot = new THREE.Group(); doorLeftPivot.position.set(-2.25, 0, 14.8);
     const doorRightPivot = new THREE.Group(); doorRightPivot.position.set(2.25, 0, 14.8);
@@ -870,7 +953,7 @@
       const t = new THREE.Mesh(new THREE.BoxGeometry(1.62, 1.9, 0.2), ivoryMat); t.position.set(side*1.12, 3.6, 0); leaf.add(t);
       const b = new THREE.Mesh(new THREE.BoxGeometry(1.62, 1.75, 0.2), ivoryMat); b.position.set(side*1.12, 1.35, 0); leaf.add(b);
       const h = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.03, 8, 16), goldMat); h.position.set(side*1.95, 2.1, -0.14); leaf.add(h);
-      const hit = new THREE.Mesh(new THREE.BoxGeometry(2.3, 5.4, 0.6), new THREE.MeshBasicMaterial({ visible: false }));
+      const hit = new THREE.Mesh(new THREE.BoxGeometry(2.3, 5.4, 0.7), new THREE.MeshBasicMaterial({ visible: false }));
       hit.position.set(side*1.12, 2.7, 0); hit.userData = { type: 'door' }; leaf.add(hit);
       return { leaf, hit };
     };
@@ -879,11 +962,15 @@
     scene.add(doorLeftPivot, doorRightPivot);
     let doorOpen = false;
 
+    const ceilGeo = new THREE.CylinderGeometry(10.2, 10.2, 31.2, 20, 1, true, 0, Math.PI);
+    ceilGeo.rotateZ(Math.PI/2); ceilGeo.rotateY(Math.PI/2);
+    const ceiling = new THREE.Mesh(ceilGeo, stoneMat); ceiling.position.set(0, 4.2, -0.3); scene.add(ceiling);
+
     const pillarMat = new THREE.MeshStandardMaterial({ color: 0xd9d2c4, roughness: 0.72 });
     [-12.2, -6.2, -0.2, 5.8, 11.8].forEach((pz) => {
       [-9.3, 9.3].forEach((px) => {
-        const col = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.48, 8.6, 12), pillarMat);
-        col.position.set(px, 4.3, pz); scene.add(col);
+        const col = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.48, 8.6, 14), pillarMat);
+        col.position.set(px, 4.3, pz); col.castShadow = true; scene.add(col);
         addRoseCluster(scene, px > 0 ? px - 0.55 : px + 0.55, 5.5, pz, 1.3, false);
       });
       const rib = new THREE.Mesh(new THREE.TorusGeometry(9.3, 0.19, 8, 28, Math.PI), pillarMat);
@@ -907,90 +994,62 @@
       });
       scene.add(g); chandeliers.push(g);
     }
-    addChandelier(0, 9.2, -1.5, 1.35);
-    addChandelier(0, 9.0, 5.8, 1.1);
-    addChandelier(0, 8.6, 11.4, 0.95);
+    addChandelier(0, 9.2, -1.5, 1.35); addChandelier(0, 9.0, 5.8, 1.1); addChandelier(0, 8.6, 11.4, 0.95);
 
-    // Quả cầu disco treo ngay trên sàn nhảy lớn
-    const discoBallGroup = new THREE.Group();
-    discoBallGroup.position.set(0, 10.6, -10.3);
-    const discoRope = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 6.0, 6), silverMat);
-    discoRope.position.y = 3.0; discoBallGroup.add(discoRope);
-    const discoBall = new THREE.Mesh(
-      new THREE.IcosahedronGeometry(0.78, 2),
-      new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0.96, roughness: 0.08, flatShading: true })
-    );
+    const discoBallGroup = new THREE.Group(); discoBallGroup.position.set(0, 10.6, -10.3);
+    const discoRope = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 6.0, 6), silverMat); discoRope.position.y = 3.0; discoBallGroup.add(discoRope);
+    const discoBall = new THREE.Mesh(new THREE.IcosahedronGeometry(0.78, 2), new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0.96, roughness: 0.08, flatShading: true }));
     discoBallGroup.add(discoBall);
-    const discoHalo = new THREE.Mesh(
-      new THREE.SphereGeometry(0.95, 12, 12),
-      new THREE.MeshBasicMaterial({ color: 0xf472b6, transparent: true, opacity: 0.16 })
-    );
+    const discoHalo = new THREE.Mesh(new THREE.SphereGeometry(0.95, 12, 12), new THREE.MeshBasicMaterial({ color: 0xf472b6, transparent: true, opacity: 0.16 }));
     discoBallGroup.add(discoHalo);
     scene.add(discoBallGroup);
     let discoOn = false;
 
-    // Dây đèn nhỏ
-    const fairyPts = [], wireMat = new THREE.LineBasicMaterial({ color: 0xfff5dc, transparent: true, opacity: 0.36 });
+    const fairyPts = [], wireMat = new THREE.LineBasicMaterial({ color: 0xfff5dc, transparent: true, opacity: 0.34 });
     [-10, -5, 0, 5, 10].forEach((zStart) => {
-      const curve = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(-9.2, 8.2, zStart), new THREE.Vector3(-3, 7.2, zStart + 1.4),
-        new THREE.Vector3(3, 7.2, zStart - 1.4), new THREE.Vector3(9.2, 8.2, zStart)
-      ]);
+      const curve = new THREE.CatmullRomCurve3([new THREE.Vector3(-9.2,8.2,zStart), new THREE.Vector3(-3,7.2,zStart+1.4), new THREE.Vector3(3,7.2,zStart-1.4), new THREE.Vector3(9.2,8.2,zStart)]);
       scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(22)), wireMat));
       curve.getPoints(14).forEach(pt => fairyPts.push(pt.x, pt.y, pt.z));
     });
     const fairyGeo = new THREE.BufferGeometry(); fairyGeo.setAttribute('position', new THREE.Float32BufferAttribute(fairyPts, 3));
     scene.add(new THREE.Points(fairyGeo, new THREE.PointsMaterial({ color: 0xfff7d6, size: 0.13 })));
 
-    // === 3. SÂN KHẤU LỚN & DUY NHẤT 1 KHUNG ẢNH ĐÔI 2 CHÚ RỂ ===
+    // === 3. SÂN KHẤU LỚN + VÒNG BẢO VỆ NHẢY ĐÔI + 1 KHUNG ẢNH ĐÔI DUY NHẤT ===
     const stageDeck = new THREE.Mesh(new THREE.BoxGeometry(16.8, 0.75, 8.0), marbleMat);
-    stageDeck.position.set(0, 0.375, -11.6); scene.add(stageDeck);
+    stageDeck.position.set(0, 0.375, -11.6); stageDeck.receiveShadow = true; scene.add(stageDeck);
 
-    const danceFloor = new THREE.Mesh(
-      new THREE.PlaneGeometry(7.2, 4.4),
-      new THREE.MeshStandardMaterial({ map: makeCheckeredMarbleTex(4, 2), roughness: 0.14, metalness: 0.25 })
-    );
-    danceFloor.rotation.x = -Math.PI/2; danceFloor.position.set(0, 0.76, -10.3); scene.add(danceFloor);
-    const danceLine = new THREE.LineSegments(
-      new THREE.EdgesGeometry(new THREE.BoxGeometry(7.32, 0.03, 4.52)),
-      new THREE.LineBasicMaterial({ color: 0xfff4c2 })
-    );
+    const danceFloor = new THREE.Mesh(new THREE.PlaneGeometry(7.2, 4.4), new THREE.MeshStandardMaterial({ map: makeCheckeredMarbleTex(4, 2), roughness: 0.14, metalness: 0.25 }));
+    danceFloor.rotation.x = -Math.PI/2; danceFloor.position.set(0, 0.76, -10.3); danceFloor.receiveShadow = true; scene.add(danceFloor);
+    const danceLine = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(7.32, 0.03, 4.52)), new THREE.LineBasicMaterial({ color: 0xfff4c2 }));
     danceLine.position.set(0, 0.77, -10.3); scene.add(danceLine);
+
+    // Vòng sáng riêng tư chỉ bật khi 2 chú rể nhảy đôi (không ai chen vào được!)
+    const privateRing = new THREE.Mesh(
+      new THREE.RingGeometry(2.1, 2.28, 40),
+      new THREE.MeshBasicMaterial({ color: 0xfef08a, transparent: true, opacity: 0.75, side: THREE.DoubleSide })
+    );
+    privateRing.rotation.x = -Math.PI/2; privateRing.position.set(0, 0.775, -10.4); privateRing.visible = false; scene.add(privateRing);
 
     [0.5, 0.25, 0.07].forEach((sy, i) => {
       const step = new THREE.Mesh(new THREE.BoxGeometry(7.2 + i*0.8, sy, 0.48), marbleMat);
-      step.position.set(0, sy/2, -7.38 + i*0.44); scene.add(step);
+      step.position.set(0, sy/2, -7.38 + i*0.44); step.receiveShadow = true; scene.add(step);
     });
 
-    // DUY NHẤT 1 khung ảnh đôi lớn giữa vòm hoa!
-    const archWall = new THREE.Mesh(new THREE.BoxGeometry(7.4, 5.2, 0.22), velvetBlackMat);
-    archWall.position.set(0, 4.5, -14.7); scene.add(archWall);
-    const archTrim = new THREE.Mesh(new THREE.BoxGeometry(7.1, 4.9, 0.24), silverMat);
-    archTrim.position.set(0, 4.5, -14.68); scene.add(archTrim);
-
+    const archWall = new THREE.Mesh(new THREE.BoxGeometry(7.4, 5.2, 0.22), velvetBlackMat); archWall.position.set(0, 4.5, -14.7); scene.add(archWall);
+    const archTrim = new THREE.Mesh(new THREE.BoxGeometry(7.1, 4.9, 0.24), silverMat); archTrim.position.set(0, 4.5, -14.68); scene.add(archTrim);
     const coupleMat = new THREE.MeshBasicMaterial({ map: whiteMarbleTex });
     const coupleScreen = new THREE.Mesh(new THREE.PlaneGeometry(6.8, 4.6), coupleMat);
-    coupleScreen.position.set(0, 4.5, -14.54);
-    coupleScreen.userData = { type: 'openPhotos' };
-    scene.add(coupleScreen);
-    clickTargets.push(coupleScreen);
-
-    for (let i = 0; i <= 26; i++) {
-      const a = Math.PI + (Math.PI*i)/26;
-      addRoseCluster(scene, Math.cos(a)*4.2, 5.4 + Math.sin(a)*3.5, -14.42, 0.95, false);
-    }
-    for (let h = 1.1; h <= 5.2; h += 0.8) {
-      addRoseCluster(scene, -4.15, h, -14.42, 0.95, false);
-      addRoseCluster(scene, 4.15, h, -14.42, 0.95, false);
-    }
+    coupleScreen.position.set(0, 4.5, -14.54); coupleScreen.userData = { type: 'openPhotos' }; scene.add(coupleScreen); clickTargets.push(coupleScreen);
+    for (let i = 0; i <= 26; i++) { const a = Math.PI + (Math.PI*i)/26; addRoseCluster(scene, Math.cos(a)*4.2, 5.4 + Math.sin(a)*3.5, -14.42, 0.95, false); }
+    for (let h = 1.1; h <= 5.2; h += 0.8) { addRoseCluster(scene, -4.15, h, -14.42, 0.95, false); addRoseCluster(scene, 4.15, h, -14.42, 0.95, false); }
     const coupleNameBanner = makeLabelSprite('♛  Shisaka Ryoto  &  Koizumi Kohsaku  ♛', '#111114', '#ffffff', 5.2, 0.56);
     coupleNameBanner.position.set(0, 1.55, -14.2); scene.add(coupleNameBanner);
 
-    // Bánh kem dâu tây & tháp sâm panh 2 bên sân khấu
+    // Bánh kem & sâm panh
     const cakeGroup = new THREE.Group(); cakeGroup.position.set(-6.0, 0.75, -10.8);
-    const cakeStand = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.95, 0.74, 20), ivoryMat); cakeStand.position.y = 0.37; cakeGroup.add(cakeStand);
+    const cakeStand = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 0.95, 0.74, 20), ivoryMat); cakeStand.position.y = 0.37; cakeStand.castShadow = true; cakeGroup.add(cakeStand);
     [[0.82,0.48,0.98],[0.58,0.44,1.44],[0.38,0.36,1.84]].forEach(([r,h,y]) => {
-      const tier = new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,24), ivoryMat); tier.position.y = y; cakeGroup.add(tier);
+      const tier = new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,24), ivoryMat); tier.position.y = y; tier.castShadow = true; cakeGroup.add(tier);
       const rib = new THREE.Mesh(new THREE.CylinderGeometry(r+0.015,r+0.015,0.07,24), velvetBlackMat); rib.position.y = y-h/2+0.04; cakeGroup.add(rib);
       const cnt = Math.round(r*13);
       for (let b = 0; b < cnt; b++) {
@@ -1004,7 +1063,7 @@
     cakeHit.position.y = 1.4; cakeHit.userData = { type: 'cake' }; cakeGroup.add(cakeHit); clickTargets.push(cakeHit); scene.add(cakeGroup);
 
     const champGroup = new THREE.Group(); champGroup.position.set(6.0, 0.75, -10.8);
-    const cTable = new THREE.Mesh(new THREE.CylinderGeometry(0.98,1.08,0.8,22), silverMat); cTable.position.y = 0.4; champGroup.add(cTable);
+    const cTable = new THREE.Mesh(new THREE.CylinderGeometry(0.98,1.08,0.8,22), silverMat); cTable.position.y = 0.4; cTable.castShadow = true; champGroup.add(cTable);
     [4,3,2,1].forEach((n, rIdx) => {
       const yB = 0.94 + rIdx*0.28, off = (n-1)*0.11;
       for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
@@ -1018,25 +1077,20 @@
 
     // === 4. LỐI ĐI GƯƠNG + DÀN HOA CAO ===
     const aisle = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 20.6), new THREE.MeshStandardMaterial({ color: 0xefeee9, roughness: 0.1, metalness: 0.22 }));
-    aisle.rotation.x = -Math.PI/2; aisle.position.set(0, 0.015, 3.8); scene.add(aisle);
+    aisle.rotation.x = -Math.PI/2; aisle.position.set(0, 0.015, 3.8); aisle.receiveShadow = true; scene.add(aisle);
     for (let z = -5.6; z <= 13.0; z += 1.05) {
       const hT = (Math.round(z*10)%2 === 0) ? 0.92 : 0.68;
       addTallAisleStand(-2.15, z, hT); addTallAisleStand(2.15, z, hT);
     }
 
     // === 5. 6 BÀN TIỆC & 36 GHẾ ===
-    const tableDefs = [
-      {t:1,x:-5.8,z:-4.0},{t:2,x:5.8,z:-4.0},
-      {t:3,x:-5.8,z:1.0},{t:4,x:5.8,z:1.0},
-      {t:5,x:-5.8,z:6.0},{t:6,x:5.8,z:6.0}
-    ];
+    const tableDefs = [{t:1,x:-5.8,z:-4.0},{t:2,x:5.8,z:-4.0},{t:3,x:-5.8,z:1.0},{t:4,x:5.8,z:1.0},{t:5,x:-5.8,z:6.0},{t:6,x:5.8,z:6.0}];
     const seatObjects = {}, tableFoodGroups = [];
     let currentSeatsData = {}, feastServed = false;
-
     tableDefs.forEach(({t,x,z}) => {
       const tg = new THREE.Group(); tg.position.set(x, 0, z);
-      const cb = new THREE.Mesh(new THREE.CylinderGeometry(1.3,1.38,0.9,24), velvetBlackMat); cb.position.y = 0.45; tg.add(cb);
-      const cw = new THREE.Mesh(new THREE.CylinderGeometry(1.26,1.26,0.04,24), ivoryMat); cw.position.y = 0.91; tg.add(cw);
+      const cb = new THREE.Mesh(new THREE.CylinderGeometry(1.3,1.38,0.9,24), velvetBlackMat); cb.position.y = 0.45; cb.castShadow = true; cb.receiveShadow = true; tg.add(cb);
+      const cw = new THREE.Mesh(new THREE.CylinderGeometry(1.26,1.26,0.04,24), ivoryMat); cw.position.y = 0.91; cw.receiveShadow = true; tg.add(cw);
       addRoseCluster(tg, 0, 0.93, 0, 0.72, true);
 
       const foodG = new THREE.Group();
@@ -1063,7 +1117,7 @@
           const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.024,0.52,6), velvetBlackMat); leg.position.set(lx,0.26,lz); chair.add(leg);
         });
         const cushionMat = ivoryMat.clone();
-        const cushion = new THREE.Mesh(new THREE.CylinderGeometry(0.28,0.28,0.08,16), cushionMat); cushion.position.y = 0.54; chair.add(cushion);
+        const cushion = new THREE.Mesh(new THREE.CylinderGeometry(0.28,0.28,0.08,16), cushionMat); cushion.position.y = 0.54; cushion.castShadow = true; chair.add(cushion);
         const bf = new THREE.Mesh(new THREE.TorusGeometry(0.27,0.032,8,20), velvetBlackMat); bf.scale.set(0.95,1.25,1); bf.position.set(0,0.94,-0.24); chair.add(bf);
         const bp = new THREE.Mesh(new THREE.CylinderGeometry(0.245,0.245,0.04,16), ivoryMat); bp.rotation.x = Math.PI/2; bp.scale.set(0.95,1,1.25); bp.position.set(0,0.94,-0.24); chair.add(bp);
         const hit = new THREE.Mesh(new THREE.CylinderGeometry(0.45,0.45,1.75,8), new THREE.MeshBasicMaterial({ visible: false }));
@@ -1073,9 +1127,9 @@
       scene.add(tg);
     });
 
-    // === 6. BÀN LỄ TÂN ===
+    // Bàn lễ tân
     const recGroup = new THREE.Group(); recGroup.position.set(-5.3, 0, 10.8); recGroup.rotation.y = 0.28;
-    const dBase = new THREE.Mesh(new THREE.BoxGeometry(2.8,0.96,1.05), velvetBlackMat); dBase.position.y = 0.48; recGroup.add(dBase);
+    const dBase = new THREE.Mesh(new THREE.BoxGeometry(2.8,0.96,1.05), velvetBlackMat); dBase.position.y = 0.48; dBase.castShadow = true; recGroup.add(dBase);
     const runner = new THREE.Mesh(new THREE.BoxGeometry(0.68,0.99,1.12), ivoryMat); runner.position.y = 0.485; recGroup.add(runner);
     const book = new THREE.Mesh(new THREE.BoxGeometry(0.62,0.06,0.44), ivoryMat); book.position.set(0.06,1.01,0.08); book.rotation.y = -0.18; recGroup.add(book);
     const giftB = new THREE.Mesh(new THREE.BoxGeometry(0.48,0.34,0.36), velvetBlackMat); giftB.position.set(-0.76,1.13,-0.05); recGroup.add(giftB);
@@ -1088,145 +1142,152 @@
     const gHit = new THREE.Mesh(new THREE.BoxGeometry(0.85,0.9,0.8), new THREE.MeshBasicMaterial({ visible: false })); gHit.position.set(-0.76,1.25,-0.05); gHit.userData={type:'gifts'}; recGroup.add(gHit); clickTargets.push(gHit);
     scene.add(recGroup);
 
-    // === 7. CHIBI 3D ĐỔI QUẦN ÁO & MẶT TOMODACHI LIFE & ĐỒ ĂN THẬT ===
+    // === 6. ĐỒ ĂN/UỐNG THẬT CÓ THỂ VƠI/CẠN DẦN RỒI TỰ BIẾN MẤT ===
     function buildFoodProp(key) {
       const g = new THREE.Group();
-      if (!key || !FOOD_META[key]) return g;
+      const meta = FOOD_META[key]; if (!meta) return g;
+      let contentMesh = null;
       if (key === 'champagne') {
-        const flute = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.018, 0.2, 8), glassMat);
-        flute.position.y = 0.08; g.add(flute);
-        const liq = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.025, 0.11, 8), new THREE.MeshBasicMaterial({ color: 0xfef08a }));
-        liq.position.y = 0.07; g.add(liq);
-      } else if (key === 'tea' || key === 'soup' || key === 'ramen') {
-        const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.065, 0.085, 12), ivoryMat);
-        bowl.position.y = 0.04; g.add(bowl);
-        const broth = new THREE.Mesh(new THREE.CircleGeometry(0.095, 12), new THREE.MeshBasicMaterial({ color: FOOD_META[key].color }));
-        broth.rotation.x = -Math.PI/2; broth.position.y = 0.085; g.add(broth);
+        const flute = new THREE.Mesh(new THREE.CylinderGeometry(0.058, 0.02, 0.22, 10), glassMat);
+        flute.position.y = 0.1; g.add(flute);
+        contentMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.028, 0.13, 10), new THREE.MeshBasicMaterial({ color: 0xfef08a }));
+        contentMesh.position.y = 0.085; g.add(contentMesh);
+      } else if (meta.isDrink) {
+        const bowl = new THREE.Mesh(new THREE.CylinderGeometry(0.115, 0.07, 0.09, 14), ivoryMat);
+        bowl.position.y = 0.045; g.add(bowl);
+        contentMesh = new THREE.Mesh(new THREE.CylinderGeometry(0.098, 0.075, 0.055, 14), new THREE.MeshStandardMaterial({ color: meta.color }));
+        contentMesh.position.y = 0.065; g.add(contentMesh);
       } else {
-        const plate = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.11, 0.022, 12), ivoryMat);
+        const plate = new THREE.Mesh(new THREE.CylinderGeometry(0.135, 0.115, 0.024, 14), ivoryMat);
         plate.position.y = 0.015; g.add(plate);
-        const food = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.07, 0.09), new THREE.MeshStandardMaterial({ color: FOOD_META[key].color }));
-        food.position.y = 0.06; g.add(food);
+        contentMesh = new THREE.Mesh(new THREE.BoxGeometry(0.13, 0.08, 0.1), new THREE.MeshStandardMaterial({ color: meta.color }));
+        contentMesh.position.y = 0.065; g.add(contentMesh);
       }
+      g.userData.content = contentMesh;
+      g.userData.isDrink = meta.isDrink;
       return g;
     }
 
+    // === 7. CHIBI 3D & GƯƠNG MẶT CHÂN THỰC / NHÂN VIÊN PHỤC VỤ ===
     const allChibis = [];
-    function buildChibi({ style = defaultStyle, name = '', groomRole = null, isMine = false, eating = '' }) {
+    const loadedGroomFaces = { 1: null, 2: null };
+
+    function buildChibi({ style = defaultStyle, name = '', groomRole = null, isWaiter = false, isMine = false, eating = '' }) {
       const s = { ...defaultStyle, ...style };
       const root = new THREE.Group();
       const body = new THREE.Group(); root.add(body);
-      const clothMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(groomRole === 1 ? '#f6f3e8' : groomRole === 2 ? '#0e0e14' : s.clothColor), roughness: groomRole ? 0.35 : 0.6 });
-      const skinMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(s.skinColor), roughness: 0.52 });
-      const hairMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(s.hairColor), roughness: 0.72 });
+      const clothColor = groomRole === 1 ? '#f6f3e8' : groomRole === 2 ? '#0e0e14' : isWaiter ? '#121216' : s.clothColor;
+      const clothMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(clothColor), roughness: groomRole ? 0.35 : 0.62 });
+      const skinMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(s.skinColor), roughness: 0.5 });
+      const hairMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(isWaiter ? '#1f1b18' : s.hairColor), roughness: 0.72 });
 
       if (groomRole) {
-        // CHÚ RỂ NỔI BẬT HẲN: VEST ĐUÔI TÔM HOÀNG GIA + DẢI BĂNG VAI + VƯƠNG MIỆN + HÀO QUANG!
         const trimMat = groomRole === 1 ? goldMat : silverMat;
-        const halo = new THREE.Mesh(new THREE.RingGeometry(0.48, 0.64, 28), new THREE.MeshBasicMaterial({ color: groomRole === 1 ? 0xfde68a : 0xe4e4e7, side: THREE.DoubleSide, transparent: true, opacity: 0.7 }));
+        const halo = new THREE.Mesh(new THREE.RingGeometry(0.46, 0.62, 32), new THREE.MeshBasicMaterial({ color: groomRole === 1 ? 0xfde68a : 0xe4e4e7, side: THREE.DoubleSide, transparent: true, opacity: 0.68 }));
         halo.rotation.x = -Math.PI/2; halo.position.y = 0.02; root.add(halo);
         [-0.095, 0.095].forEach(lx => {
-          const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.06, 0.34, 8), clothMat);
-          leg.position.set(lx, 0.17, 0); body.add(leg);
+          const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.072, 0.06, 0.34, 10), clothMat); leg.position.set(lx, 0.17, 0); leg.castShadow = true; body.add(leg);
         });
-        const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.2, 0.48, 14), clothMat);
-        torso.position.y = 0.54; body.add(torso);
-        // Áo đuôi tôm xòe phía sau
-        const tail = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.36, 0.08), clothMat);
-        tail.position.set(0, 0.34, -0.18); tail.rotation.x = 0.22; body.add(tail);
-        // Áo gile nổi bật & dải băng vai Hoàng gia
-        const vest = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.32, 0.06), groomRole === 1 ? velvetBlackMat : ivoryMat);
-        vest.position.set(0, 0.56, 0.18); body.add(vest);
-        const sash = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.5, 0.44), trimMat);
-        sash.position.set(0, 0.56, 0.01); sash.rotation.z = groomRole === 1 ? 0.48 : -0.48; body.add(sash);
-        const bow = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.06, 0.06), trimMat);
-        bow.position.set(0, 0.73, 0.2); body.add(bow);
-        // Vương miện hoàng tử
-        const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.12, 0.14, 6), trimMat);
-        crown.position.set(0, 1.32, 0); body.add(crown);
-        // Hoa cài ngực đỏ điểm nhấn
-        const rosePin = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 8), new THREE.MeshBasicMaterial({ color: 0xe11d48 }));
-        rosePin.position.set(-0.14, 0.67, 0.21); body.add(rosePin);
+        const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.2, 0.48, 16), clothMat); torso.position.y = 0.54; torso.castShadow = true; body.add(torso);
+        const tail = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.36, 0.08), clothMat); tail.position.set(0, 0.34, -0.18); tail.rotation.x = 0.22; body.add(tail);
+        const vest = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.32, 0.06), groomRole === 1 ? velvetBlackMat : ivoryMat); vest.position.set(0, 0.56, 0.18); body.add(vest);
+        const sash = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.5, 0.44), trimMat); sash.position.set(0, 0.56, 0.01); sash.rotation.z = groomRole === 1 ? 0.48 : -0.48; body.add(sash);
+        const bow = new THREE.Mesh(new THREE.BoxGeometry(0.15, 0.06, 0.06), trimMat); bow.position.set(0, 0.73, 0.2); body.add(bow);
+        const crown = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.11, 0.13, 6), trimMat); crown.position.set(0, 1.32, 0); body.add(crown);
+        const pin = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 8), new THREE.MeshBasicMaterial({ color: 0xe11d48 })); pin.position.set(-0.14, 0.67, 0.21); body.add(pin);
+      } else if (isWaiter) {
+        [-0.08, 0.08].forEach(lx => {
+          const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.052, 0.32, 8), velvetBlackMat); leg.position.set(lx, 0.16, 0); body.add(leg);
+        });
+        const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.17, 0.44, 12), ivoryMat); torso.position.y = 0.52; torso.castShadow = true; body.add(torso);
+        const vest = new THREE.Mesh(new THREE.CylinderGeometry(0.186, 0.175, 0.32, 12), velvetBlackMat); vest.position.y = 0.48; body.add(vest);
+        const tie = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.045, 0.05), velvetBlackMat); tie.position.set(0, 0.7, 0.17); body.add(tie);
       } else if (s.outfit === 'dress') {
-        const skirt = new THREE.Mesh(new THREE.ConeGeometry(0.38, 0.64, 16), clothMat); skirt.position.y = 0.34; body.add(skirt);
+        const skirt = new THREE.Mesh(new THREE.ConeGeometry(0.38, 0.64, 18), clothMat); skirt.position.y = 0.34; skirt.castShadow = true; body.add(skirt);
         const lace = new THREE.Mesh(new THREE.TorusGeometry(0.37, 0.032, 6, 18), ivoryMat); lace.rotation.x = Math.PI/2; lace.position.y = 0.05; body.add(lace);
-        const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.16, 0.25, 12), clothMat); torso.position.y = 0.68; body.add(torso);
+        const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.16, 0.25, 14), clothMat); torso.position.y = 0.68; body.add(torso);
       } else if (s.outfit === 'short') {
-        [-0.08, 0.08].forEach(lx => {
-          const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.045, 0.28, 8), skinMat); leg.position.set(lx, 0.14, 0); body.add(leg);
-        });
-        const skirt = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.38, 16), clothMat); skirt.position.y = 0.42; body.add(skirt);
-        const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.26, 12), clothMat); torso.position.y = 0.66; body.add(torso);
+        [-0.08, 0.08].forEach(lx => { const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.045, 0.28, 8), skinMat); leg.position.set(lx, 0.14, 0); body.add(leg); });
+        const skirt = new THREE.Mesh(new THREE.ConeGeometry(0.32, 0.38, 18), clothMat); skirt.position.y = 0.42; skirt.castShadow = true; body.add(skirt);
+        const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.26, 14), clothMat); torso.position.y = 0.66; body.add(torso);
       } else if (s.outfit === 'cape') {
-        [-0.08, 0.08].forEach(lx => {
-          const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.05, 0.3, 8), velvetBlackMat); leg.position.set(lx, 0.15, 0); body.add(leg);
-        });
-        const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.18, 0.44, 12), ivoryMat); torso.position.y = 0.52; body.add(torso);
-        const cape = new THREE.Mesh(new THREE.ConeGeometry(0.38, 0.66, 12, 1, true), clothMat); cape.position.set(0, 0.46, -0.06); body.add(cape);
+        [-0.08, 0.08].forEach(lx => { const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.05, 0.3, 8), velvetBlackMat); leg.position.set(lx, 0.15, 0); body.add(leg); });
+        const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.18, 0.44, 14), ivoryMat); torso.position.y = 0.52; body.add(torso);
+        const cape = new THREE.Mesh(new THREE.ConeGeometry(0.38, 0.66, 14, 1, true), clothMat); cape.position.set(0, 0.46, -0.06); cape.castShadow = true; body.add(cape);
       } else {
-        [-0.085, 0.085].forEach(lx => {
-          const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.055, 0.32, 8), clothMat); leg.position.set(lx, 0.16, 0); body.add(leg);
-        });
-        const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.18, 0.44, 12), clothMat); torso.position.y = 0.52; body.add(torso);
+        [-0.085, 0.085].forEach(lx => { const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.065, 0.055, 0.32, 8), clothMat); leg.position.set(lx, 0.16, 0); body.add(leg); });
+        const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.19, 0.18, 0.44, 14), clothMat); torso.position.y = 0.52; torso.castShadow = true; body.add(torso);
         const shirt = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.28, 0.05), ivoryMat); shirt.position.set(0, 0.54, 0.16); body.add(shirt);
         const tie = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.22, 0.06), velvetBlackMat); tie.position.set(0, 0.54, 0.175); body.add(tie);
       }
 
-      // 2 tay có khớp vai
       const makeArm = (side) => {
         const pivot = new THREE.Group(); pivot.position.set(side * (groomRole ? 0.26 : 0.22), 0.72, 0);
-        const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.045, 0.28, 8), (!groomRole && (s.outfit === 'dress' || s.outfit === 'short')) ? skinMat : clothMat);
+        const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.045, 0.28, 8), (!groomRole && !isWaiter && (s.outfit==='dress' || s.outfit==='short')) ? skinMat : clothMat);
         arm.position.y = -0.14; pivot.add(arm);
         const hand = new THREE.Mesh(new THREE.SphereGeometry(0.055, 8, 8), skinMat); hand.position.y = -0.28; pivot.add(hand);
         const foodHolder = new THREE.Group(); foodHolder.position.set(0, -0.34, 0.14); pivot.add(foodHolder);
-        pivot.userData.foodHolder = foodHolder;
-        body.add(pivot); return pivot;
+        pivot.userData.foodHolder = foodHolder; body.add(pivot); return pivot;
       };
       const leftArm = makeArm(-1), rightArm = makeArm(1);
 
-      // Đầu tròn + Mặt Tomodachi Life nét căng!
-      const head = new THREE.Mesh(new THREE.SphereGeometry(0.24, 18, 16), skinMat);
-      head.position.y = 1.02; body.add(head);
+      // Nhân viên phục vụ cầm khay bạc có ly sâm panh!
+      if (isWaiter) {
+        const tray = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.26, 0.025, 16), silverMat);
+        tray.position.set(0, -0.32, 0.24); rightArm.add(tray);
+        const g1 = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.015, 0.14, 8), glassMat); g1.position.set(-0.09, -0.24, 0.24); rightArm.add(g1);
+        const g2 = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.015, 0.14, 8), glassMat); g2.position.set(0.09, -0.24, 0.24); rightArm.add(g2);
+        rightArm.rotation.x = -1.1;
+      }
 
-      const faceCanvas = document.createElement('canvas'); faceCanvas.width = 256; faceCanvas.height = 256;
-      const effFace = groomRole === 1 ? 'happy' : groomRole === 2 ? 'sweet' : s.face;
-      drawTomodachiFaceToCanvas(faceCanvas, effFace, s.skinColor, '');
-      const faceTex = new THREE.CanvasTexture(faceCanvas); faceTex.colorSpace = THREE.SRGBColorSpace;
+      // Đầu sắc nét + Tai + Mặt 512×512 siêu rõ
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.245, 24, 20), skinMat); head.position.y = 1.02; head.castShadow = true; body.add(head);
+      [-0.24, 0.24].forEach(ex => {
+        const ear = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 8), skinMat); ear.position.set(ex, 1.01, 0); body.add(ear);
+      });
+
+      const faceCanvas = document.createElement('canvas'); faceCanvas.width = 512; faceCanvas.height = 512;
+      const effFace = groomRole === 1 ? 'happy' : groomRole === 2 ? 'sweet' : isWaiter ? 'sweet' : s.face;
+      drawFaceCanvas(faceCanvas, effFace, s.skinColor, '', groomRole ? loadedGroomFaces[groomRole] : null, !!groomRole);
+      const faceTex = enhanceTex(new THREE.CanvasTexture(faceCanvas));
       const facePatch = new THREE.Mesh(
-        new THREE.SphereGeometry(0.246, 18, 12, Math.PI/2 - 0.68, 1.36, Math.PI/2 - 0.56, 1.12),
+        new THREE.SphereGeometry(0.252, 24, 16, Math.PI/2 - 0.68, 1.36, Math.PI/2 - 0.56, 1.12),
         new THREE.MeshBasicMaterial({ map: faceTex, transparent: true, depthWrite: false })
       );
       facePatch.position.y = 1.02; body.add(facePatch);
 
-      // Kiểu tóc
-      const hairCap = new THREE.Mesh(new THREE.SphereGeometry(0.256, 14, 12, 0, Math.PI*2, 0, Math.PI*0.56), hairMat);
+      const hairCap = new THREE.Mesh(new THREE.SphereGeometry(0.26, 18, 14, 0, Math.PI*2, 0, Math.PI*0.56), hairMat);
       hairCap.position.y = 1.04; body.add(hairCap);
-      if (!groomRole) {
+      if (!groomRole && !isWaiter) {
         if (s.hair === 'bun') {
           const bun = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 10), hairMat); bun.position.set(0, 1.26, -0.08); body.add(bun);
           const bow = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.06, 0.05), ivoryMat); bow.position.set(0, 1.26, 0.03); body.add(bow);
         } else if (s.hair === 'long') {
-          const backHair = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.44, 0.14), hairMat); backHair.position.set(0, 0.88, -0.18); body.add(backHair);
+          const backH = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.44, 0.14), hairMat); backH.position.set(0, 0.88, -0.18); body.add(backH);
         } else if (s.hair === 'bow') {
-          const bow = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.11, 0.07), new THREE.MeshStandardMaterial({ color: 0xf472b6 }));
-          bow.position.set(0, 1.3, 0); body.add(bow);
+          const bow = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.11, 0.07), new THREE.MeshStandardMaterial({ color: 0xf472b6 })); bow.position.set(0, 1.3, 0); body.add(bow);
         }
       }
 
-      // Nhãn tên nhỏ trên đầu
-      const nameLabel = makeLabelSprite(groomRole ? `♛ ${name}` : name || 'Khách', isMine ? '#fef08a' : (groomRole ? '#111114' : 'rgba(17,17,20,0.88)'), isMine ? '#111114' : '#ffffff', groomRole ? 1.55 : 1.25, 0.28);
+      const labelTxt = groomRole ? `♛ ${name}` : isWaiter ? 'Phục vụ' : (name || 'Khách');
+      const nameLabel = makeLabelSprite(labelTxt, isMine ? '#fef08a' : (groomRole ? '#111114' : isWaiter ? 'rgba(30,30,36,0.85)' : 'rgba(17,17,20,0.88)'), isMine ? '#111114' : '#ffffff', groomRole ? 1.45 : isWaiter ? 0.95 : 1.25, 0.28);
       nameLabel.position.set(0, groomRole ? 1.62 : 1.54, 0); root.add(nameLabel);
 
-      // Bong bóng chat nổi trên đầu
-      const bubbleSprite = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, opacity: 0 }));
-      bubbleSprite.position.set(0, 2.02, 0); bubbleSprite.scale.set(2.2, 0.56, 1); bubbleSprite.visible = false;
+      // Bong bóng chat 512x140 nét căng!
+      const bubbleSprite = new THREE.Sprite(new THREE.SpriteMaterial({ transparent: true, opacity: 0, depthTest: false }));
+      bubbleSprite.position.set(0, groomRole ? 2.15 : 2.08, 0); bubbleSprite.scale.set(2.5, 0.72, 1); bubbleSprite.visible = false;
       root.add(bubbleSprite);
+
+      if (groomRole) {
+        const hit = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.55, 1.9, 10), new THREE.MeshBasicMaterial({ visible: false }));
+        hit.position.y = 0.95; hit.userData = { type: 'groom' }; root.add(hit); clickTargets.push(hit);
+      }
 
       const chibiObj = {
         root, body, leftArm, rightArm, faceCanvas, faceTex, faceType: effFace, skinColor: s.skinColor,
         lastFaceState: '', nameLabel, bubbleSprite, bubbleUntil: 0,
-        dancing: false, eating: eating || '', walking: false, phase: Math.random()*Math.PI*2,
-        isGroom: !!groomRole
+        dancing: false, danceStyle: 0, eating: eating || '', walking: false,
+        phase: Math.random()*Math.PI*2, groomRole, isWaiter, foodMesh: null
       };
       if (eating) attachFood(chibiObj, eating);
       allChibis.push(chibiObj);
@@ -1237,58 +1298,135 @@
       chibiObj.eating = foodKey || '';
       const fh = chibiObj.rightArm.userData.foodHolder;
       while (fh.children.length) fh.remove(fh.children[0]);
-      if (foodKey && FOOD_META[foodKey]) fh.add(buildFoodProp(foodKey));
+      chibiObj.foodMesh = null;
+      if (foodKey && FOOD_META[foodKey]) {
+        const mesh = buildFoodProp(foodKey);
+        fh.add(mesh); chibiObj.foodMesh = mesh;
+      }
     }
 
     function showSpeechBubble(chibiObj, text) {
-      if (!chibiObj) return;
-      const c = document.createElement('canvas'); c.width = 480; c.height = 120;
+      if (!chibiObj || !text) return;
+      const c = document.createElement('canvas'); c.width = 512; c.height = 140;
       const ctx = c.getContext('2d');
       ctx.fillStyle = '#ffffff';
-      ctx.beginPath(); ctx.roundRect(14, 10, 452, 82, 34); ctx.fill();
+      ctx.beginPath(); ctx.roundRect(14, 10, 484, 96, 36); ctx.fill();
       ctx.strokeStyle = '#111114'; ctx.lineWidth = 6; ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(222, 92); ctx.lineTo(240, 114); ctx.lineTo(258, 92); ctx.closePath(); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#111114'; ctx.font = 'bold 28px "Cormorant Garamond", sans-serif';
+      ctx.beginPath(); ctx.moveTo(238, 106); ctx.lineTo(256, 130); ctx.lineTo(274, 106); ctx.closePath(); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#111114'; ctx.font = 'bold 30px "Cormorant Garamond", sans-serif';
       ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(String(text).slice(0, 26), 240, 52);
+      const s = String(text).trim();
+      if (s.length > 26) {
+        ctx.fillText(s.slice(0, 26), 256, 44);
+        ctx.fillText(s.slice(26, 52), 256, 80);
+      } else {
+        ctx.fillText(s, 256, 59);
+      }
       chibiObj.bubbleSprite.material.map?.dispose();
-      const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
-      chibiObj.bubbleSprite.material.map = tex;
+      chibiObj.bubbleSprite.material.map = enhanceTex(new THREE.CanvasTexture(c));
       chibiObj.bubbleSprite.material.opacity = 1;
       chibiObj.bubbleSprite.visible = true;
-      chibiObj.bubbleUntil = performance.now() + 6500;
+      chibiObj.bubbleUntil = performance.now() + 7000;
     }
 
-    // 2 Chú rể nổi bật trên sân khấu lớn
+    // 2 CHÚ RỂ ĐỨNG GẦN NHAU HƠN!
     const groomChibi1 = buildChibi({ name: 'Ryoto', groomRole: 1 });
-    groomChibi1.root.position.set(-1.1, 0.76, -10.4); groomChibi1.root.scale.setScalar(1.34); scene.add(groomChibi1.root);
+    groomChibi1.root.position.set(-0.48, 0.76, -10.4); groomChibi1.root.scale.setScalar(1.32); scene.add(groomChibi1.root);
     const groomChibi2 = buildChibi({ name: 'Kohsaku', groomRole: 2 });
-    groomChibi2.root.position.set(1.1, 0.76, -10.4); groomChibi2.root.scale.setScalar(1.34); scene.add(groomChibi2.root);
+    groomChibi2.root.position.set(0.48, 0.76, -10.4); groomChibi2.root.scale.setScalar(1.32); scene.add(groomChibi2.root);
 
-    // === 8. NHÂN VẬT CỦA BẠN (DI CHUYỂN TỰ DO BẰNG CHẠM SÀN HOẶC WASD!) ===
-    const playerPos = new THREE.Vector3(0, 0, 8.2);
-    let mySeatedId = null;
-    let myChibi = null;
-    function rebuildMyChibi() {
-      if (myChibi) {
-        scene.remove(myChibi.root);
-        const i = allChibis.indexOf(myChibi); if (i > -1) allChibis.splice(i, 1);
+    // Nhẫn cưới 3D lấp lánh dùng khi 2 chú rể tự trao nhẫn
+    const ringProp = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.025, 8, 18), goldMat);
+    ringProp.visible = false; ringProp.position.set(0, 1.9, -10.4); scene.add(ringProp);
+
+    // AI HÓA THÂN TỰ NHIÊN CỦA 2 CHÚ RỂ (TỰ NÓI CHUYỆN, CƯỜI ĐÙA, ÔM, RYOTO BẾ KOHSAKU, TRAO NHẪN!)
+    let groomAction = 'idle'; // idle | chat | laugh | hug | carry | ring | thank | coupleDance
+    let groomActionUntil = performance.now() + 5000;
+    let manualCoupleDance = false;
+
+    const GROOM_LINES = [
+      ['Hôm nay vui quá Kohsaku!', 'Tớ cũng hạnh phúc lắm!'],
+      ['Cậu mặc bộ này đẹp ghê~', 'Cậu cũng tỏa sáng lắm đó!'],
+      ['Cảm ơn đã đi cùng tớ.', 'Mãi bên nhau nhé Ryoto!'],
+      ['Mọi người tới đông ghê!', 'Đi chào khách thôi nào!']
+    ];
+
+    function pickNextGroomAction(now) {
+      const pool = ['chat', 'laugh', 'hug', 'carry', 'ring', 'idle'];
+      groomAction = pool[Math.floor(Math.random() * pool.length)];
+      groomActionUntil = now + (groomAction === 'idle' ? 4500 : 5800);
+      if (groomAction === 'chat') {
+        const pair = GROOM_LINES[Math.floor(Math.random() * GROOM_LINES.length)];
+        showSpeechBubble(groomChibi1, pair[0]);
+        setTimeout(() => showSpeechBubble(groomChibi2, pair[1]), 1400);
+      } else if (groomAction === 'laugh') {
+        showSpeechBubble(groomChibi1, 'Hahaha 😄');
+        showSpeechBubble(groomChibi2, 'Hihihi 🥰');
+      } else if (groomAction === 'hug') {
+        showSpeechBubble(groomChibi1, 'Lại đây ôm cái nào 🤍');
+        spawn3DBurst('heart');
+      } else if (groomAction === 'carry') {
+        showSpeechBubble(groomChibi1, 'Bế công chúa nhé! ✨');
+        showSpeechBubble(groomChibi2, 'Ơ… khoan đã Ryoto! 😳');
+        spawn3DBurst('heart');
+      } else if (groomAction === 'ring') {
+        showSpeechBubble(groomChibi1, 'Mãi mãi bên nhau nhé 💍');
+        showSpeechBubble(groomChibi2, 'Ừm! Cảm ơn cậu 🤍');
+        spawn3DBurst('ring');
       }
+    }
+
+    // 4 NHÂN VIÊN PHỤC VỤ ĐI LẠI PHỤC VỤ BÀN
+    const waiters = [
+      { pts: [[-3.3, -4.0], [-3.3, 1.0], [-3.3, 6.0], [-8.0, 6.0], [-8.0, -4.0]], idx: 0, speed: 1.55 },
+      { pts: [[3.3, 6.0], [3.3, 1.0], [3.3, -4.0], [8.0, -4.0], [8.0, 6.0]], idx: 0, speed: 1.45 },
+      { pts: [[-3.5, 9.2], [-3.5, 5.2], [-7.8, 5.2], [-7.8, 9.2]], idx: 0, speed: 1.35 },
+      { pts: [[3.5, -6.2], [7.8, -6.2], [7.8, -1.0], [3.5, -1.0]], idx: 0, speed: 1.4 }
+    ].map((w, i) => {
+      const ch = buildChibi({ name: `Phục vụ ${i+1}`, isWaiter: true });
+      ch.root.position.set(w.pts[0][0], 0, w.pts[0][1]);
+      scene.add(ch.root);
+      return { ...w, chibi: ch, pauseUntil: 0 };
+    });
+
+    // === 8. NHÂN VẬT CỦA BẠN + JOYSTICK LIÊN QUÂN ===
+    const playerPos = new THREE.Vector3(0, 0, 8.8);
+    let mySeatedId = null, myChibi = null;
+    function rebuildMyChibi() {
+      if (myChibi) { scene.remove(myChibi.root); const i = allChibis.indexOf(myChibi); if (i > -1) allChibis.splice(i, 1); }
       myChibi = buildChibi({ style: myStyle, name: myName, isMine: true, eating: myEating });
-      myChibi.root.position.copy(playerPos);
-      myChibi.dancing = myDancing;
-      myChibi.root.visible = !mySeatedId;
-      scene.add(myChibi.root);
+      myChibi.root.position.copy(playerPos); myChibi.dancing = myDancing; myChibi.danceStyle = myDanceStyle;
+      myChibi.root.visible = !mySeatedId; scene.add(myChibi.root);
     }
     rebuildMyChibi();
 
-    // Vòng sáng đánh dấu điểm bạn chạm để đi tới
-    const walkMarker = new THREE.Mesh(
-      new THREE.RingGeometry(0.28, 0.42, 24),
-      new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.75, side: THREE.DoubleSide })
-    );
-    walkMarker.rotation.x = -Math.PI/2; walkMarker.visible = false; scene.add(walkMarker);
-    let walkTarget = null;
+    // Joystick ảo mượt
+    const joyZone = document.getElementById('joystick-zone');
+    const joyKnob = document.getElementById('joystick-knob');
+    const joyVec = { x: 0, y: 0, active: false, pid: null };
+    const maxJoyR = 32;
+    joyZone.addEventListener('pointerdown', (e) => {
+      e.stopPropagation(); joyZone.setPointerCapture(e.pointerId);
+      joyVec.active = true; joyVec.pid = e.pointerId; updateJoy(e);
+    });
+    joyZone.addEventListener('pointermove', (e) => { if (joyVec.active && e.pointerId === joyVec.pid) { e.stopPropagation(); updateJoy(e); } });
+    const resetJoy = (e) => {
+      if (joyVec.active && e.pointerId === joyVec.pid) {
+        joyVec.active = false; joyVec.x = 0; joyVec.y = 0; joyKnob.style.transform = 'translate(0px, 0px)';
+      }
+    };
+    joyZone.addEventListener('pointerup', resetJoy);
+    joyZone.addEventListener('pointercancel', resetJoy);
+    function updateJoy(e) {
+      const r = joyZone.getBoundingClientRect();
+      const dx = e.clientX - (r.left + r.width/2), dy = e.clientY - (r.top + r.height/2);
+      const len = Math.hypot(dx, dy);
+      const clamped = Math.min(len, maxJoyR);
+      const nx = len > 0 ? dx / len : 0, ny = len > 0 ? dy / len : 0;
+      joyKnob.style.transform = `translate(${nx * clamped}px, ${ny * clamped}px)`;
+      joyVec.x = nx * (clamped / maxJoyR);
+      joyVec.y = ny * (clamped / maxJoyR);
+    }
 
     function getFloorY(z) {
       if (z <= -7.6) return 0.76;
@@ -1296,123 +1434,109 @@
       return 0;
     }
 
+    let coupleDanceWarnTime = 0;
     function pushOutOfObstacles(p) {
       p.x = THREE.MathUtils.clamp(p.x, -8.5, 8.5);
-      p.z = THREE.MathUtils.clamp(p.z, -13.6, 13.8);
+      // Cửa đóng -> không ra khỏi cửa. Cửa mở -> chỉ bước qua thềm cửa vào sân (tối đa z = 17.6)!
+      if (doorOpen && Math.abs(p.x) < 1.85) {
+        p.z = THREE.MathUtils.clamp(p.z, -13.6, 17.6);
+      } else {
+        p.z = THREE.MathUtils.clamp(p.z, -13.6, 13.8);
+      }
       tableDefs.forEach(tb => {
-        const dx = p.x - tb.x, dz = p.z - tb.z, d = Math.hypot(dx, dz), minR = 1.65;
-        if (d < minR && d > 0.001) { p.x = tb.x + (dx/d)*minR; p.z = tb.z + (dz/d)*minR; }
+        const dx = p.x - tb.x, dz = p.z - tb.z, d = Math.hypot(dx, dz), mr = 1.65;
+        if (d < mr && d > 0.001) { p.x = tb.x + (dx/d)*mr; p.z = tb.z + (dz/d)*mr; }
       });
-      // Bánh kem & sâm panh & bàn lễ tân
       [[-6.0,-10.8,1.35],[6.0,-10.8,1.35],[-5.3,10.8,1.75]].forEach(([ox,oz,mr]) => {
         const dx = p.x - ox, dz = p.z - oz, d = Math.hypot(dx, dz);
         if (d < mr && d > 0.001) { p.x = ox + (dx/d)*mr; p.z = oz + (dz/d)*mr; }
       });
+      // Khi đèn tắt hoặc 2 chú rể đang nhảy đôi -> KHÔNG AI CHEN VÀO VÒNG NHẢY ĐÔI!
+      if (discoOn || manualCoupleDance) {
+        const dx = p.x - 0, dz = p.z - (-10.4), d = Math.hypot(dx, dz), mr = 2.45;
+        if (d < mr && d > 0.001) {
+          p.x = (dx/d)*mr; p.z = -10.4 + (dz/d)*mr;
+          if (performance.now() - coupleDanceWarnTime > 2500) {
+            coupleDanceWarnTime = performance.now();
+            document.getElementById('ceremony-msg').textContent = '💑 Hai chú rể đang nhảy đôi riêng tư — không ai chen vào được nhé!';
+          }
+        }
+      }
     }
 
-    // === CAMERA ĐI THEO CHIBI MƯỢT (KHÔNG XOAY VÒNG CHÓNG MẶT) ===
-    let camYaw = 0, camPitch = 0.28, camDist = 7.8;
+    // === CAMERA ĐI THEO MƯỢT ===
+    let camYaw = 0, camPitch = 0.25, camDist = 7.4;
     const keys = {};
-    window.addEventListener('keydown', (e) => {
-      if (['INPUT','TEXTAREA'].includes(document.activeElement.tagName)) return;
-      keys[e.key.toLowerCase()] = true;
-    });
+    window.addEventListener('keydown', (e) => { if (!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)) keys[e.key.toLowerCase()] = true; });
     window.addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
 
-    let isDragging = false, dragStart = { x: 0, y: 0 }, lastDrag = { x: 0, y: 0 };
+    let isDragging = false, dragStart = {x:0,y:0}, lastDrag = {x:0,y:0};
     const raycaster = new THREE.Raycaster(), pointer = new THREE.Vector2();
     let lastSyncTime = 0;
 
-    function syncMyPlayerToFirebase(force = false) {
-      const now = Date.now();
-      if (!force && now - lastSyncTime < 220) return;
-      lastSyncTime = now;
+    function syncMyPlayer(force = false) {
+      const now = Date.now(); if (!force && now - lastSyncTime < 220) return; lastSyncTime = now;
       set(ref(db, `players/${myGuestId}`), {
         name: myName, style: myStyle,
         x: Number(playerPos.x.toFixed(2)), y: Number(playerPos.y.toFixed(2)), z: Number(playerPos.z.toFixed(2)),
         rotY: Number(myChibi.root.rotation.y.toFixed(2)),
-        dancing: myDancing, eating: myEating, seated: !!mySeatedId,
-        t: now
+        dancing: myDancing, danceStyle: myDanceStyle,
+        eating: myEating, seated: !!mySeatedId, t: now
       }).catch(() => {});
     }
 
-    renderer.domElement.addEventListener('pointerdown', (e) => {
-      isDragging = true;
-      dragStart = lastDrag = { x: e.clientX, y: e.clientY };
-    });
+    renderer.domElement.addEventListener('pointerdown', (e) => { isDragging = true; dragStart = lastDrag = {x:e.clientX, y:e.clientY}; });
     renderer.domElement.addEventListener('pointermove', (e) => {
       if (!isDragging) return;
-      const dx = e.clientX - lastDrag.x, dy = e.clientY - lastDrag.y;
-      lastDrag = { x: e.clientX, y: e.clientY };
+      const dx = e.clientX - lastDrag.x, dy = e.clientY - lastDrag.y; lastDrag = {x:e.clientX, y:e.clientY};
       if (Math.hypot(e.clientX - dragStart.x, e.clientY - dragStart.y) > 8) {
-        // Kéo dừng ngay khi thả tay — không quán tính chóng mặt!
-        camYaw -= dx * 0.0045;
-        camPitch = THREE.MathUtils.clamp(camPitch + dy * 0.0032, 0.08, 0.78);
+        camYaw -= dx * 0.0042;
+        camPitch = THREE.MathUtils.clamp(camPitch + dy * 0.003, 0.08, 0.72);
       }
     });
     renderer.domElement.addEventListener('pointerup', (e) => {
       if (!isDragging) return; isDragging = false;
       if (Math.hypot(e.clientX - dragStart.x, e.clientY - dragStart.y) > 9) return;
-
       const rect = renderer.domElement.getBoundingClientRect();
       pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
       raycaster.setFromCamera(pointer, camera);
-
       const hits = raycaster.intersectObjects(clickTargets, false);
-      if (hits.length) {
-        const info = hits[0].object.userData;
-        if (info.type === 'seat') { handleSeatClick(info.id, info.t, info.s); return; }
-        if (info.type === 'table') { openModal('modal-dining'); return; }
-        if (info.type === 'cake') { celebrate('cake', '🍓 Ryoto & Kohsaku cùng cắt bánh kem dâu tây 3 tầng!'); return; }
-        if (info.type === 'champagne') { celebrate('champagne', '🥂 Khui tháp sâm panh pha lê chúc mừng tân hôn!'); return; }
-        if (info.type === 'wishes') { openModal('modal-wishes'); return; }
-        if (info.type === 'gifts') { openModal('modal-gifts'); return; }
-        if (info.type === 'openPhotos') { openModal('modal-photos'); return; }
-        if (info.type === 'door') {
-          doorOpen = !doorOpen;
-          document.getElementById('ceremony-msg').textContent = doorOpen ? '🚪 Đã mở cửa lớn lễ đường đón khách!' : '🚪 Đã khép cửa lớn lễ đường.';
-          return;
-        }
-      }
-
-      // Chạm xuống sàn hoặc sân khấu để tự đi tới!
-      const floorHits = raycaster.intersectObjects([floor, aisle, stageDeck, danceFloor], false);
-      if (floorHits.length) {
-        const pt = floorHits[0].point.clone();
-        pushOutOfObstacles(pt);
-        walkTarget = new THREE.Vector3(pt.x, getFloorY(pt.z), pt.z);
-        walkMarker.position.set(walkTarget.x, walkTarget.y + 0.04, walkTarget.z);
-        walkMarker.visible = true;
-        if (mySeatedId) {
-          set(ref(db, `seats/${mySeatedId}`), null).catch(() => {});
-          mySeatedId = null;
-          myChibi.root.visible = true;
-        }
+      if (!hits.length) return;
+      const info = hits[0].object.userData;
+      if (info.type === 'groom') interactWithGrooms();
+      else if (info.type === 'seat') handleSeatClick(info.id, info.t, info.s);
+      else if (info.type === 'table') openModal('modal-dining');
+      else if (info.type === 'cake') celebrate('cake', '🍓 Ryoto & Kohsaku cùng cắt bánh cưới kem dâu tây 3 tầng!');
+      else if (info.type === 'champagne') celebrate('champagne', '🥂 Khui tháp sâm panh pha lê chúc mừng tân hôn!');
+      else if (info.type === 'wishes') openModal('modal-wishes');
+      else if (info.type === 'gifts') openModal('modal-gifts');
+      else if (info.type === 'openPhotos') openModal('modal-photos');
+      else if (info.type === 'door') {
+        doorOpen = !doorOpen;
+        document.getElementById('ceremony-msg').textContent = doorOpen ? '🚪 Cửa đã mở! Bạn có thể bước qua thềm cửa ra sân vườn.' : '🚪 Đã khép cửa lớn lễ đường.';
       }
     });
-    renderer.domElement.addEventListener('wheel', (e) => {
-      camDist = THREE.MathUtils.clamp(camDist + e.deltaY * 0.005, 3.8, 16.0);
-    }, { passive: true });
+    renderer.domElement.addEventListener('wheel', (e) => { camDist = THREE.MathUtils.clamp(camDist + e.deltaY*0.005, 3.6, 15.5); }, { passive: true });
 
-    // === HIỆU ỨNG CÁNH HOA & PHÁO SÁNG 3D ===
-    const petalCount = 160, petalPos = new Float32Array(petalCount*3), petalVel = [];
+    // === HIỆU ỨNG HẠT ===
+    const petalCount = 150, petalPos = new Float32Array(petalCount*3), petalVel = [];
     for (let i = 0; i < petalCount; i++) {
       petalPos[i*3]=(Math.random()-0.5)*18; petalPos[i*3+1]=Math.random()*11; petalPos[i*3+2]=(Math.random()-0.5)*28;
       petalVel.push(0.01 + Math.random()*0.016);
     }
     const petalGeo = new THREE.BufferGeometry(); petalGeo.setAttribute('position', new THREE.BufferAttribute(petalPos, 3));
-    scene.add(new THREE.Points(petalGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.13, transparent: true, opacity: 0.8 })));
+    scene.add(new THREE.Points(petalGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 0.12, transparent: true, opacity: 0.78 })));
 
     const activeBursts = [];
     function spawn3DBurst(type) {
-      const palette = type==='cake' ? [0xdc2626,0xffffff,0xfda4af] : type==='champagne' || type==='cheers' ? [0xfef08a,0xffffff,0xf59e0b] : type==='gift' ? [0xffffff,0xfef08a,0xef4444] : [0xffffff,0xf4f4f5,0xfff3c4];
-      const origin = type==='cake' ? new THREE.Vector3(-6,2.8,-10.8) : type==='champagne' ? new THREE.Vector3(6,2.7,-10.8) : type==='clap' ? new THREE.Vector3(playerPos.x,playerPos.y+2.2,playerPos.z) : new THREE.Vector3(0,4.5,-10.4);
-      const n = 70, pos = new Float32Array(n*3), colArr = new Float32Array(n*3), vels = [], col = new THREE.Color();
+      const palette = type==='cake' ? [0xdc2626,0xffffff,0xfda4af] : type==='heart' ? [0xf43f5e,0xfda4af,0xffffff] : type==='ring' ? [0xfde68a,0xffffff,0xd4d4d8] : type==='champagne' || type==='cheers' ? [0xfef08a,0xffffff,0xf59e0b] : [0xffffff,0xf4f4f5,0xfff3c4];
+      const origin = type==='cake' ? new THREE.Vector3(-6,2.8,-10.8) : type==='champagne' ? new THREE.Vector3(6,2.7,-10.8) : type==='clap' ? new THREE.Vector3(playerPos.x,playerPos.y+2.2,playerPos.z) : new THREE.Vector3(0,3.2,-10.4);
+      const n = 65, pos = new Float32Array(n*3), colArr = new Float32Array(n*3), vels = [], col = new THREE.Color();
       for (let i = 0; i < n; i++) {
         pos[i*3]=origin.x; pos[i*3+1]=origin.y; pos[i*3+2]=origin.z;
         col.setHex(palette[i%palette.length]); colArr[i*3]=col.r; colArr[i*3+1]=col.g; colArr[i*3+2]=col.b;
-        const spd = 0.05 + Math.random()*0.12, th = Math.random()*Math.PI*2, ph = Math.random()*Math.PI*0.72;
+        const spd = 0.045 + Math.random()*0.11, th = Math.random()*Math.PI*2, ph = Math.random()*Math.PI*0.72;
         vels.push(new THREE.Vector3(Math.sin(ph)*Math.cos(th)*spd, Math.cos(ph)*spd+0.04, Math.sin(ph)*Math.sin(th)*spd));
       }
       const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.BufferAttribute(colArr, 3));
@@ -1421,14 +1545,17 @@
       activeBursts.push({ pts, geo, mat, vels, life: 0 });
     }
 
-    // === NHẠC & ÂM THANH VỖ TAY / CỤNG LY ===
+    // === NHẠC LUÔN PHÁT SẴN & RANDOM NHIỀU BÀI ===
     const TRACKS = {
-      canon: { name: 'Canon in D', stepMs: 520, notes: [[587.33,293.66],[739.99,293.66],[880,293.66],[739.99,293.66],[659.25,220],[554.37,220],[659.25,220],[880,220]] },
-      waltz: { name: 'Waltz Cổ Tích', stepMs: 600, notes: [[523.25,261.63],[659.25,261.63],[783.99,261.63],[587.33,293.66],[698.46,293.66],[880,293.66]] },
-      march: { name: 'Wedding March', stepMs: 420, notes: [[392,196],[523.25,261.63],[523.25,261.63],[523.25,261.63],[392,196],[587.33,293.66],[493.88,246.94],[523.25,261.63]] },
-      party: { name: 'Tiệc Disco', stepMs: 360, notes: [[523.25,130.81],[659.25,130.81],[783.99,196],[1046.5,196],[880,146.83],[783.99,146.83],[659.25,220],[783.99,220]] }
+      canon:    { name: 'Canon in D', stepMs: 520, notes: [[587.33,293.66],[739.99,293.66],[880,293.66],[739.99,293.66],[659.25,220],[554.37,220],[659.25,220],[880,220]] },
+      waltz:    { name: 'Waltz Cổ Tích', stepMs: 580, notes: [[523.25,261.63],[659.25,261.63],[783.99,261.63],[587.33,293.66],[698.46,293.66],[880,293.66]] },
+      march:    { name: 'Wedding March', stepMs: 420, notes: [[392,196],[523.25,261.63],[523.25,261.63],[523.25,261.63],[392,196],[587.33,293.66],[493.88,246.94],[523.25,261.63]] },
+      serenade: { name: 'Dạ Khúc Tình Yêu', stepMs: 540, notes: [[440,220],[523.25,220],[659.25,220],[783.99,196],[659.25,196],[523.25,196],[587.33,174.6],[698.46,174.6]] },
+      party:    { name: 'Đêm Tiệc Disco', stepMs: 360, notes: [[523.25,130.8],[659.25,130.8],[783.99,196],[1046.5,196],[880,146.8],[783.99,146.8],[659.25,220],[783.99,220]] }
     };
-    let audioCtx = null, isPlaying = false, noteTimer = null, step = 0, currentTrackKey = 'canon', usingCustomMp3 = false;
+    const trackKeys = Object.keys(TRACKS);
+    let audioCtx = null, isPlaying = false, noteTimer = null, shuffleTimer = null, step = 0;
+    let currentTrackKey = trackKeys[Math.floor(Math.random() * trackKeys.length)], usingCustomMp3 = false;
     const customAudio = document.getElementById('custom-audio');
 
     function ensureAudio() {
@@ -1451,76 +1578,140 @@
       try {
         ensureAudio();
         for (let i = 0; i < 8; i++) {
-          const delay = i * 0.14 + Math.random() * 0.05;
+          const delay = i * 0.14 + Math.random()*0.05;
           const len = Math.floor(audioCtx.sampleRate * 0.06);
           const buf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
-          const data = buf.getChannelData(0);
-          for (let j = 0; j < len; j++) data[j] = (Math.random() * 2 - 1) * Math.exp(-j / (len * 0.35));
+          const d = buf.getChannelData(0);
+          for (let j = 0; j < len; j++) d[j] = (Math.random()*2-1) * Math.exp(-j/(len*0.35));
           const src = audioCtx.createBufferSource(); src.buffer = buf;
-          const filter = audioCtx.createBiquadFilter(); filter.type = 'bandpass'; filter.frequency.value = 1400 + Math.random() * 500;
-          const gain = audioCtx.createGain(); gain.gain.value = 0.09;
-          src.connect(filter); filter.connect(gain); gain.connect(audioCtx.destination);
+          const flt = audioCtx.createBiquadFilter(); flt.type = 'bandpass'; flt.frequency.value = 1400 + Math.random()*500;
+          const g = audioCtx.createGain(); g.gain.value = 0.09;
+          src.connect(flt); flt.connect(g); g.connect(audioCtx.destination);
           src.start(audioCtx.currentTime + delay);
         }
       } catch {}
     }
 
     function stopMusic() {
-      clearInterval(noteTimer); customAudio.pause(); isPlaying = false;
-      document.getElementById('music-toggle-btn').textContent = '▶ Nhạc';
-      document.getElementById('modal-play-btn').textContent = '▶ Bắt đầu phát nhạc';
+      clearInterval(noteTimer); clearInterval(shuffleTimer); customAudio.pause(); isPlaying = false;
+      document.getElementById('music-toggle-btn').textContent = '🔇 Bật nhạc';
+      document.getElementById('modal-play-btn').textContent = '▶ Phát nhạc';
     }
-    async function startMusic() {
+    async function startMusic(randomMode = false) {
       stopMusic(); isPlaying = true;
-      document.getElementById('music-toggle-btn').textContent = '⏸ Tắt nhạc';
-      document.getElementById('modal-play-btn').textContent = '⏸ Tạm dừng nhạc';
+      document.getElementById('music-toggle-btn').textContent = '🔊 Tắt nhạc';
+      document.getElementById('modal-play-btn').textContent = '⏸ Tạm dừng';
+      if (randomMode) {
+        currentTrackKey = trackKeys[Math.floor(Math.random() * trackKeys.length)];
+        usingCustomMp3 = false;
+      }
       if (usingCustomMp3 && customAudio.src) {
         try { await customAudio.play(); } catch {}
       } else {
-        ensureAudio(); const tr = TRACKS[currentTrackKey] || TRACKS.canon; step = 0;
-        const nextNote = () => {
-          const [top, bass] = tr.notes[step++ % tr.notes.length];
-          playTone(top, currentTrackKey === 'party' ? 0.05 : 0.04, currentTrackKey === 'party' ? 0.42 : 1.05, currentTrackKey === 'party' ? 'triangle' : 'sine');
-          if ((step-1)%2 === 0) playTone(bass, 0.025, 0.85, 'sine');
-        };
-        nextNote(); noteTimer = setInterval(nextNote, tr.stepMs);
+        try {
+          ensureAudio();
+          const tr = TRACKS[currentTrackKey] || TRACKS.canon; step = 0;
+          const tick = () => {
+            const [top, bass] = tr.notes[step++ % tr.notes.length];
+            playTone(top, currentTrackKey==='party' ? 0.05 : 0.038, currentTrackKey==='party' ? 0.42 : 1.0, currentTrackKey==='party' ? 'triangle' : 'sine');
+            if ((step-1)%2 === 0) playTone(bass, 0.022, 0.8, 'sine');
+          };
+          tick(); noteTimer = setInterval(tick, tr.stepMs);
+        } catch {}
+        // Tự động chuyển sang bài random khác mỗi 30 giây
+        shuffleTimer = setInterval(() => {
+          if (!usingCustomMp3 && isPlaying) startMusic(true);
+        }, 30000);
       }
-      // KHÔNG tự động nhảy — chỉ nhắc nhẹ người chơi bấm nút Nhảy!
-      document.getElementById('ceremony-msg').textContent = `🎵 Đang phát "${usingCustomMp3 ? 'MP3 của bạn' : TRACKS[currentTrackKey].name}" — Bấm "💃 Nhảy" để quẩy nhé!`;
     }
-    document.getElementById('music-toggle-btn').onclick = () => isPlaying ? stopMusic() : startMusic();
-    document.getElementById('modal-play-btn').onclick = () => { if (isPlaying) stopMusic(); else { startMusic(); closeModal('modal-music'); } };
-    document.querySelectorAll('#track-list .choice-chip').forEach(chip => {
-      chip.onclick = () => {
+    // Tự phát ngay khi mở (hoặc mở khóa ngay cú chạm đầu tiên theo luật trình duyệt)
+    startMusic(true);
+    const unlockAutoPlay = () => { if (!isPlaying) startMusic(true); else ensureAudio(); };
+    window.addEventListener('pointerdown', unlockAutoPlay, { once: true });
+    window.addEventListener('keydown', unlockAutoPlay, { once: true });
+
+    document.getElementById('music-toggle-btn').onclick = () => isPlaying ? stopMusic() : startMusic(false);
+    document.getElementById('modal-play-btn').onclick = () => isPlaying ? stopMusic() : startMusic(false);
+    document.querySelectorAll('#track-list .choice-chip').forEach(ch => {
+      ch.onclick = () => {
         document.querySelectorAll('#track-list .choice-chip').forEach(c => c.classList.remove('active'));
-        chip.classList.add('active'); currentTrackKey = chip.dataset.track; usingCustomMp3 = false;
-        if (isPlaying) startMusic();
+        ch.classList.add('active');
+        if (ch.dataset.track === '__rand__') startMusic(true);
+        else { currentTrackKey = ch.dataset.track; usingCustomMp3 = false; startMusic(false); }
       };
     });
     document.getElementById('custom-mp3-input').onchange = (e) => {
       const f = e.target.files[0]; if (!f) return;
       customAudio.src = URL.createObjectURL(f); usingCustomMp3 = true;
-      startMusic(); closeModal('modal-music');
+      startMusic(false); closeModal('modal-music');
     };
 
-    // === NÚT NHẢY (CHỈ NHẢY KHI BẤM NÚT!) & VỖ TAY & DISCO ===
+    // === TƯƠNG TÁC VỚI 2 CHÚ RỂ: CẢM ƠN TIẾNG NHẬT (GIỌNG THẬT NẾU ĐÃ UPLOAD / AI JA-JP) ===
+    const realVoices = { 1: '', 2: '' };
+    function speakJapaneseThankYou() {
+      const playAiJa = () => {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const u1 = new SpeechSynthesisUtterance('本日はお越しいただき、ありがとうございます！');
+        u1.lang = 'ja-JP'; u1.pitch = 0.88; u1.rate = 0.96;
+        const u2 = new SpeechSynthesisUtterance('ありがとうございます！');
+        u2.lang = 'ja-JP'; u2.pitch = 1.08; u2.rate = 1.0;
+        window.speechSynthesis.speak(u1);
+        window.speechSynthesis.speak(u2);
+      };
+      if (realVoices[1] || realVoices[2]) {
+        const a1 = realVoices[1] ? new Audio(realVoices[1]) : null;
+        const a2 = realVoices[2] ? new Audio(realVoices[2]) : null;
+        if (a1 && a2) { a1.onended = () => a2.play().catch(() => {}); a1.play().catch(playAiJa); }
+        else (a1 || a2).play().catch(playAiJa);
+      } else { playAiJa(); }
+    }
+
+    window.interactWithGrooms = () => {
+      groomAction = 'thank';
+      groomActionUntil = performance.now() + 4500;
+      showSpeechBubble(groomChibi1, 'ありがとうございます！');
+      showSpeechBubble(groomChibi2, '本日はありがとうございます！');
+      spawn3DBurst('heart');
+      speakJapaneseThankYou();
+      document.getElementById('ceremony-msg').textContent = '🙏 Ryoto & Kohsaku: 「ありがとうございます！」 (Cảm ơn bạn rất nhiều!)';
+    };
+
+    // === NÚT NHẢY: MẠNH AI NẤY NHẢY, RANDOM KIỂU NHẢY! ===
     const danceBtn = document.getElementById('dance-toggle-btn');
     danceBtn.onclick = () => {
       myDancing = !myDancing;
+      if (myDancing) myDanceStyle = Math.floor(Math.random() * 5); // Random 5 kiểu nhảy!
       danceBtn.classList.toggle('active', myDancing);
-      danceBtn.textContent = myDancing ? '🧍 Dừng nhảy' : '💃 Nhảy';
-      myChibi.dancing = myDancing;
-      groomChibi1.dancing = myDancing;
-      groomChibi2.dancing = myDancing;
-      if (mySeatedId && seatObjects[mySeatedId]?.chibi) seatObjects[mySeatedId].chibi.dancing = myDancing;
-      syncMyPlayerToFirebase(true);
-      document.getElementById('ceremony-msg').textContent = myDancing ? '💃 Đang nhảy cùng hai chú rể!' : 'Đã dừng nhảy.';
+      danceBtn.textContent = myDancing ? `🧍 Dừng (Kiểu ${myDanceStyle + 1})` : '💃 Nhảy';
+      myChibi.dancing = myDancing; myChibi.danceStyle = myDanceStyle;
+      if (mySeatedId && seatObjects[mySeatedId]?.chibi) {
+        seatObjects[mySeatedId].chibi.dancing = myDancing;
+        seatObjects[mySeatedId].chibi.danceStyle = myDanceStyle;
+      }
+      syncMyPlayer(true);
+      if (mySeatedId) update(ref(db, `seats/${mySeatedId}`), { dancing: myDancing, danceStyle: myDanceStyle }).catch(() => {});
+      document.getElementById('ceremony-msg').textContent = myDancing
+        ? `💃 Bạn đang quẩy điệu nhảy #${myDanceStyle + 1}! (Mạnh ai nấy nhảy riêng)`
+        : 'Bạn đã dừng nhảy.';
+    };
+
+    // === 2 CHÚ RỂ NHẢY ĐÔI (CHỈ KHI ĐÈN TẮT HOẶC BẤM NÚT) ===
+    window.triggerCoupleDance = () => {
+      manualCoupleDance = !manualCoupleDance;
+      if (manualCoupleDance) {
+        applyDiscoVisual(true);
+        set(ref(db, 'disco'), true).catch(() => {});
+        showSpeechBubble(groomChibi1, 'Nhảy với tớ nhé 🤍');
+        showSpeechBubble(groomChibi2, 'Vâng, mãi mãi nhé!');
+        document.getElementById('ceremony-msg').textContent = '💑 2 chú rể đang nhảy đôi dưới quả cầu Disco — không ai chen vào được!';
+      } else {
+        document.getElementById('ceremony-msg').textContent = '2 chú rể đã tạm nghỉ điệu nhảy đôi.';
+      }
     };
 
     window.triggerApplause = () => {
-      clapEndTime = performance.now() + 3800;
-      playApplause();
-      spawn3DBurst('clap');
+      clapEndTime = performance.now() + 3800; playApplause(); spawn3DBurst('clap');
       window.celebrate('clap', `👏 "${myName}" cùng cả sảnh vỗ tay chúc mừng nồng nhiệt!`);
     };
 
@@ -1529,17 +1720,15 @@
       discoOn = on;
       discoBtn.classList.toggle('active', on);
       discoBtn.textContent = on ? '💡 Bật đèn sáng' : '🪩 Tắt đèn / Disco';
+      if (!on) manualCoupleDance = false;
     }
     discoBtn.onclick = () => {
       applyDiscoVisual(!discoOn);
       set(ref(db, 'disco'), discoOn).catch(() => {});
-      document.getElementById('ceremony-msg').textContent = discoOn
-        ? '🪩 Đèn đã tắt — Quả cầu Disco bật sáng trên sàn nhảy!'
-        : '💡 Đã bật lại đèn nến ấm cúng trong lễ đường.';
     };
     onValue(ref(db, 'disco'), (s) => { applyDiscoVisual(!!s.val()); });
 
-    // === NGƯỜI CHƠI ONLINE KHÁC ĐANG ĐI DẠO ===
+    // === NGƯỜI CHƠI ONLINE KHÁC ===
     const remotePlayers = {};
     onValue(ref(db, 'players'), (s) => {
       const data = s.val() || {}, now = Date.now();
@@ -1555,19 +1744,14 @@
           return;
         }
         if (!remotePlayers[pid] || JSON.stringify(remotePlayers[pid].style) !== JSON.stringify(p.style) || remotePlayers[pid].name !== p.name) {
-          if (remotePlayers[pid]) {
-            scene.remove(remotePlayers[pid].chibi.root);
-            const idx = allChibis.indexOf(remotePlayers[pid].chibi); if (idx > -1) allChibis.splice(idx, 1);
-          }
+          if (remotePlayers[pid]) { scene.remove(remotePlayers[pid].chibi.root); const idx = allChibis.indexOf(remotePlayers[pid].chibi); if (idx > -1) allChibis.splice(idx, 1); }
           const ch = buildChibi({ style: p.style || defaultStyle, name: p.name || 'Khách', eating: p.eating || '' });
-          ch.root.position.set(p.x || 0, p.y || 0, p.z || 4);
-          scene.add(ch.root);
+          ch.root.position.set(p.x || 0, p.y || 0, p.z || 4); scene.add(ch.root);
           remotePlayers[pid] = { chibi: ch, style: p.style, name: p.name, tgt: new THREE.Vector3(p.x || 0, p.y || 0, p.z || 4), rotY: p.rotY || 0 };
         }
         const rp = remotePlayers[pid];
-        rp.tgt.set(p.x || 0, p.y || 0, p.z || 4);
-        rp.rotY = p.rotY || 0;
-        rp.chibi.dancing = !!p.dancing;
+        rp.tgt.set(p.x || 0, p.y || 0, p.z || 4); rp.rotY = p.rotY || 0;
+        rp.chibi.dancing = !!p.dancing; rp.chibi.danceStyle = p.danceStyle || 0;
         if (rp.chibi.eating !== (p.eating || '')) attachFood(rp.chibi, p.eating || '');
       });
     });
@@ -1582,53 +1766,36 @@
       const elapsed = clock.elapsedTime;
       const nowMs = performance.now();
 
-      // 1. Di chuyển chibi bằng WASD / Mũi tên
-      const mv = new THREE.Vector3();
-      const fwd = new THREE.Vector3(-Math.sin(camYaw), 0, -Math.cos(camYaw));
-      const rgt = new THREE.Vector3(Math.cos(camYaw), 0, -Math.sin(camYaw));
-      if (keys['w'] || keys['arrowup']) mv.add(fwd);
-      if (keys['s'] || keys['arrowdown']) mv.sub(fwd);
-      if (keys['a'] || keys['arrowleft']) mv.sub(rgt);
-      if (keys['d'] || keys['arrowright']) mv.add(rgt);
+      // 1. Di chuyển bằng Joystick Liên Quân HOẶC phím WASD
+      let ix = joyVec.x, iy = joyVec.y;
+      if (keys['a'] || keys['arrowleft']) ix -= 1;
+      if (keys['d'] || keys['arrowright']) ix += 1;
+      if (keys['w'] || keys['arrowup']) iy -= 1;
+      if (keys['s'] || keys['arrowdown']) iy += 1;
 
-      if (mv.lengthSq() > 0) {
-        walkTarget = null; walkMarker.visible = false;
-        mv.normalize();
-        playerPos.addScaledVector(mv, dt * 4.4);
+      if (Math.hypot(ix, iy) > 0.05) {
+        const fwd = new THREE.Vector3(-Math.sin(camYaw), 0, -Math.cos(camYaw));
+        const rgt = new THREE.Vector3(Math.cos(camYaw), 0, -Math.sin(camYaw));
+        const mv = new THREE.Vector3().addScaledVector(fwd, -iy).addScaledVector(rgt, ix);
+        if (mv.length() > 1) mv.normalize();
+        playerPos.addScaledVector(mv, dt * 4.6);
         pushOutOfObstacles(playerPos);
         playerPos.y = getFloorY(playerPos.z);
         myChibi.root.rotation.y = Math.atan2(mv.x, mv.z);
         myChibi.walking = true;
         if (mySeatedId) { set(ref(db, `seats/${mySeatedId}`), null).catch(() => {}); mySeatedId = null; myChibi.root.visible = true; }
-        syncMyPlayerToFirebase(false);
-      } else if (walkTarget) {
-        const diff = new THREE.Vector3().subVectors(walkTarget, playerPos); diff.y = 0;
-        const dist = diff.length();
-        if (dist > 0.14) {
-          diff.normalize();
-          playerPos.addScaledVector(diff, Math.min(dist, dt * 4.4));
-          pushOutOfObstacles(playerPos);
-          playerPos.y = getFloorY(playerPos.z);
-          myChibi.root.rotation.y = Math.atan2(diff.x, diff.z);
-          myChibi.walking = true;
-          syncMyPlayerToFirebase(false);
-        } else {
-          walkTarget = null; walkMarker.visible = false; myChibi.walking = false;
-          syncMyPlayerToFirebase(true);
-        }
+        syncMyPlayer(false);
       } else {
         myChibi.walking = false;
       }
       myChibi.root.position.copy(playerPos);
-      if (walkMarker.visible) walkMarker.scale.setScalar(1 + Math.sin(elapsed * 6) * 0.12);
 
-      // Nội suy mượt cho người chơi khác
       Object.values(remotePlayers).forEach(rp => {
-        rp.chibi.root.position.lerp(rp.tgt, 0.12);
+        rp.chibi.root.position.lerp(rp.tgt, 0.14);
         rp.chibi.root.rotation.y = rp.rotY;
       });
 
-      // Camera đi theo mượt, không quay vòng vòng
+      // Camera đi theo mượt, KHÔNG quay vòng chóng mặt
       const camTarget = new THREE.Vector3(playerPos.x, playerPos.y + 1.45, playerPos.z);
       const ox = Math.sin(camYaw) * Math.cos(camPitch) * camDist;
       const oy = Math.sin(camPitch) * camDist;
@@ -1636,83 +1803,199 @@
       camera.position.set(
         THREE.MathUtils.clamp(camTarget.x + ox, -9.1, 9.1),
         THREE.MathUtils.clamp(camTarget.y + oy, 1.15, 9.4),
-        THREE.MathUtils.clamp(camTarget.z + oz, -14.2, 14.2)
+        THREE.MathUtils.clamp(camTarget.z + oz, -14.0, doorOpen ? 18.8 : 14.2)
       );
       camera.lookAt(camTarget);
 
-      // Cửa ra vào & nến & đèn chùm
-      const tgtDoor = doorOpen ? 1.25 : 0;
+      // 2. Đội phục vụ đi quanh bàn ăn
+      waiters.forEach(w => {
+        if (nowMs < w.pauseUntil) { w.chibi.walking = false; return; }
+        const [tx, tz] = w.pts[w.idx];
+        const dx = tx - w.chibi.root.position.x, dz = tz - w.chibi.root.position.z;
+        const dist = Math.hypot(dx, dz);
+        if (dist < 0.15) {
+          w.idx = (w.idx + 1) % w.pts.length;
+          w.pauseUntil = nowMs + 1600;
+        } else {
+          w.chibi.root.position.x += (dx/dist) * w.speed * dt;
+          w.chibi.root.position.z += (dz/dist) * w.speed * dt;
+          w.chibi.root.rotation.y = Math.atan2(dx, dz);
+          w.chibi.walking = true;
+        }
+      });
+
+      // 3. Cửa mở/đóng, nến, Disco ball
+      const tgtDoor = doorOpen ? 1.28 : 0;
       doorLeftPivot.rotation.y += (tgtDoor - doorLeftPivot.rotation.y) * 0.08;
       doorRightPivot.rotation.y += (-tgtDoor - doorRightPivot.rotation.y) * 0.08;
-      flameMeshes.forEach(f => { f.scale.y = 0.88 + Math.sin(elapsed * 8 + f.userData.phase) * 0.14; });
-      chandeliers.forEach((ch, idx) => { ch.rotation.y = Math.sin(elapsed * 0.22 + idx) * 0.04; });
+      flameMeshes.forEach(f => { f.scale.y = 0.88 + Math.sin(elapsed*8 + f.userData.phase)*0.14; });
+      chandeliers.forEach((ch, idx) => { ch.rotation.y = Math.sin(elapsed*0.22 + idx)*0.04; });
 
-      // Chế độ tắt đèn & quả cầu Disco
       const targetBgHex = discoOn ? 0x09090f : 0xd2cbc0;
       scene.background.lerp(new THREE.Color(targetBgHex), 0.06);
       scene.fog.color.copy(scene.background);
-      hemiLight.intensity += ((discoOn ? 0.18 : 0.68) - hemiLight.intensity) * 0.06;
-      dirLight.intensity += ((discoOn ? 0.12 : 0.48) - dirLight.intensity) * 0.06;
-      altarLight.intensity += ((discoOn ? 5 : 16) - altarLight.intensity) * 0.06;
-      midLight.intensity += ((discoOn ? 2 : 12) - midLight.intensity) * 0.06;
-      const discoTargetY = discoOn ? 5.8 : 10.8;
-      discoBallGroup.position.y += (discoTargetY - discoBallGroup.position.y) * 0.06;
-      discoBall.rotation.y += discoOn ? 0.035 : 0.005;
-      discoHalo.material.opacity = discoOn ? 0.22 + Math.sin(elapsed * 5) * 0.08 : 0;
-      discoSpots.forEach((s, i) => {
-        s.l.intensity += ((discoOn ? 58 : 0) - s.l.intensity) * 0.08;
-        s.l.target.position.set(Math.cos(elapsed * 1.4 + s.a) * 5.2, 0.8, -10.3 + Math.sin(elapsed * 1.4 + s.a) * 4.5);
+      hemiLight.intensity += ((discoOn ? 0.16 : 0.66) - hemiLight.intensity) * 0.06;
+      dirLight.intensity += ((discoOn ? 0.1 : 0.72) - dirLight.intensity) * 0.06;
+      altarLight.intensity += ((discoOn ? 4.5 : 15) - altarLight.intensity) * 0.06;
+      midLight.intensity += ((discoOn ? 1.8 : 11) - midLight.intensity) * 0.06;
+      discoBallGroup.position.y += ((discoOn ? 5.8 : 10.8) - discoBallGroup.position.y) * 0.06;
+      discoBall.rotation.y += discoOn ? 0.036 : 0.005;
+      discoHalo.material.opacity = discoOn ? 0.22 + Math.sin(elapsed*5)*0.08 : 0;
+      discoSpots.forEach(s => {
+        s.l.intensity += ((discoOn ? 62 : 0) - s.l.intensity) * 0.08;
+        s.l.target.position.set(Math.cos(elapsed*1.4 + s.a)*5.2, 0.8, -10.3 + Math.sin(elapsed*1.4 + s.a)*4.5);
       });
 
-      // Hoạt ảnh Chibi: Nhảy (chỉ khi bật nút Nhảy!) / Vỗ tay / Ăn uống / Đi bộ / Bong bóng chat
-      const clappingNow = nowMs < clapEndTime;
-      const cheeringNow = nowMs < cheersEndTime;
-      allChibis.forEach(ch => {
-        const t = elapsed * 8.5 + ch.phase;
-        if (ch.bubbleSprite.visible && nowMs > ch.bubbleUntil) ch.bubbleSprite.visible = false;
-
-        let faceDyn = '';
-        if (ch.eating || cheeringNow) {
-          faceDyn = 'eat';
-          const nom = Math.sin(elapsed * 7 + ch.phase);
-          ch.rightArm.rotation.x = -1.75 + nom * 0.28;
-          ch.rightArm.rotation.z = -0.2;
-          ch.body.position.y = Math.abs(nom) * 0.04;
-          ch.body.rotation.z = Math.sin(elapsed * 3.5 + ch.phase) * 0.04;
-        } else if (clappingNow) {
-          faceDyn = 'clap';
-          const clp = Math.sin(elapsed * 18 + ch.phase);
-          ch.leftArm.rotation.x = -1.45; ch.leftArm.rotation.z = -0.35 + clp * 0.24;
-          ch.rightArm.rotation.x = -1.45; ch.rightArm.rotation.z = 0.35 - clp * 0.24;
-          ch.body.position.y = Math.abs(clp) * 0.06;
-        } else if (ch.dancing) {
-          faceDyn = 'dance';
-          ch.body.position.y = Math.abs(Math.sin(t)) * 0.22;
-          ch.body.rotation.z = Math.sin(t * 0.5) * 0.16;
-          ch.leftArm.rotation.x = -1.7 + Math.sin(t) * 0.8; ch.leftArm.rotation.z = 0;
-          ch.rightArm.rotation.x = -1.7 - Math.sin(t) * 0.8; ch.rightArm.rotation.z = 0;
-        } else if (ch.walking) {
-          ch.body.position.y = Math.abs(Math.sin(elapsed * 11)) * 0.08;
-          ch.body.rotation.z = Math.sin(elapsed * 11) * 0.05;
-          ch.leftArm.rotation.x = Math.sin(elapsed * 11) * 0.6; ch.leftArm.rotation.z = 0;
-          ch.rightArm.rotation.x = -Math.sin(elapsed * 11) * 0.6; ch.rightArm.rotation.z = 0;
-        } else {
-          ch.body.position.y *= 0.85;
-          ch.body.rotation.z = Math.sin(elapsed * 1.4 + ch.phase) * 0.02;
-          ch.leftArm.rotation.x *= 0.85; ch.leftArm.rotation.z *= 0.85;
-          ch.rightArm.rotation.x *= 0.85; ch.rightArm.rotation.z *= 0.85;
+      // 4. ĐỒ ĂN VƠI DẦN / NƯỚC CẠN DẦN -> TỰ BIẾN MẤT & HẾT TRẠNG THÁI ĂN!
+      if (myEating && myEatProgress > 0) {
+        myEatProgress -= dt * 0.16; // ~6.2 giây ăn/uống hết
+        const applyScale = (ch) => {
+          if (!ch || !ch.foodMesh || !ch.foodMesh.userData.content) return;
+          const cnt = ch.foodMesh.userData.content;
+          const ratio = Math.max(0.05, myEatProgress);
+          if (ch.foodMesh.userData.isDrink) cnt.scale.set(1, ratio, 1);
+          else cnt.scale.setScalar(ratio);
+        };
+        applyScale(myChibi);
+        if (mySeatedId && seatObjects[mySeatedId]?.chibi) applyScale(seatObjects[mySeatedId].chibi);
+        if (myEatProgress <= 0) {
+          const doneLabel = FOOD_META[myEating]?.label || 'món ngon';
+          myEating = ''; myEatProgress = 0;
+          attachFood(myChibi, '');
+          showSpeechBubble(myChibi, 'Hết rồi! Ngon lắm 😋');
+          if (mySeatedId) {
+            update(ref(db, `seats/${mySeatedId}`), { eating: null }).catch(() => {});
+            if (seatObjects[mySeatedId]?.chibi) {
+              attachFood(seatObjects[mySeatedId].chibi, '');
+              showSpeechBubble(seatObjects[mySeatedId].chibi, 'Hết rồi! Ngon lắm 😋');
+            }
+          }
+          syncMyPlayer(true);
+          document.getElementById('ceremony-msg').textContent = `🍽️ Bạn đã dùng hết ${doneLabel} — đĩa/ly đã được dọn gọn!`;
         }
-        if (ch.lastFaceState !== faceDyn) {
-          ch.lastFaceState = faceDyn;
-          drawTomodachiFaceToCanvas(ch.faceCanvas, ch.faceType, ch.skinColor, faceDyn);
+      }
+
+      // 5. HOẠT ẢNH 2 CHÚ RỂ (NHẢY ĐÔI KHI ĐÈN TẮT / TỰ TƯƠNG TÁC KHI BÌNH THƯỜNG)
+      const coupleDanceNow = discoOn || manualCoupleDance;
+      privateRing.visible = coupleDanceNow;
+      ringProp.visible = false;
+
+      if (!coupleDanceNow && groomAction !== 'thank' && nowMs > groomActionUntil) pickNextGroomAction(nowMs);
+      if (groomAction === 'thank' && nowMs > groomActionUntil) groomAction = 'idle';
+
+      const g1 = groomChibi1, g2 = groomChibi2;
+      if (coupleDanceNow) {
+        // Nhảy đôi quay tròn áp sát nhau trên sàn nhảy!
+        const a = elapsed * 1.1;
+        g1.root.position.set(Math.cos(a) * 0.42, 0.76, -10.4 + Math.sin(a) * 0.42);
+        g2.root.position.set(-Math.cos(a) * 0.42, 0.76, -10.4 - Math.sin(a) * 0.42);
+        g1.root.lookAt(g2.root.position.x, 0.76, g2.root.position.z);
+        g2.root.lookAt(g1.root.position.x, 0.76, g1.root.position.z);
+        g1.body.position.y = Math.abs(Math.sin(elapsed*4.2))*0.07; g2.body.position.y = Math.abs(Math.sin(elapsed*4.2))*0.07;
+        g1.leftArm.rotation.x = -1.2; g1.rightArm.rotation.x = -1.2;
+        g2.leftArm.rotation.x = -1.2; g2.rightArm.rotation.x = -1.2;
+        g2.root.rotation.z = 0; g1.body.rotation.z = 0; g2.body.rotation.z = 0;
+      } else if (groomAction === 'carry') {
+        // Ryoto BẾ CÔNG CHÚA Kohsaku!
+        g1.root.position.set(-0.08, 0.76, -10.4); g1.root.rotation.set(0, Math.sin(elapsed*1.2)*0.3, 0);
+        g2.root.position.set(0.08, 1.38 + Math.sin(elapsed*2.5)*0.05, -10.02);
+        g2.root.rotation.set(0, g1.root.rotation.y, Math.PI/2 - 0.14);
+        g1.leftArm.rotation.x = -1.45; g1.rightArm.rotation.x = -1.45;
+        g2.leftArm.rotation.x = -0.8; g2.rightArm.rotation.x = -0.8;
+      } else if (groomAction === 'hug') {
+        g1.root.position.set(-0.24, 0.76, -10.4); g1.root.rotation.set(0, 1.25, 0);
+        g2.root.position.set(0.24, 0.76, -10.4);  g2.root.rotation.set(0, -1.25, 0);
+        g1.leftArm.rotation.x = -1.3; g1.rightArm.rotation.x = -1.3;
+        g2.leftArm.rotation.x = -1.3; g2.rightArm.rotation.x = -1.3;
+      } else if (groomAction === 'ring') {
+        g1.root.position.set(-0.56, 0.62, -10.4); g1.root.rotation.set(0, Math.PI/2, 0);
+        g2.root.position.set(0.56, 0.76, -10.4);  g2.root.rotation.set(0, -Math.PI/2, 0);
+        g1.rightArm.rotation.x = -1.45; g2.leftArm.rotation.x = -1.1;
+        ringProp.visible = true; ringProp.position.set(0, 1.55 + Math.sin(elapsed*5)*0.08, -10.4); ringProp.rotation.y += 0.06;
+      } else if (groomAction === 'thank') {
+        g1.root.position.set(-0.48, 0.76, -10.4); g1.root.rotation.set(0, 0, 0);
+        g2.root.position.set(0.48, 0.76, -10.4);  g2.root.rotation.set(0, 0, 0);
+        g1.body.rotation.x = 0.25 + Math.sin(elapsed*4)*0.08;
+        g2.body.rotation.x = 0.25 + Math.sin(elapsed*4)*0.08;
+      } else if (groomAction === 'chat' || groomAction === 'laugh') {
+        g1.root.position.set(-0.48, 0.76, -10.4); g1.root.rotation.set(0, 0.85, 0);
+        g2.root.position.set(0.48, 0.76, -10.4);  g2.root.rotation.set(0, -0.85, 0);
+        const amp = groomAction === 'laugh' ? 0.14 : 0.04;
+        g1.body.position.y = Math.abs(Math.sin(elapsed*6))*amp;
+        g2.body.position.y = Math.abs(Math.sin(elapsed*6 + 0.8))*amp;
+        g1.body.rotation.x = groomAction === 'laugh' ? -0.14 : 0;
+        g2.body.rotation.x = groomAction === 'laugh' ? -0.14 : 0;
+      } else {
+        // Bình thường chỉ nhún nhảy nhẹ nhàng cạnh nhau!
+        g1.root.position.set(-0.48, 0.76, -10.4); g1.root.rotation.set(0, 0.12, 0);
+        g2.root.position.set(0.48, 0.76, -10.4);  g2.root.rotation.set(0, -0.12, 0);
+        g1.body.position.y = Math.abs(Math.sin(elapsed*2.4))*0.04;
+        g2.body.position.y = Math.abs(Math.sin(elapsed*2.4 + 0.5))*0.04;
+        g1.body.rotation.x = 0; g2.body.rotation.x = 0;
+        g1.body.rotation.z = Math.sin(elapsed*1.8)*0.035; g2.body.rotation.z = -Math.sin(elapsed*1.8)*0.035;
+        g1.leftArm.rotation.x = 0; g1.rightArm.rotation.x = 0;
+        g2.leftArm.rotation.x = 0; g2.rightArm.rotation.x = 0;
+      }
+
+      // 6. Hoạt ảnh KHÁCH MỜI (5 kiểu nhảy random!) & Vỗ tay & Ăn uống & Bong bóng chat
+      const clappingNow = nowMs < clapEndTime, cheeringNow = nowMs < cheersEndTime;
+      allChibis.forEach(ch => {
+        if (ch.bubbleSprite.visible && nowMs > ch.bubbleUntil) ch.bubbleSprite.visible = false;
+        if (ch.groomRole) return;
+        const t = elapsed * 8.5 + ch.phase;
+        let fState = '';
+        if (ch.eating || cheeringNow) {
+          fState = 'eat';
+          const nom = Math.sin(elapsed*7 + ch.phase);
+          ch.rightArm.rotation.x = -1.75 + nom*0.26; ch.rightArm.rotation.z = -0.2;
+          ch.body.position.y = Math.abs(nom)*0.035;
+        } else if (clappingNow) {
+          fState = 'clap';
+          const clp = Math.sin(elapsed*18 + ch.phase);
+          ch.leftArm.rotation.x = -1.45; ch.leftArm.rotation.z = -0.35 + clp*0.24;
+          ch.rightArm.rotation.x = -1.45; ch.rightArm.rotation.z = 0.35 - clp*0.24;
+        } else if (ch.dancing) {
+          fState = 'dance';
+          const ds = ch.danceStyle % 5;
+          if (ds === 0) { // Bounce Wave
+            ch.body.position.y = Math.abs(Math.sin(t))*0.24;
+            ch.leftArm.rotation.x = -2.2 + Math.sin(t)*0.7; ch.rightArm.rotation.x = -2.2 - Math.sin(t)*0.7;
+          } else if (ds === 1) { // Twist & Sway
+            ch.body.rotation.y = Math.sin(t*0.7)*0.7;
+            ch.body.rotation.z = Math.sin(t*0.7)*0.18;
+            ch.leftArm.rotation.z = -0.9; ch.rightArm.rotation.z = 0.9;
+          } else if (ds === 2) { // Spin Jump
+            ch.body.position.y = Math.abs(Math.sin(t))*0.28;
+            ch.body.rotation.y += 0.14;
+            ch.leftArm.rotation.x = -1.8; ch.rightArm.rotation.x = -1.8;
+          } else if (ds === 3) { // Disco Point
+            ch.body.position.y = Math.abs(Math.sin(t))*0.12;
+            ch.rightArm.rotation.x = -2.4 + Math.sin(t)*0.5; ch.leftArm.rotation.x = -0.5;
+            ch.body.rotation.z = Math.sin(t*0.5)*0.14;
+          } else { // Shuffle Step
+            ch.body.position.x = Math.sin(t*0.8)*0.18;
+            ch.leftArm.rotation.x = Math.sin(t)*0.8; ch.rightArm.rotation.x = -Math.sin(t)*0.8;
+          }
+        } else if (ch.walking) {
+          ch.body.position.y = Math.abs(Math.sin(elapsed*11))*0.075;
+          ch.body.position.x = 0; ch.body.rotation.y = 0;
+          if (!ch.isWaiter) { ch.leftArm.rotation.x = Math.sin(elapsed*11)*0.55; ch.rightArm.rotation.x = -Math.sin(elapsed*11)*0.55; }
+        } else {
+          ch.body.position.x *= 0.85; ch.body.position.y *= 0.85; ch.body.rotation.y *= 0.85;
+          ch.body.rotation.z = Math.sin(elapsed*1.4 + ch.phase)*0.02;
+          if (!ch.isWaiter) { ch.leftArm.rotation.x *= 0.85; ch.rightArm.rotation.x *= 0.85; ch.leftArm.rotation.z *= 0.85; ch.rightArm.rotation.z *= 0.85; }
+        }
+        if (ch.lastFaceState !== fState) {
+          ch.lastFaceState = fState;
+          drawFaceCanvas(ch.faceCanvas, ch.faceType, ch.skinColor, fState, null, false);
           ch.faceTex.needsUpdate = true;
         }
       });
 
-      // Cánh hoa & pháo sáng
+      // Cánh hoa & burst
       const arr = petalGeo.attributes.position.array;
       for (let i = 0; i < petalCount; i++) {
-        arr[i*3+1] -= petalVel[i]; arr[i*3] += Math.sin(elapsed + i) * 0.004;
+        arr[i*3+1] -= petalVel[i]; arr[i*3] += Math.sin(elapsed+i)*0.004;
         if (arr[i*3+1] < 0) { arr[i*3+1] = 10.6; arr[i*3] = (Math.random()-0.5)*18; }
       }
       petalGeo.attributes.position.needsUpdate = true;
@@ -1721,303 +2004,221 @@
         const b = activeBursts[i]; b.life += 0.015;
         const p = b.geo.attributes.position.array;
         b.vels.forEach((v, idx) => { v.y -= 0.0028; p[idx*3]+=v.x; p[idx*3+1]+=v.y; p[idx*3+2]+=v.z; });
-        b.geo.attributes.position.needsUpdate = true; b.mat.opacity = Math.max(0, 1 - b.life * 0.6);
+        b.geo.attributes.position.needsUpdate = true; b.mat.opacity = Math.max(0, 1 - b.life*0.6);
         if (b.life >= 1.7) { scene.remove(b.pts); b.geo.dispose(); b.mat.dispose(); activeBursts.splice(i, 1); }
       }
-
       renderer.render(scene, camera);
     }
     animate();
 
-    setTimeout(() => document.getElementById('loading-screen').classList.add('hide'), 600);
+    setTimeout(() => document.getElementById('loading-screen').classList.add('hide'), 650);
     window.addEventListener('resize', () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
+      camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
     });
 
-    // === UI TỦ ĐỒ & PREVIEW MẶT TOMODACHI ===
-    function updateFacePreview() {
-      const prev = document.getElementById('face-preview-canvas');
-      drawTomodachiFaceToCanvas(prev, myStyle.face, myStyle.skinColor, '');
-    }
+    // === UI TỦ ĐỒ ===
+    function updateFacePreview() { drawFaceCanvas(document.getElementById('face-preview-canvas'), myStyle.face, myStyle.skinColor, '', null, false); }
     document.getElementById('player-name-input').value = myName;
-
-    function buildSwatches(containerId, colors, current, onPick) {
-      const box = document.getElementById(containerId);
-      colors.forEach(hex => {
-        const d = document.createElement('div');
-        d.className = 'color-dot' + (hex.toLowerCase() === current.toLowerCase() ? ' active' : '');
+    function buildSwatches(id, cols, cur, cb) {
+      const box = document.getElementById(id);
+      cols.forEach(hex => {
+        const d = document.createElement('div'); d.className = 'color-dot' + (hex.toLowerCase()===cur.toLowerCase()?' active':'');
         d.style.background = hex;
-        d.onclick = () => {
-          box.querySelectorAll('.color-dot').forEach(el => el.classList.remove('active'));
-          d.classList.add('active'); onPick(hex); updateFacePreview();
-        };
+        d.onclick = () => { box.querySelectorAll('.color-dot').forEach(e => e.classList.remove('active')); d.classList.add('active'); cb(hex); updateFacePreview(); };
         box.appendChild(d);
       });
     }
-    buildSwatches('cloth-colors', CLOTH_PALETTE, myStyle.clothColor, (c) => myStyle.clothColor = c);
-    buildSwatches('hair-colors', HAIR_PALETTE, myStyle.hairColor, (c) => myStyle.hairColor = c);
-    buildSwatches('skin-colors', SKIN_PALETTE, myStyle.skinColor, (c) => myStyle.skinColor = c);
-
-    function wireChips(groupId, prop) {
-      document.querySelectorAll(`#${groupId} .choice-chip-light`).forEach(ch => {
+    buildSwatches('cloth-colors', CLOTH_PALETTE, myStyle.clothColor, c => myStyle.clothColor = c);
+    buildSwatches('hair-colors', HAIR_PALETTE, myStyle.hairColor, c => myStyle.hairColor = c);
+    buildSwatches('skin-colors', SKIN_PALETTE, myStyle.skinColor, c => myStyle.skinColor = c);
+    function wireChips(gid, prop) {
+      document.querySelectorAll(`#${gid} .choice-chip-light`).forEach(ch => {
         ch.classList.toggle('active', ch.dataset.val === myStyle[prop]);
-        ch.onclick = () => {
-          document.querySelectorAll(`#${groupId} .choice-chip-light`).forEach(x => x.classList.remove('active'));
-          ch.classList.add('active'); myStyle[prop] = ch.dataset.val; updateFacePreview();
-        };
+        ch.onclick = () => { document.querySelectorAll(`#${gid} .choice-chip-light`).forEach(x => x.classList.remove('active')); ch.classList.add('active'); myStyle[prop] = ch.dataset.val; updateFacePreview(); };
       });
     }
-    wireChips('outfit-choices', 'outfit');
-    wireChips('face-choices', 'face');
-    wireChips('hair-choices', 'hair');
-    updateFacePreview();
+    wireChips('outfit-choices', 'outfit'); wireChips('face-choices', 'face'); wireChips('hair-choices', 'hair'); updateFacePreview();
 
     document.getElementById('save-avatar-btn').onclick = async () => {
-      const nm = document.getElementById('player-name-input').value.trim();
-      myName = nm || 'Khách mời';
-      localStorage.setItem('ryokoh_guest_name', myName);
-      localStorage.setItem('ryokoh_style', JSON.stringify(myStyle));
-      document.getElementById('wish-name').value ||= myName;
-      document.getElementById('gift-name').value ||= myName;
-      rebuildMyChibi();
-      syncMyPlayerToFirebase(true);
-      if (mySeatedId) {
-        await update(ref(db, `seats/${mySeatedId}`), { name: myName, style: myStyle }).catch(() => {});
-      }
+      myName = document.getElementById('player-name-input').value.trim() || 'Khách mời';
+      localStorage.setItem('ryokoh_guest_name', myName); localStorage.setItem('ryokoh_style', JSON.stringify(myStyle));
+      rebuildMyChibi(); syncMyPlayer(true);
+      if (mySeatedId) await update(ref(db, `seats/${mySeatedId}`), { name: myName, style: myStyle }).catch(() => {});
       closeModal('modal-avatar');
-      document.getElementById('ceremony-msg').textContent = `✨ Đã thay đổi quần áo & gương mặt cho "${myName}"!`;
     };
 
-    // === ẢNH ĐÔI DUY NHẤT TRÊN SÂN KHẤU LỚN ===
+    // === UPLOAD ẢNH ĐÔI + MẶT THẬT + GIỌNG NÓI THẬT ===
     function applyHostUnlockUI() {
       document.getElementById('photo-lock-box').style.display = hostUnlocked ? 'none' : 'block';
       document.getElementById('photo-slots-wrap').classList.toggle('upload-disabled', !hostUnlocked);
     }
     applyHostUnlockUI();
-
     document.getElementById('photo-unlock-btn').onclick = () => {
-      if (document.getElementById('photo-pw-input').value.trim().toLowerCase() !== HOST_PW) {
-        document.getElementById('photo-status').textContent = '❌ Sai mật khẩu rồi!'; return;
-      }
-      hostUnlocked = true; sessionStorage.setItem('ryokoh_host_unlocked', '1');
-      document.getElementById('photo-status').textContent = '✅ Đã mở khóa! Chạm "📷 Chọn ảnh đôi từ ĐT".';
-      applyHostUnlockUI();
+      if (document.getElementById('photo-pw-input').value.trim().toLowerCase() !== HOST_PW) { document.getElementById('photo-status').textContent = '❌ Sai mật khẩu!'; return; }
+      hostUnlocked = true; sessionStorage.setItem('ryokoh_host_unlocked', '1'); applyHostUnlockUI();
+      document.getElementById('photo-status').textContent = '✅ Đã mở khóa!';
     };
 
     function drawSingleCoupleScreen(mainImg, g1Img, g2Img) {
       const c = document.createElement('canvas'); c.width = 1024; c.height = 690;
-      const ctx = c.getContext('2d');
-      ctx.fillStyle = '#141418'; ctx.fillRect(0, 0, 1024, 690);
-      if (mainImg && mainImg.complete && mainImg.naturalWidth > 0) {
-        const sc = Math.max(1024 / mainImg.naturalWidth, 690 / mainImg.naturalHeight);
-        const dw = mainImg.naturalWidth * sc, dh = mainImg.naturalHeight * sc;
-        ctx.drawImage(mainImg, (1024 - dw)/2, (690 - dh)*0.22, dw, dh);
-      } else if ((g1Img && g1Img.naturalWidth > 0) || (g2Img && g2Img.naturalWidth > 0)) {
-        const drawHalf = (img, x) => {
-          ctx.fillStyle = '#1f1f26'; ctx.fillRect(x, 20, 482, 650);
-          if (img && img.naturalWidth > 0) {
-            const sc = Math.max(482 / img.naturalWidth, 650 / img.naturalHeight);
-            const dw = img.naturalWidth * sc, dh = img.naturalHeight * sc;
-            ctx.save(); ctx.beginPath(); ctx.rect(x, 20, 482, 650); ctx.clip();
-            ctx.drawImage(img, x + (482 - dw)/2, 20 + (650 - dh)*0.22, dw, dh); ctx.restore();
+      const ctx = c.getContext('2d'); ctx.fillStyle = '#141418'; ctx.fillRect(0, 0, 1024, 690);
+      if (mainImg?.naturalWidth > 0) {
+        const sc = Math.max(1024/mainImg.naturalWidth, 690/mainImg.naturalHeight);
+        ctx.drawImage(mainImg, (1024 - mainImg.naturalWidth*sc)/2, (690 - mainImg.naturalHeight*sc)*0.22, mainImg.naturalWidth*sc, mainImg.naturalHeight*sc);
+      } else if (g1Img?.naturalWidth > 0 || g2Img?.naturalWidth > 0) {
+        const half = (im, x) => {
+          ctx.fillStyle = '#1e1e24'; ctx.fillRect(x, 20, 482, 650);
+          if (im?.naturalWidth > 0) {
+            const sc = Math.max(482/im.naturalWidth, 650/im.naturalHeight);
+            ctx.save(); ctx.beginPath(); ctx.rect(x,20,482,650); ctx.clip();
+            ctx.drawImage(im, x+(482-im.naturalWidth*sc)/2, 20+(650-im.naturalHeight*sc)*0.22, im.naturalWidth*sc, im.naturalHeight*sc); ctx.restore();
           }
-        };
-        drawHalf(g1Img, 20); drawHalf(g2Img, 522);
+        }; half(g1Img, 20); half(g2Img, 522);
       } else {
-        ctx.fillStyle = '#f4f2ec'; ctx.fillRect(0, 0, 1024, 690);
-        ctx.fillStyle = '#111114'; ctx.font = 'bold 96px "Great Vibes", cursive';
-        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        ctx.fillStyle = '#f4f2ec'; ctx.fillRect(0,0,1024,690);
+        ctx.fillStyle = '#111'; ctx.font = 'bold 96px "Great Vibes", cursive'; ctx.textAlign='center'; ctx.textBaseline='middle';
         ctx.fillText('Ryoto & Kohsaku', 512, 310);
-        ctx.font = '32px "Cormorant Garamond", serif';
-        ctx.fillText('Chạm vào khung để tải ảnh đôi từ điện thoại', 512, 410);
       }
-      const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; return tex;
+      return enhanceTex(new THREE.CanvasTexture(c));
     }
 
-    const svgFallback = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='160'><rect width='240' height='160' fill='%2318181b'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' fill='%23fff' font-size='28'>♛ R &amp; K ♛</text></svg>";
-    document.getElementById('thumb-backdrop').src = svgFallback;
-    let backdropUrl = '', loadedBackdrop = null, loadedG1 = null, loadedG2 = null;
-    function refreshCoupleScreen() {
-      coupleMat.map?.dispose();
-      coupleMat.map = drawSingleCoupleScreen(loadedBackdrop, loadedG1, loadedG2);
-      coupleMat.needsUpdate = true;
-    }
+    const svgFb = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><rect width='160' height='160' fill='%2318181b'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' fill='%23fff' font-size='44'>♛</text></svg>";
+    ['backdrop','groom1','groom2'].forEach(k => document.getElementById(`thumb-${k}`).src = svgFb);
+    let backdropUrl = '', loadedBg = null, loadedG1 = null, loadedG2 = null;
+    const refreshCoupleScreen = () => { coupleMat.map?.dispose(); coupleMat.map = drawSingleCoupleScreen(loadedBg, loadedG1, loadedG2); coupleMat.needsUpdate = true; };
     refreshCoupleScreen();
 
     onValue(ref(db, 'grooms'), (s) => {
       const d = s.val() || {};
       backdropUrl = d.backdrop || d.groom1 || '';
-      document.getElementById('thumb-backdrop').src = d.backdrop || d.groom1 || svgFallback;
-      document.getElementById('remove-backdrop-btn').style.display = d.backdrop ? 'inline-flex' : 'none';
-      const load = (u, cb) => {
-        if (!u) { cb(null); return; }
-        const img = new Image();
-        if (u.startsWith('https://')) img.crossOrigin = 'anonymous';
-        img.onload = () => cb(img); img.src = u;
-      };
-      load(d.backdrop, (im) => { loadedBackdrop = im; refreshCoupleScreen(); });
-      load(d.groom1, (im) => { loadedG1 = im; refreshCoupleScreen(); });
-      load(d.groom2, (im) => { loadedG2 = im; refreshCoupleScreen(); });
+      ['backdrop','groom1','groom2'].forEach(k => document.getElementById(`thumb-${k}`).src = d[k] || svgFb);
+      if (d.voice1) { realVoices[1] = d.voice1; document.getElementById('voice1-lbl').textContent = '✅ Đã có giọng thật Ryoto'; }
+      if (d.voice2) { realVoices[2] = d.voice2; document.getElementById('voice2-lbl').textContent = '✅ Đã có giọng thật Kohsaku'; }
+      const load = (u, cb) => { if (!u) return cb(null); const im = new Image(); if (u.startsWith('https://')) im.crossOrigin='anonymous'; im.onload = () => cb(im); im.src = u; };
+      load(d.backdrop, im => { loadedBg = im; refreshCoupleScreen(); });
+      load(d.groom1, im => {
+        loadedG1 = im; loadedGroomFaces[1] = im; refreshCoupleScreen();
+        drawFaceCanvas(groomChibi1.faceCanvas, 'happy', defaultStyle.skinColor, '', im, true); groomChibi1.faceTex.needsUpdate = true;
+      });
+      load(d.groom2, im => {
+        loadedG2 = im; loadedGroomFaces[2] = im; refreshCoupleScreen();
+        drawFaceCanvas(groomChibi2.faceCanvas, 'sweet', defaultStyle.skinColor, '', im, true); groomChibi2.faceTex.needsUpdate = true;
+      });
     });
 
     function compressImage(file, max = 1024, q = 0.8) {
       return new Promise((res, rej) => {
-        const reader = new FileReader();
-        reader.onerror = () => rej(new Error("Không đọc được file ảnh"));
-        reader.onload = (e) => {
-          const img = new Image();
-          img.onerror = () => rej(new Error("File ảnh không hỗ trợ"));
-          img.onload = () => {
-            const c = document.createElement('canvas');
-            let w = img.width, h = img.height;
-            if (w > h && w > max) { h = Math.round(h*max/w); w = max; }
-            else if (h >= w && h > max) { w = Math.round(w*max/h); h = max; }
-            c.width = w; c.height = h; c.getContext('2d').drawImage(img, 0, 0, w, h);
-            res(c.toDataURL('image/jpeg', q));
-          };
-          img.src = e.target.result;
-        };
-        reader.readAsDataURL(file);
+        const reader = new FileReader(); reader.onerror = () => rej(new Error('Lỗi đọc file'));
+        reader.onload = e => {
+          const im = new Image(); im.onerror = () => rej(new Error('Ảnh không hợp lệ'));
+          im.onload = () => {
+            const c = document.createElement('canvas'); let w = im.width, h = im.height;
+            if (w>h && w>max) { h=Math.round(h*max/w); w=max; } else if (h>=w && h>max) { w=Math.round(w*max/h); h=max; }
+            c.width=w; c.height=h; c.getContext('2d').drawImage(im,0,0,w,h); res(c.toDataURL('image/jpeg', q));
+          }; im.src = e.target.result;
+        }; reader.readAsDataURL(file);
       });
     }
 
-    document.getElementById('file-backdrop').onchange = async (e) => {
-      const f = e.target.files[0]; e.target.value = ''; if (!f || !hostUnlocked) return;
-      document.getElementById('photo-status').textContent = '⏳ Đang tải ảnh đôi lên lễ đường...';
-      try {
-        const b64 = await compressImage(f, 1024, 0.78);
-        await set(ref(db, 'grooms/backdrop'), b64);
-        document.getElementById('photo-status').textContent = '✅ Đã cập nhật ảnh đôi 2 chú rể!';
-        spawn3DBurst('firework');
-      } catch (err) { document.getElementById('photo-status').textContent = '❌ Lỗi: ' + err.message; }
-    };
-    document.getElementById('remove-backdrop-btn').onclick = async () => {
-      if (!hostUnlocked || !confirm('Gỡ ảnh đôi này?')) return;
-      await set(ref(db, 'grooms/backdrop'), null).catch(() => {});
-    };
+    ['backdrop','groom1','groom2'].forEach(k => {
+      document.getElementById(`file-${k}`).onchange = async (e) => {
+        const f = e.target.files[0]; e.target.value = ''; if (!f || !hostUnlocked) return;
+        document.getElementById('photo-status').textContent = '⏳ Đang tải ảnh lên...';
+        try {
+          const b64 = await compressImage(f, k==='backdrop'?1024:480, 0.8);
+          await set(ref(db, `grooms/${k}`), b64);
+          document.getElementById('photo-status').textContent = '✅ Đã cập nhật!';
+        } catch (err) { document.getElementById('photo-status').textContent = '❌ ' + err.message; }
+      };
+    });
+    ['voice1','voice2'].forEach(vk => {
+      document.getElementById(`file-${vk}`).onchange = async (e) => {
+        const f = e.target.files[0]; e.target.value = ''; if (!f || !hostUnlocked) return;
+        if (f.size > 900000) { document.getElementById('photo-status').textContent = '⚠️ File ghi âm nên nhỏ hơn 900KB (~5-10 giây câu cảm ơn)!'; return; }
+        const rd = new FileReader();
+        rd.onload = async ev => {
+          try { await set(ref(db, `grooms/${vk}`), ev.target.result); document.getElementById('photo-status').textContent = '✅ Đã tải giọng nói thật!'; }
+          catch (err) { document.getElementById('photo-status').textContent = '❌ ' + err.message; }
+        }; rd.readAsDataURL(f);
+      };
+    });
 
     // === GHẾ NGỒI ===
     async function handleSeatClick(id, t, s) {
-      try {
-        const seatInfo = currentSeatsData[id];
-        if (seatInfo) {
-          if (seatInfo.guestId === myGuestId) {
-            if (confirm('Đứng dậy khỏi ghế này để đi dạo?')) {
-              await set(ref(db, `seats/${id}`), null);
-              mySeatedId = null; myChibi.root.visible = true;
-            }
-          } else {
-            alert(`Ghế đã có "${seatInfo.name || 'Khách mời'}" ngồi rồi!`);
-          }
-          return;
-        }
-        if (mySeatedId) {
-          const ups = {}; ups[`seats/${mySeatedId}`] = null;
-          ups[`seats/${id}`] = { guestId: myGuestId, name: myName, style: myStyle, eating: myEating };
-          await update(ref(db), ups); return;
-        }
-        if (myName === 'Khách mời') {
-          const nm = prompt('Nhập tên của bạn:', '');
-          if (!nm || !nm.trim()) return;
-          myName = nm.trim(); localStorage.setItem('ryokoh_guest_name', myName);
-          document.getElementById('player-name-input').value = myName;
-          rebuildMyChibi();
-        }
-        await set(ref(db, `seats/${id}`), { guestId: myGuestId, name: myName, style: myStyle, eating: myEating });
-      } catch (err) { alert("Lỗi: " + err.message); }
+      const seatInfo = currentSeatsData[id];
+      if (seatInfo) {
+        if (seatInfo.guestId === myGuestId) {
+          if (confirm('Đứng dậy để đi dạo?')) { await set(ref(db, `seats/${id}`), null); mySeatedId = null; myChibi.root.visible = true; }
+        } else alert(`Ghế đã có "${seatInfo.name || 'Khách'}" ngồi rồi!`);
+        return;
+      }
+      if (mySeatedId) {
+        const ups = {}; ups[`seats/${mySeatedId}`] = null;
+        ups[`seats/${id}`] = { guestId: myGuestId, name: myName, style: myStyle, eating: myEating, dancing: myDancing, danceStyle: myDanceStyle };
+        await update(ref(db), ups); return;
+      }
+      if (myName === 'Khách mời') {
+        const nm = prompt('Nhập tên của bạn:', ''); if (!nm || !nm.trim()) return;
+        myName = nm.trim(); localStorage.setItem('ryokoh_guest_name', myName); document.getElementById('player-name-input').value = myName; rebuildMyChibi();
+      }
+      await set(ref(db, `seats/${id}`), { guestId: myGuestId, name: myName, style: myStyle, eating: myEating, dancing: myDancing, danceStyle: myDanceStyle });
     }
-
     onValue(ref(db, 'seats'), (s) => {
-      currentSeatsData = s.val() || {};
-      let count = 0; mySeatedId = null;
-      Object.keys(seatObjects).forEach((id) => {
+      currentSeatsData = s.val() || {}; let count = 0; mySeatedId = null;
+      Object.keys(seatObjects).forEach(id => {
         const obj = seatObjects[id];
-        if (obj.chibi) {
-          obj.chair.remove(obj.chibi.root);
-          const idx = allChibis.indexOf(obj.chibi); if (idx > -1) allChibis.splice(idx, 1);
-          obj.chibi = null;
-        }
+        if (obj.chibi) { obj.chair.remove(obj.chibi.root); const idx = allChibis.indexOf(obj.chibi); if (idx>-1) allChibis.splice(idx,1); obj.chibi=null; }
         const d = currentSeatsData[id];
         if (d) {
-          count++;
-          const isMine = d.guestId === myGuestId;
-          if (isMine) mySeatedId = id;
+          count++; const isMine = d.guestId === myGuestId; if (isMine) mySeatedId = id;
           obj.cushionMat.color.setHex(isMine ? 0xfef3c7 : 0x18181b);
-          const st = d.style || { ...defaultStyle, outfit: d.outfit === 'female' ? 'dress' : 'suit' };
-          const ch = buildChibi({ style: st, name: d.name || 'Khách', isMine, eating: d.eating || '' });
-          ch.root.position.set(0, 0.25, 0.05);
-          ch.dancing = isMine ? myDancing : false;
+          const ch = buildChibi({ style: d.style || defaultStyle, name: d.name || 'Khách', isMine, eating: d.eating || '' });
+          ch.root.position.set(0, 0.25, 0.05); ch.dancing = !!d.dancing; ch.danceStyle = d.danceStyle || 0;
           obj.chair.add(ch.root); obj.chibi = ch;
-        } else { obj.cushionMat.color.setHex(0xf4f2ec); }
+        } else obj.cushionMat.color.setHex(0xf4f2ec);
       });
       myChibi.root.visible = !mySeatedId;
       document.getElementById('live-guest-badge').textContent = `${count}/36 Ghế`;
     });
 
-    // === ĂN UỐNG THẬT ===
+    // === ĂN UỐNG ===
     let selectedFood = 'gyoza';
-    document.querySelectorAll('#food-choices .choice-chip-light').forEach(chip => {
-      chip.onclick = () => {
-        document.querySelectorAll('#food-choices .choice-chip-light').forEach(c => c.classList.remove('active'));
-        chip.classList.add('active'); selectedFood = chip.dataset.food;
-      };
+    document.querySelectorAll('#food-choices .choice-chip-light').forEach(ch => {
+      ch.onclick = () => { document.querySelectorAll('#food-choices .choice-chip-light').forEach(c => c.classList.remove('active')); ch.classList.add('active'); selectedFood = ch.dataset.food; };
     });
     window.eatSelectedFood = async () => {
-      myEating = selectedFood;
+      myEating = selectedFood; myEatProgress = 1.0;
       attachFood(myChibi, selectedFood);
-      showSpeechBubble(myChibi, `Ngon quá! ${FOOD_META[selectedFood].label}`);
+      showSpeechBubble(myChibi, `${FOOD_META[selectedFood].label} 😋`);
       if (mySeatedId) {
         await update(ref(db, `seats/${mySeatedId}`), { eating: selectedFood }).catch(() => {});
-        if (seatObjects[mySeatedId]?.chibi) showSpeechBubble(seatObjects[mySeatedId].chibi, `${FOOD_META[selectedFood].label} 😋`);
+        if (seatObjects[mySeatedId]?.chibi) { attachFood(seatObjects[mySeatedId].chibi, selectedFood); showSpeechBubble(seatObjects[mySeatedId].chibi, `${FOOD_META[selectedFood].label} 😋`); }
       }
-      syncMyPlayerToFirebase(true);
-      playGlassClink();
-      closeModal('modal-dining');
-      document.getElementById('ceremony-msg').textContent = `🍽️ "${myName}" đang thưởng thức ${FOOD_META[selectedFood].label}!`;
+      syncMyPlayer(true); playGlassClink(); closeModal('modal-dining');
     };
-    window.stopEating = async () => {
-      myEating = ''; attachFood(myChibi, '');
-      if (mySeatedId) await update(ref(db, `seats/${mySeatedId}`), { eating: null }).catch(() => {});
-      syncMyPlayerToFirebase(true); closeModal('modal-dining');
-    };
-    window.cheersAllTables = () => {
-      cheersEndTime = performance.now() + 4500; playGlassClink();
-      window.celebrate('cheers', '🥂 Dzô! Cả sảnh cùng cụng ly chúc mừng hai chú rể!');
-      closeModal('modal-dining');
-    };
-    window.serveAllTables = () => {
-      feastServed = true; tableFoodGroups.forEach(g => g.visible = true);
-      set(ref(db, 'feast/served'), true).catch(() => {});
-      window.celebrate('cheers', '🍱 Đã dọn đầy đủ đĩa đồ ăn & ly sâm panh 3D lên cả 6 bàn!');
-      closeModal('modal-dining');
-    };
+    window.cheersAllTables = () => { cheersEndTime = performance.now() + 4500; playGlassClink(); window.celebrate('cheers', '🥂 Dzô! Cả sảnh cùng cụng ly!'); closeModal('modal-dining'); };
+    window.serveAllTables = () => { feastServed = true; tableFoodGroups.forEach(g => g.visible = true); set(ref(db, 'feast/served'), true).catch(() => {}); closeModal('modal-dining'); };
     onValue(ref(db, 'feast/served'), s => { if (s.val()) { feastServed = true; tableFoodGroups.forEach(g => g.visible = true); } });
 
-    // === KHUNG CHAT TRỰC TIẾP (CÓ BONG BÓNG THOẠI TRÊN ĐẦU CHIBI) ===
+    // === CHAT HIỆN CHỮ TRÊN ĐẦU KHÁCH MỜI ===
     const chatWidget = document.getElementById('chat-widget');
     document.getElementById('chat-toggle').onclick = () => {
       chatWidget.classList.toggle('collapsed');
       document.getElementById('chat-arrow').textContent = chatWidget.classList.contains('collapsed') ? '▴' : '▾';
     };
     const sendChat = async () => {
-      const inp = document.getElementById('chat-input');
-      const txt = inp.value.trim(); if (!txt) return;
-      inp.value = '';
-      try {
-        await push(ref(db, 'chat'), { name: myName, text: txt, guestId: myGuestId, t: Date.now() });
-      } catch {}
+      const inp = document.getElementById('chat-input'), txt = inp.value.trim(); if (!txt) return; inp.value = '';
+      await push(ref(db, 'chat'), { name: myName, text: txt, guestId: myGuestId, t: Date.now() }).catch(() => {});
     };
     document.getElementById('chat-send-btn').onclick = sendChat;
-    document.getElementById('chat-input').addEventListener('keydown', (e) => { if (e.key === 'Enter') sendChat(); });
-
+    document.getElementById('chat-input').addEventListener('keydown', e => { if (e.key === 'Enter') sendChat(); });
     let latestChatKey = null;
     onValue(ref(db, 'chat'), (s) => {
       const entries = Object.entries(s.val() || {}).slice(-25);
       document.getElementById('chat-count').textContent = entries.length;
       const box = document.getElementById('chat-messages'); box.textContent = '';
-      entries.forEach(([k, m]) => {
+      entries.forEach(([, m]) => {
         const div = document.createElement('div'); div.className = 'chat-msg';
         const b = document.createElement('b'); b.textContent = (m.name || 'Khách') + ': ';
         const sp = document.createElement('span'); sp.textContent = m.text || '';
@@ -2025,128 +2226,102 @@
       });
       box.scrollTop = box.scrollHeight;
       if (entries.length) {
-        const [lastK, lastM] = entries[entries.length - 1];
-        if (latestChatKey !== null && lastK !== latestChatKey) {
-          if (lastM.guestId === myGuestId) {
-            showSpeechBubble(mySeatedId ? seatObjects[mySeatedId]?.chibi : myChibi, lastM.text);
-          } else if (remotePlayers[lastM.guestId]) {
-            showSpeechBubble(remotePlayers[lastM.guestId].chibi, lastM.text);
-          } else {
-            const seatK = Object.keys(currentSeatsData).find(id => currentSeatsData[id]?.guestId === lastM.guestId);
-            if (seatK && seatObjects[seatK]?.chibi) showSpeechBubble(seatObjects[seatK].chibi, lastM.text);
+        const [lk, lm] = entries[entries.length - 1];
+        if (latestChatKey !== null && lk !== latestChatKey) {
+          if (lm.guestId === myGuestId) showSpeechBubble(mySeatedId ? seatObjects[mySeatedId]?.chibi : myChibi, lm.text);
+          else if (remotePlayers[lm.guestId]) showSpeechBubble(remotePlayers[lm.guestId].chibi, lm.text);
+          else {
+            const sk = Object.keys(currentSeatsData).find(id => currentSeatsData[id]?.guestId === lm.guestId);
+            if (sk && seatObjects[sk]?.chibi) showSpeechBubble(seatObjects[sk].chibi, lm.text);
           }
         }
-        latestChatKey = lastK;
+        latestChatKey = lk;
       }
     });
 
-    // === NGHI THỨC & PHÁO SÁNG ===
-    let lastCeremonyTime = 0;
+    // === NGHI THỨC, LƯU BÚT, QUÀ MỪNG ===
+    let lastCTime = 0;
     window.celebrate = (type, text) => {
-      const now = Date.now(); lastCeremonyTime = now; spawn3DBurst(type);
-      if (type === 'cheers') { cheersEndTime = performance.now() + 4500; playGlassClink(); }
-      if (type === 'clap') { clapEndTime = performance.now() + 3800; playApplause(); }
+      const now = Date.now(); lastCTime = now; spawn3DBurst(type);
+      if (type==='cheers') { cheersEndTime = performance.now() + 4500; playGlassClink(); }
+      if (type==='clap') { clapEndTime = performance.now() + 3800; playApplause(); }
       document.getElementById('ceremony-msg').textContent = text;
       set(ref(db, 'ceremony'), { type, text, time: now }).catch(() => {});
     };
     window.tossBouquet = () => {
       const names = Object.values(currentSeatsData).filter(x => x?.name).map(x => x.name);
-      const msg = names.length ? `💐 Tung hoa cưới! Chúc mừng "${names[Math.floor(Math.random()*names.length)]}" bắt được hoa!` : '💐 Tung hoa cưới trắng muốt khắp lễ đường!';
-      window.celebrate('flower', msg);
+      window.celebrate('flower', names.length ? `💐 Tung hoa! Chúc mừng "${names[Math.floor(Math.random()*names.length)]}" bắt được hoa!` : '💐 Tung hoa trắng muốt khắp lễ đường!');
     };
     window.takeWeddingPhoto = () => {
       const f = document.getElementById('camera-flash'); f.classList.add('active'); setTimeout(() => f.classList.remove('active'), 180);
-      document.getElementById('polaroid-full').src = backdropUrl || svgFallback;
-      const seated = Object.values(currentSeatsData).filter(Boolean).length;
-      document.getElementById('polaroid-meta').textContent = `Ngày ${new Date().toLocaleDateString('vi-VN')} • ${seated} khách an tọa`;
+      document.getElementById('polaroid-full').src = backdropUrl || svgFb;
+      document.getElementById('polaroid-meta').textContent = `Ngày ${new Date().toLocaleDateString('vi-VN')} • ${Object.values(currentSeatsData).filter(Boolean).length} khách an tọa`;
       openModal('modal-photo');
-      window.celebrate('firework', '📸 Tách! Lưu ảnh kỷ niệm tại lễ đường Ryoto & Kohsaku!');
     };
-    onValue(ref(db, 'ceremony'), (s) => {
-      const v = s.val();
-      if (v?.text) {
-        document.getElementById('ceremony-msg').textContent = v.text;
-        if (v.time && v.time !== lastCeremonyTime) {
-          if (lastCeremonyTime !== 0) {
-            spawn3DBurst(v.type || 'flower');
-            if (v.type === 'clap') clapEndTime = performance.now() + 3800;
-            if (v.type === 'cheers') cheersEndTime = performance.now() + 4500;
-          }
-          lastCeremonyTime = v.time;
-        }
+    onValue(ref(db, 'ceremony'), s => {
+      const v = s.val(); if (!v?.text) return;
+      document.getElementById('ceremony-msg').textContent = v.text;
+      if (v.time && v.time !== lastCTime) {
+        if (lastCTime !== 0) { spawn3DBurst(v.type || 'flower'); if (v.type==='clap') clapEndTime = performance.now() + 3800; if (v.type==='cheers') cheersEndTime = performance.now() + 4500; }
+        lastCTime = v.time;
       }
     });
 
-    // === LƯU BÚT (THÊM / SỬA / XÓA) ===
-    const savedNm = localStorage.getItem('ryokoh_guest_name') || '';
-    if (savedNm) { document.getElementById('wish-name').value = savedNm; document.getElementById('gift-name').value = savedNm; }
-
-    let editingWishKey = null;
-    const wishEditBox = document.getElementById('wish-edit-box');
-    const editWishName = document.getElementById('edit-wish-name');
-    const editWishText = document.getElementById('edit-wish-text');
-    const closeEdit = () => { editingWishKey = null; wishEditBox.classList.remove('open'); };
-    document.getElementById('cancel-edit-wish-btn').onclick = closeEdit;
+    const sn = localStorage.getItem('ryokoh_guest_name') || '';
+    if (sn) { document.getElementById('wish-name').value = sn; document.getElementById('gift-name').value = sn; }
+    let editKey = null;
+    const weBox = document.getElementById('wish-edit-box'), ewN = document.getElementById('edit-wish-name'), ewT = document.getElementById('edit-wish-text');
+    document.getElementById('cancel-edit-wish-btn').onclick = () => { editKey = null; weBox.classList.remove('open'); };
     document.getElementById('save-edit-wish-btn').onclick = async () => {
-      if (!editingWishKey) return;
-      const n = editWishName.value.trim(), t = editWishText.value.trim();
-      if (!n || !t) return alert('Tên và lời chúc không được trống!');
-      await update(ref(db, `wishes/${editingWishKey}`), { name: n, text: t, edited: true }).catch(() => {});
-      closeEdit();
+      if (!editKey) return; const n = ewN.value.trim(), t = ewT.value.trim(); if (!n || !t) return alert('Không được để trống!');
+      await update(ref(db, `wishes/${editKey}`), { name: n, text: t, edited: true }).catch(() => {}); editKey = null; weBox.classList.remove('open');
     };
     document.getElementById('delete-edit-wish-btn').onclick = async () => {
-      if (!editingWishKey || !confirm('Xóa lời chúc này?')) return;
-      await set(ref(db, `wishes/${editingWishKey}`), null).catch(() => {}); closeEdit();
+      if (!editKey || !confirm('Xóa lời chúc này?')) return;
+      await set(ref(db, `wishes/${editKey}`), null).catch(() => {}); editKey = null; weBox.classList.remove('open');
     };
-    const submitWish = async () => {
+    const subWish = async () => {
       const n = document.getElementById('wish-name').value.trim(), el = document.getElementById('wish-text'), t = el.value.trim();
-      if (!n || !t) return alert('Nhập tên và lời chúc nhé!');
-      localStorage.setItem('ryokoh_guest_name', n);
-      await push(ref(db, 'wishes'), { name: n, text: t, guestId: myGuestId, time: Date.now() }).catch(() => {});
-      el.value = ''; spawn3DBurst('flower');
+      if (!n || !t) return alert('Nhập tên và lời chúc!');
+      await push(ref(db, 'wishes'), { name: n, text: t, guestId: myGuestId, time: Date.now() }).catch(() => {}); el.value = ''; spawn3DBurst('flower');
     };
-    document.getElementById('wish-btn').onclick = submitWish;
-    document.getElementById('wish-text').addEventListener('keydown', (e) => { if (e.key === 'Enter') submitWish(); });
-    onValue(ref(db, 'wishes'), (s) => {
+    document.getElementById('wish-btn').onclick = subWish;
+    document.getElementById('wish-text').addEventListener('keydown', e => { if (e.key === 'Enter') subWish(); });
+    onValue(ref(db, 'wishes'), s => {
       const entries = Object.entries(s.val() || {}).reverse();
       document.getElementById('wish-count').textContent = entries.length;
       const list = document.getElementById('wish-list'); list.textContent = '';
-      entries.forEach(([key, w]) => {
+      entries.forEach(([k, w]) => {
         if (!w || typeof w !== 'object') return;
         const div = document.createElement('div'); div.className = 'wish-item';
         const c = document.createElement('div'); c.style.flex = '1';
         const b = document.createElement('b'); b.textContent = (w.name || 'Khách') + ': ';
-        const sp = document.createElement('span'); sp.textContent = w.text || '';
-        c.append(b, sp);
-        if (w.edited) { const ed = document.createElement('i'); ed.style.cssText = 'font-size:11px;color:#71717a;margin-left:4px;'; ed.textContent = '(đã sửa)'; c.appendChild(ed); }
-        const eb = document.createElement('button'); eb.type = 'button'; eb.className = 'btn btn-outline-dark btn-xs'; eb.textContent = '✏️ Sửa';
+        const sp = document.createElement('span'); sp.textContent = w.text || ''; c.append(b, sp);
+        if (w.edited) { const ed = document.createElement('i'); ed.style.cssText='font-size:11px;color:#71717a;margin-left:4px;'; ed.textContent='(đã sửa)'; c.appendChild(ed); }
+        const eb = document.createElement('button'); eb.type='button'; eb.className='btn btn-outline-dark btn-xs'; eb.textContent='✏️ Sửa';
         eb.onclick = () => {
-          const isOwner = w.guestId && w.guestId === myGuestId;
-          if (!isOwner && !hostUnlocked) {
-            const pw = prompt('Nhập mật khẩu chú rể để sửa lời chúc người khác:');
-            if (pw === null) return;
+          if (w.guestId !== myGuestId && !hostUnlocked) {
+            const pw = prompt('Nhập mật khẩu chú rể để sửa:'); if (pw === null) return;
             if (pw.trim().toLowerCase() !== HOST_PW) return alert('Sai mật khẩu!');
             hostUnlocked = true; sessionStorage.setItem('ryokoh_host_unlocked', '1'); applyHostUnlockUI();
           }
-          editingWishKey = key; editWishName.value = w.name || ''; editWishText.value = w.text || ''; wishEditBox.classList.add('open');
+          editKey = k; ewN.value = w.name || ''; ewT.value = w.text || ''; weBox.classList.add('open');
         };
         div.append(c, eb); list.appendChild(div);
       });
     });
 
-    // === QUÀ MỪNG ===
     let selectedGift = '🧧 Phong bì đỏ may mắn';
     document.querySelectorAll('#gift-choices .choice-chip').forEach(ch => {
       ch.onclick = () => { document.querySelectorAll('#gift-choices .choice-chip').forEach(c => c.classList.remove('active')); ch.classList.add('active'); selectedGift = ch.dataset.gift; };
     });
-    const submitGift = async () => {
+    document.getElementById('gift-btn').onclick = async () => {
       const n = document.getElementById('gift-name').value.trim(), el = document.getElementById('gift-note'), nt = el.value.trim();
-      if (!n) return alert('Nhập tên người gửi quà nhé!');
-      await push(ref(db, 'gifts'), { name: n, gift: selectedGift, note: nt, time: Date.now() }).catch(() => {});
-      el.value = ''; window.celebrate('gift', `🎁 Cảm ơn "${n}" đã gửi tặng ${selectedGift}!`);
+      if (!n) return alert('Nhập tên người gửi!');
+      await push(ref(db, 'gifts'), { name: n, gift: selectedGift, note: nt, time: Date.now() }).catch(() => {}); el.value = '';
+      window.celebrate('gift', `🎁 Cảm ơn "${n}" đã gửi tặng ${selectedGift}!`);
     };
-    document.getElementById('gift-btn').onclick = submitGift;
-    onValue(ref(db, 'gifts'), (s) => {
+    onValue(ref(db, 'gifts'), s => {
       const entries = Object.values(s.val() || {}).reverse();
       document.getElementById('gift-count').textContent = entries.length;
       const list = document.getElementById('gift-list'); list.textContent = '';
