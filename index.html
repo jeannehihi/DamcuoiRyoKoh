@@ -543,52 +543,72 @@ onValue(ref(db,'gifts'),s=>{
   gIn=1;
 });
                     
-        // === BỔ SUNG TRANG TRÍ LỄ CƯỚI, NẾN CAO, NGHI LỄ, MC & RÓT RƯỢU MƯỢT ===
+                            // === BỔ SUNG TRANG TRÍ LỄ CƯỚI LỘNG LẪY, VOAN RỦ CHUẨN, NẾN CAO & NGHI LỄ ===
 (()=>{
   const lbW=mkLbl('📖 Lưu bút','#111','#fff',1.1,.24);lbW.position.set(.25,1.8,.05);recTbl.add(lbW);
   const lbG=mkLbl('🎁 Quà cưới','#111','#fff',1.1,.24);lbG.position.set(-.76,1.8,-.05);recTbl.add(lbG);
   const mkHW=()=>{const hwTx=mCv(768,140,x=>{x.fillStyle='#141418';x.beginPath();x.roundRect(8,8,752,124,28);x.fill();x.strokeStyle='#fde68a';x.lineWidth=5;x.stroke();x.shadowColor='#fde68a';x.shadowBlur=18;x.fillStyle='#fef08a';x.font='bold 54px Cinzel,serif';x.textAlign='center';x.textBaseline='middle';x.fillText('✦  HAPPY WEDDING  ✦',384,72);});return hwTx;};
   const hwMt=new THREE.MeshBasicMaterial({map:mkHW(),transparent:true}),hwBd=new THREE.Mesh(new THREE.PlaneGeometry(4.6,.84),hwMt);hwBd.position.set(0,8.3,-14.38);scene.add(hwBd);
 
-  // === TRANG TRÍ LỄ CƯỚI: NẾN CAO, CỔNG VÒM HOA SÂN KHẤU, VOAN LỤA & ĐÈN DÂY ===
-  const silkM=new THREE.MeshStandardMaterial({color:0xfffdf8,transparent:true,opacity:.62,roughness:.7,side:THREE.DoubleSide,depthWrite:false});
+  // === 1. NẾN CAO LỄ ĐƯỜNG, KHĂN BÀN TIỆC, NƠ GHẾ & VIỀN THẢM ===
+  const silkM=new THREE.MeshStandardMaterial({color:0xfffdf8,transparent:true,opacity:.68,roughness:.75,side:THREE.DoubleSide,depthWrite:false});
   const tallCnd=(x,y,z,H=1.45,arm=0)=>{
     const g=new THREE.Group();g.position.set(x,y,z);
-    const bs=new THREE.Mesh(new THREE.CylinderGeometry(.11,.17,.08,14),gdM);bs.position.y=.04;g.add(bs);
-    const pl=new THREE.Mesh(new THREE.CylinderGeometry(.032,.052,H,10),svM);pl.position.y=H/2+.04;g.add(pl);
-    const tp=new THREE.Mesh(new THREE.CylinderGeometry(.13,.06,.05,12),gdM);tp.position.y=H+.05;g.add(tp);
-    rose(g,0,H-.02,0,.7,0);cnd(g,0,H+.07,0,.48,.055);
-    if(arm){[-.22,.22].forEach(ox=>{const br=new THREE.Mesh(new THREE.CylinderGeometry(.014,.014,.26,6),gdM);br.rotation.z=ox>0?-.85:.85;br.position.set(ox*.5,H-.04,0);g.add(br);cnd(g,ox,H+.02,0,.36,.038);});}
+    const bs=new THREE.Mesh(new THREE.CylinderGeometry(.11,.18,.08,14),gdM);bs.position.y=.04;g.add(bs);
+    const pl=new THREE.Mesh(new THREE.CylinderGeometry(.03,.05,H,10),svM);pl.position.y=H/2+.04;g.add(pl);
+    const tp=new THREE.Mesh(new THREE.CylinderGeometry(.14,.06,.05,12),gdM);tp.position.y=H+.05;g.add(tp);
+    rose(g,0,H-.02,0,.72,0);cnd(g,0,H+.07,0,.48,.055);
+    if(arm){[-.23,.23].forEach(ox=>{const br=new THREE.Mesh(new THREE.CylinderGeometry(.014,.014,.28,6),gdM);br.rotation.z=ox>0?-.85:.85;br.position.set(ox*.5,H-.04,0);g.add(br);cnd(g,ox,H+.02,0,.38,.038);});}
     scene.add(g);
   };
-  // Trụ nến cao dọc 2 bên lối đi, bậc thang & sân khấu + nến cao trên bàn tiệc
-  [-4.2,-.2,3.8,7.8,11.8].forEach(z=>{tallCnd(-2.78,0,z,1.38,0);tallCnd(2.78,0,z,1.38,0);});
-  [-2.95,2.95].forEach(x=>tallCnd(x,0,14.0,1.58,1));
-  [-3.85,3.85].forEach(x=>tallCnd(x,0,-6.9,1.45,1));
-  [[-4.6,-11.8],[-4.6,-8.6],[4.6,-11.8],[4.6,-8.6]].forEach(([x,z])=>tallCnd(x,.75,z,1.4,0));
-  tbls.forEach(({x,z})=>{const st=new THREE.Mesh(new THREE.CylinderGeometry(.025,.055,.36,10),gdM);st.position.set(x,1.11,z);scene.add(st);cnd(scene,x,1.29,z,.38,.045);});
+  [-4.2,-.2,3.8,7.8,11.8].forEach(z=>{tallCnd(-2.78,0,z,1.42,0);tallCnd(2.78,0,z,1.42,0);});
+  [-2.95,2.95].forEach(x=>tallCnd(x,0,14.0,1.62,1));
+  [-3.85,3.85].forEach(x=>tallCnd(x,0,-6.9,1.48,1));
+  [[-4.6,-11.8],[-4.6,-8.6],[4.6,-11.8],[4.6,-8.6]].forEach(([x,z])=>tallCnd(x,.75,z,1.42,0));
 
-  // Vòm hoa cưới + rèm voan lụa ngay sau 2 chú rể trên sân khấu
-  const cArch=new THREE.Group();cArch.position.set(0,.75,-11.55);
-  [-1.85,1.85].forEach(px=>{
-    const p=new THREE.Mesh(new THREE.CylinderGeometry(.06,.075,2.85,10),gdM);p.position.set(px,1.425,0);cArch.add(p);
-    const dr=new THREE.Mesh(new THREE.CylinderGeometry(.24,.36,2.8,12,1,true),silkM);dr.position.set(px*.98,1.4,0);cArch.add(dr);
-    rose(cArch,px,0,.15,1.0,0);
+  // Phủ khăn bàn tiệc xếp ly trắng kem + viền vàng & nến cao giữa bàn
+  tbls.forEach(({x,z})=>{
+    const sk=mkPleat(1.33,.89,ivM);sk.position.set(x,0,z);scene.add(sk);
+    const bd=new THREE.Mesh(new THREE.CylinderGeometry(1.35,1.35,.045,24),gdM);bd.position.set(x,.88,z);scene.add(bd);
+    const st=new THREE.Mesh(new THREE.CylinderGeometry(.025,.055,.38,10),gdM);st.position.set(x,1.12,z);scene.add(st);
+    cnd(scene,x,1.31,z,.4,.045);
   });
-  const cRing=new THREE.Mesh(new THREE.TorusGeometry(1.85,.055,8,28,Math.PI),gdM);cRing.position.y=2.85;cArch.add(cRing);
-  for(let i=0;i<=8;i++){const a=Math.PI*i/8;rose(cArch,Math.cos(a)*1.85,2.85+Math.sin(a)*1.85,.06,.95,0);}
+  // Nơ lụa hồng/vàng sau lưng 36 ghế tiệc
+  const bowM=toon('#f9a8d4'),bG1=new THREE.BoxGeometry(.48,.075,.06),bG2=new THREE.BoxGeometry(.14,.09,.04);
+  Object.values(seats).forEach(s=>{const b1=new THREE.Mesh(bG1,bowM);b1.position.set(0,.94,-.25);const b2=new THREE.Mesh(bG2,gdM);b2.position.set(0,.94,-.28);b2.rotation.z=.25;s.ch.add(b1,b2);});
+
+  // Viền vàng thảm lối đi + cánh hoa thật + dải hoa mép trước sân khấu
+  [-1.72,1.72].forEach(bx=>{const tr=new THREE.Mesh(new THREE.BoxGeometry(.09,.015,20.5),gdM);tr.position.set(bx,.015,3.8);scene.add(tr);});
+  for(let z=-5.5;z<=13;z+=.48)[-1.48,1.48].forEach((bx,i)=>{const pm=new THREE.Mesh(pGm,new THREE.MeshBasicMaterial({map:petTex,color:i?0xffe4ea:0xffffff,transparent:true,opacity:.92,side:THREE.DoubleSide}));pm.rotation.set(-Math.PI/2,0,Math.random()*6.28);pm.scale.setScalar(.85+Math.random()*.4);pm.position.set(bx+(Math.random()-.5)*.28,.025,z+(Math.random()-.5)*.2);scene.add(pm);});
+  [-6.6,-5.6,-4.6,4.6,5.6,6.6].forEach((sx,i)=>{rose(scene,sx,.75,-7.68,.88,i%2);});
+
+  // === 2. CỔNG VÒM HOA SÂN KHẤU DÀY ĐẸP & RÈM VOAN VÉN EO ===
+  const cArch=new THREE.Group();cArch.position.set(0,.75,-11.7);
+  const drG=mkL([[.32,0],[.26,.45],[.16,.9],[.10,1.25],[.15,1.65],[.21,2.2],[.25,2.95]]),dp=drG.attributes.position;
+  for(let i=0;i<dp.count;i++){const px=dp.getX(i),pz=dp.getZ(i),a=Math.atan2(pz,px),r=Math.hypot(px,pz);if(r>.05){const nr=r+Math.sin(a*10)*.024;dp.setX(i,Math.cos(a)*nr);dp.setZ(i,Math.sin(a)*nr);}}drG.computeVertexNormals();
+  [-1.95,1.95].forEach(px=>{
+    const p=new THREE.Mesh(new THREE.CylinderGeometry(.045,.06,2.95,10),gdM);p.position.set(px,1.475,0);cArch.add(p);
+    const dr=new THREE.Mesh(drG,silkM);dr.position.set(px*1.04,0,.05);cArch.add(dr);
+    const tb=new THREE.Mesh(new THREE.TorusGeometry(.11,.016,8,16),gdM);tb.rotation.x=Math.PI/2;tb.position.set(px*1.04,1.25,.05);cArch.add(tb);
+    rose(cArch,px*1.04,1.25,.16,.58,0);rose(cArch,px,0,.18,1.05,0);
+  });
+  const cRing1=new THREE.Mesh(new THREE.TorusGeometry(1.95,.034,8,32,Math.PI),gdM);cRing1.position.y=2.95;cArch.add(cRing1);
+  const cRing2=new THREE.Mesh(new THREE.TorusGeometry(1.83,.022,8,32,Math.PI),gdM);cRing2.position.y=2.95;cArch.add(cRing2);
+  const folCv=new THREE.CatmullRomCurve3(Array.from({length:13},(_,i)=>{const a=Math.PI*i/12;return new THREE.Vector3(Math.cos(a)*1.9,2.95+Math.sin(a)*1.9,0);}));
+  cArch.add(new THREE.Mesh(new THREE.TubeGeometry(folCv,28,.12,7,false),lfM));
+  for(let i=0;i<=16;i++){const a=Math.PI*(.04+.92*i/16),r=1.9+(i%2?.05:-.04);rose(cArch,Math.cos(a)*r,2.95+Math.sin(a)*r,.08,.85+(i%3)*.14,0);}
+  [-1.92,1.92].forEach(px=>{[2.25,2.62].forEach((ry,j)=>rose(cArch,px,ry,.1,.82-j*.05,0));});
   scene.add(cArch);
 
-  // Voan lụa rủ & Dây đèn Fairy Lights trên vòm trần lễ đường
+  // === 3. VOAN LỤA TRẦN & DÂY ĐÈN FAIRY LIGHTS (ĐÚNG ĐỘ CAO TRẦN 6.4m - 8.9m) ===
   [-12.2,-6.2,-.2,5.8,11.8].forEach(pz=>{
-    const cv=new THREE.CatmullRomCurve3([new THREE.Vector3(-9.1,6.4,pz),new THREE.Vector3(-4.5,5.1,pz),new THREE.Vector3(0,5.8,pz),new THREE.Vector3(4.5,5.1,pz),new THREE.Vector3(9.1,6.4,pz)]);
-    const sw=new THREE.Mesh(new THREE.TubeGeometry(cv,24,.18,6,false),silkM);sw.scale.set(1,.35,1.4);scene.add(sw);
-    for(let i=1;i<10;i++){const pt=cv.getPointAt(i/10),sp=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:0xffe49e,transparent:true,opacity:.78,blending:THREE.AdditiveBlending,depthWrite:false}));sp.scale.setScalar(.42);sp.position.copy(pt).add(new THREE.Vector3(0,-.15,0));scene.add(sp);}
+    [-1,1].forEach(sd=>{
+      const gm=new THREE.PlaneGeometry(9.0,1.25,16,3),ps=gm.attributes.position;
+      for(let i=0;i<ps.count;i++){const vx=ps.getX(i),vy=ps.getY(i),u=(vx+4.5)/9.0;ps.setXYZ(i,sd*u*9.0,8.95-u*2.45-Math.sin(u*Math.PI)*1.15+Math.sin(u*Math.PI*6)*.07,vy);}
+      gm.computeVertexNormals();const sw=new THREE.Mesh(gm,silkM);sw.position.set(0,0,pz);scene.add(sw);
+      for(let k=1;k<6;k++){const u=k/6,sp=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:0xffe49e,transparent:true,opacity:.78,blending:THREE.AdditiveBlending,depthWrite:false}));sp.scale.setScalar(.42);sp.position.set(sd*u*9.0,8.85-u*2.45-Math.sin(u*Math.PI)*1.15,pz);scene.add(sp);}
+    });
   });
-
-  // Cánh hoa rải viền thảm lối đi
-  const pCols=[0xfff5f7,0xfbcfe8,0xfda4af];
-  for(let z=-5.5;z<=13;z+=.55)[-1.65,1.65].forEach((bx,si)=>{const pm=new THREE.Mesh(new THREE.CircleGeometry(.085,6),new THREE.MeshBasicMaterial({color:pCols[(Math.round(z*2)+si)%3],side:THREE.DoubleSide}));pm.rotation.x=-Math.PI/2;pm.position.set(bx+(Math.random()-.5)*.22,.02,z+(Math.random()-.5)*.2);scene.add(pm);});
 
   // Ghế hoa Sân Vườn (ngoài cửa z=15.85)
   const gdSt=new THREE.Group();gdSt.position.set(0,0,15.85);
@@ -599,7 +619,7 @@ onValue(ref(db,'gifts'),s=>{
   const gTg=mkLbl('🌿 Ghế Vườn Cầu Vồng','#14532d','#fff',1.45,.26);gTg.position.set(0,1.45,0);gdSt.add(gTg);
   const gHt=new THREE.Mesh(new THREE.BoxGeometry(1.8,1.5,.9),new THREE.MeshBasicMaterial({visible:false}));gHt.position.y=.75;gHt.userData={t:'gbench'};gdSt.add(gHt);hits.push(gHt);scene.add(gdSt);
 
-  // Bảng Welcome Board (3 chân giá vẽ phía sau tranh, không che ảnh)
+  // Bảng Welcome Board (3 chân giá vẽ phía sau tranh)
   const wbG=new THREE.Group();wbG.position.set(2.95,0,13.1);wbG.rotation.y=-.42;
   const mkLeg=(x0,y0,z0,x1,y1,z1)=>{const a=new THREE.Vector3(x0,y0,z0),b=new THREE.Vector3(x1,y1,z1),m=new THREE.Mesh(new THREE.CylinderGeometry(.026,.022,a.distanceTo(b),8),gdM);m.position.lerpVectors(a,b,.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),b.clone().sub(a).normalize());wbG.add(m);};
   mkLeg(-.46,0,.16,-.32,2.08,-.1);mkLeg(.46,0,.16,.32,2.08,-.1);mkLeg(0,0,-.52,0,1.95,-.08);
@@ -617,7 +637,6 @@ onValue(ref(db,'gifts'),s=>{
   const glTg=mkLbl('🖼️ Góc Kỷ Niệm','#111','#fff',1.3,.26);glTg.position.set(0,3.1,0);glG.add(glTg);
   rose(glG,-1.3,0,.35,1.05,1);rose(glG,1.3,0,.35,1.05,1);scene.add(glG);
 
-  // Ô upload riêng cho Ảnh Welcome & Ảnh Gallery (khác mặt Chibi)
   ['welcome','gal'].forEach((k,idx)=>{
     const sl=document.createElement('div');sl.className='slot';
     sl.innerHTML=`<img class="th" id="th-${k}"><span style="flex:1">${idx?'Ảnh Gallery kỷ niệm':'Ảnh bảng Welcome (cửa vào)'}</span><label class="btn bw bx" for="f-${k}">+ Ảnh</label><button class="btn dr bx" id="rm-${k}">Xóa</button>`;
@@ -650,24 +669,21 @@ onValue(ref(db,'gifts'),s=>{
   const mc=mkChibi({nm:'MC Chủ hôn',rl:'🎙️ MC Chủ hôn',s:{outfit:'suit',cc:'#18181b',hc:'#3f3f46',hair:'short',face:'sweet',acc:'none',shoe:'oxford',sc:'#fce9db'}});
   mc.root.position.set(2.5,.76,-10.05);mc.root.rotation.y=-.45;mc.root.scale.setScalar(1.2);mc.root.visible=false;scene.add(mc.root);
 
-  // Dao cắt bánh & Chai rượu + Dòng giọt sâm panh lấp lánh
+  // Dao cắt bánh & Chai rượu + Giọt sâm panh lấp lánh
   const knifeG=new THREE.Group();
   const kHdl=new THREE.Mesh(new THREE.CylinderGeometry(.016,.016,.14,8),ivM);kHdl.rotation.x=Math.PI/2;kHdl.position.z=.04;
   const kBld=new THREE.Mesh(new THREE.BoxGeometry(.008,.045,.28),svM);kBld.position.set(0,.01,.24);
   const kBow=new THREE.Mesh(new THREE.BoxGeometry(.06,.025,.025),toon('#f472b6'));kBow.position.set(0,.02,.1);knifeG.add(kHdl,kBld,kBow);
   const ckSlice=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,.34,3),new THREE.MeshStandardMaterial({color:0xfff5f7}));ckSlice.position.set(-6.3,2.3,-8.95);ckSlice.rotation.y=Math.PI;ckSlice.visible=false;scene.add(ckSlice);
-
   const botG=new THREE.Group(),botSpt=new THREE.Object3D();botG.rotation.x=3.95;
   const bBody=new THREE.Mesh(new THREE.CylinderGeometry(.052,.056,.25,12),new THREE.MeshPhysicalMaterial({color:0x14452b,roughness:.14,clearcoat:.9}));bBody.position.y=.08;
-  const bNeck=new THREE.Mesh(new THREE.CylinderGeometry(.019,.036,.14,10),gdM);bNeck.position.y=.27;
-  botSpt.position.y=.35;botG.add(bBody,bNeck,botSpt);
-
+  const bNeck=new THREE.Mesh(new THREE.CylinderGeometry(.019,.036,.14,10),gdM);bNeck.position.y=.27;botSpt.position.y=.35;botG.add(bBody,bNeck,botSpt);
   const chpM=new THREE.MeshBasicMaterial({color:0xfffbeb,transparent:true,opacity:.52}),chpD=new THREE.MeshBasicMaterial({color:0xfef3c7,transparent:true,opacity:.85});
   const pourCore=new THREE.Mesh(new THREE.CylinderGeometry(.006,.01,1,6),chpM);pourCore.visible=false;scene.add(pourCore);
   const pourBeads=Array.from({length:14},()=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.016,6,5),chpD);m.visible=false;scene.add(m);return m;});
   const cascDrops=Array.from({length:28},(_,i)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(i%3?.013:.018,6,5),i%2?chpD:chpM);m.visible=false;scene.add(m);return{m,a:i*Math.PI/4,off:i/28};});
 
-  // Modals
+  // Modals & Dock
   const mRit=document.createElement('div');mRit.className='mb';mRit.id='m-rit';mRit.onclick=e=>{if(e.target===mRit)closeM('m-rit');};
   mRit.innerHTML=`<div class="card cw"><button class="cls" onclick="closeM('m-rit')">✕</button><div class="ct tf">💒 Nghi Lễ Hôn Phối</div><div class="g2"><button class="btn bd" id="r-walk">🚶 Bước lên lễ đường</button><button class="btn bd" id="r-vows">💍 Trao nhẫn &amp; Hôn</button><button class="btn bo" id="r-cake">🎂 Cắt bánh cưới</button><button class="btn bo" id="r-champ">🥂 Rót sâm panh</button></div><button class="btn bd" id="r-snap" style="width:100%">🤳 Chụp ảnh đứng cạnh 2 chú rể</button></div>`;
   const mWel=document.createElement('div');mWel.className='mb';mWel.id='m-wel';mWel.onclick=e=>{if(e.target===mWel)closeM('m-wel');};
@@ -678,8 +694,7 @@ onValue(ref(db,'gifts'),s=>{
   $('w-up').onclick=()=>{closeM('m-wel');if($('imgsl').classList.contains('off')){openM('m-img');$('imst').textContent='Nhập mật khẩu 2 chú rể (ryokoh) rồi chọn Ảnh bảng Welcome!';}else $('f-welcome').click();};
 
   const dk=document.querySelector('.dock'),mkDB=(tx,fn)=>{const b=document.createElement('button');b.className='btn';b.textContent=tx;b.onclick=fn;dk.insertBefore(b,dk.children[2]);return b;};
-  mkDB('💒 Nghi lễ',()=>openM('m-rit'));
-  mkDB('👥 Khách',()=>openM('m-gst'));
+  mkDB('💒 Nghi lễ',()=>openM('m-rit'));mkDB('👥 Khách',()=>openM('m-gst'));
   $('scnt').style.cursor='pointer';$('scnt').title='Xem khách mời';$('scnt').onclick=()=>openM('m-gst');
   let spkOn=0,emoU=0,spSt=new THREE.Mesh(new THREE.CylinderGeometry(.008,.008,.34,6),gdM);spSt.rotation.x=Math.PI/2;spSt.position.z=.12;
   const spOrb=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex,color:0xfef08a,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));spOrb.scale.setScalar(.36);spOrb.position.z=.29;spSt.add(spOrb);
