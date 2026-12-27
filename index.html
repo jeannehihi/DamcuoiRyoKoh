@@ -186,12 +186,12 @@ const BYE_MSGS=[
   'Chúc bạn luôn vui vẻ như buổi tiệc tối nay nhé! Bái bai~ 🎀'
 ];
 const THANKS_PAIRS=[
-  ['Em cảm ơn nhiều lắm ạ! 🤍','Cảm ơn bạn đã đến chung vui cùng tụi anh nhé!'],
+  ['Em cảm ơn nhiều lắm ạ! 🤍','Cảm ơn bạn đã đến chung vui cùng tụi mình nhé!'],
   ['Nghe lời chúc mà em vui xỉu luôn á~','Cảm ơn nhiều nha, nhớ ăn uống no nê đó!'],
-  ['Cảm ơn vì đã tới chúc phúc cho tụi em nha!','Sự có mặt của bạn làm tụi anh hạnh phúc lắm 🤍'],
-  ['ありがとうございます！Em Ryoto cảm ơn bạn nhiều!','Anh cũng cảm ơn nhiều nhé, ở lại chơi vui nha!'],
-  ['Bạn dễ thương quá à, em cảm ơn nha ✨','Cảm ơn bạn, nhớ chụp ảnh kỷ niệm nhé!'],
-  ['Hôm nay đông vui quá, em cảm ơn tất cả!','Cảm ơn bạn đã nâng ly cùng anh và Ryoto 🥂'],
+  ['Cảm ơn vì đã tới chúc phúc cho tụi em nha!','Sự có mặt của bạn làm tụi mình hạnh phúc lắm 🤍'],
+  ['ありがとうございます! Ryoto cảm ơn bạn nhiều!','Anh cũng cảm ơn nhiều nhé, ở lại chơi vui nha!'],
+  ['Bạn dễ thương quá à, mình cảm ơn nha ✨','Cảm ơn bạn, nhớ chụp ảnh kỷ niệm nhé!'],
+  ['Hôm nay đông vui quá, tụi em cảm ơn tất cả!','Cảm ơn bạn đã nâng ly cùng mình và Ryoto 🥂'],
   ['Cảm ơn nha! Nhớ thử há cảo ở bàn tiệc đó 🥟','Với mì ramen nóng hổi nữa nha 🍜'],
   ['Em vui đến mức cứ cười mãi thôi, cảm ơn bạn!','Anh cũng vậy, cảm ơn thật nhiều vì đã đến!']
 ];
@@ -659,9 +659,9 @@ function buildHair(type,hM,nk,gr){
         g.add(mkTaperedStrand([[sd*.05,.40,.13],[sd*.14,.33,.205],[sd*.20,.23,.18]],.035,.004,7,5,hM));
       });
     } else if(style==='side'){
-      g.add(mkTaperedStrand([-.08,.41,.12],[.02,.35,.21],[.13,.29,.205],[.19,.24,.175]].map(p=>p),.048,.005,8,5,hM));
-      g.add(mkTaperedStrand([-.14,.40,.12],[-.08,.33,.205],[-.02,.285,.215]],.036,.005,6,5,hM));
-      g.add(mkTaperedStrand([-.19,.36,.10],[-.2,.29,.18],[-.19,.23,.16]],.036,.005,6,5,hM));
+      g.add(mkTaperedStrand([[-.08,.41,.12],[.02,.35,.21],[.13,.29,.205],[.19,.24,.175]],.048,.005,8,5,hM));
+      g.add(mkTaperedStrand([[-.14,.40,.12],[-.08,.33,.205],[-.02,.285,.215]],.036,.005,6,5,hM));
+      g.add(mkTaperedStrand([[-.19,.36,.10],[-.2,.29,.18],[-.19,.23,.16]],.036,.005,6,5,hM));
     } else {
       // airy thưa tự nhiên
       [[-.16,.27],[-.09,.285],[-.025,.295],[.04,.29],[.105,.28],[.165,.268]].forEach(([bx,endY])=>{
